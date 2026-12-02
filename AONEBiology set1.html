@@ -12,11 +12,8 @@
       extend: {
         fontFamily: { sans: ['Poppins', 'sans-serif'] },
         colors: {
-          primary: '#8b5cf6',
-          primaryDark: '#7e22ce',
-          correct: '#10b981',
-          wrong: '#ef4444',
-          unattempted: '#94a3b8'
+          primary: '#8b5cf6', primaryDark: '#7e22ce',
+          correct: '#10b981', wrong: '#ef4444', unattempted: '#94a3b8'
         }
       }
     }
@@ -40,7 +37,6 @@
   .dark .hl-wrong { background: #7f1d1d; color: #fee2e2; }
   .fingerprint-hash { font-family: monospace; font-size: 10px; background: #e2e8f0; padding: 2px 4px; border-radius: 4px; word-break: break-all; }
   .dark .fingerprint-hash { background: #334155; }
-  .active-filter { ring: 2px; ring-color: #8b5cf6; transform: scale(1.05); }
 </style>
 </head>
 <body class="text-gray-800 dark:text-gray-200 pb-20 font-sans antialiased transition-colors duration-300">
@@ -74,18 +70,14 @@
     <h3 class="text-sm md:text-lg font-semibold">Biology Paper 1 <span id="progress" class="text-xs opacity-80 font-normal"></span></h3>
     <div class="bg-white text-wrong font-bold text-lg px-4 py-1 rounded-lg shadow-inner" id="timer-display">1:00:00</div>
   </div>
-  
   <div class="max-w-4xl mx-auto mt-4 px-2 flex gap-2 overflow-x-auto pb-2">
     <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow">Section-A (Objective)</button>
     <button onclick="switchTab('desc')" id="tab-desc" class="tab-btn bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-lg text-sm font-bold shadow">Section-B (Descriptive)</button>
   </div>
-
   <div class="max-w-4xl mx-auto px-2 md:px-4 mt-2" id="all-questions-container"></div>
-  
   <div id="subjective-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2">
     <div id="desc-ans-container" class="space-y-4"></div>
   </div>
-
   <div class="text-center my-8">
     <button class="bg-primary hover:bg-primaryDark text-white font-bold py-4 px-12 rounded-2xl shadow-xl transition-all active:scale-95 text-lg" onclick="submitQuiz(false)">Submit Test</button>
   </div>
@@ -124,15 +116,9 @@
     <table class="w-full text-sm text-left whitespace-nowrap">
       <thead class="bg-primary text-white">
         <tr>
-          <th class="p-3">Date & Time</th>
-          <th class="p-3">Event</th>
-          <th class="p-3">Name</th>
-          <th class="p-3">Score</th>
-          <th class="p-3">Right</th>
-          <th class="p-3">Wrong</th>
-          <th class="p-3">Clicks</th>
-          <th class="p-3">Tab Switches</th>
-          <th class="p-3">Device Model</th>
+          <th class="p-3">Date & Time</th><th class="p-3">Event</th><th class="p-3">Name</th>
+          <th class="p-3">Score</th><th class="p-3">Right</th><th class="p-3">Wrong</th>
+          <th class="p-3">Clicks</th><th class="p-3">Tab Switches</th><th class="p-3">Device Model</th>
         </tr>
       </thead>
       <tbody id="admin-table-body" class="divide-y divide-gray-200 dark:divide-gray-700"></tbody>
@@ -155,7 +141,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getDatabase, ref, push, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
-// Aapka Firebase config yahan rahega
 const firebaseConfig = {
   apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
   authDomain: "studycare-physics.firebaseapp.com",
@@ -174,24 +159,18 @@ window.firebasePush = push;
 window.firebaseRunTransaction = runTransaction;
 window.firebaseGet = get;
 
-// ============ TELEGRAM NOTIFICATION SETUP ============
-const TG_BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE'; 
-const TG_CHAT_ID = 'YOUR_CHAT_ID_HERE';     
+const TG_BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE';
+const TG_CHAT_ID = 'YOUR_CHAT_ID_HERE';
 
 async function sendTelegramNotification(message) {
     if (TG_BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE' || TG_CHAT_ID === 'YOUR_CHAT_ID_HERE') return;
     try {
         const url = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`;
-        await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ chat_id: TG_CHAT_ID, text: message, parse_mode: 'HTML' })
-        });
+        await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: TG_CHAT_ID, text: message, parse_mode: 'HTML' }) });
     } catch(e) { console.error("Telegram error", e); }
 }
-// ========================================================
 
-// ============ FULL 70 OBJECTIVE QUESTIONS (BIOLOGY) ============
+// ============ 70 BIOLOGY QUESTIONS ============
 const questions = [
     {id:1, q:"Scientific/Botanical name of Pear is", o:["Pyrus communis","Pisum sativum","Pyrus malus","None of these"], a:"A"},
     {id:2, q:"Reproduction by Budding occurs in which of the following?", o:["Yeast","Hydra","Both (A) and (B)","Amoeba"], a:"C"},
@@ -265,34 +244,28 @@ const questions = [
     {id:70, q:"Which transgene is present in Golden Rice?", o:["Nitrogenase","Phytoene Synthase","Ligase","All of these"], a:"B"}
 ];
 
-// ============ FULL DESCRIPTIVE QUESTIONS (BIOLOGY) ============
 const descriptiveQuestions = [
-    {q:"Q1. Define Global Warming and explain its main causes.", 
-     a:`<b>Answer:</b> Global warming is the gradual increase in the average temperature of the Earth's atmosphere and oceans. It is primarily caused by the enhanced greenhouse effect. The main causes include the burning of fossil fuels (like coal, oil, and natural gas) which releases large amounts of carbon dioxide (CO2), deforestation which reduces the number of trees that can absorb CO2, and industrial processes that release other greenhouse gases like methane (CH4) and nitrous oxide (N2O).`},
-    {q:"Q2. What is Tissue Culture? Mention any two of its advantages.", 
-     a:`<b>Answer:</b> Tissue culture is a technique used to grow plant cells, tissues, or organs on a suitable culture medium in a sterile, controlled environment (in vitro). <br><b>Advantages:</b><br>1. It helps in producing a large number of exact copies (clones) of a plant with desired characteristics in a short time.<br>2. It can be used to grow disease-free plants from virus-infected plants (meristem culture).`},
-    {q:"Q3. Describe the process of Binary fission in Amoeba with suitable examples.", 
-     a:`<b>Answer:</b> Binary fission is a type of asexual reproduction in which a parent cell divides into two identical daughter cells. In Amoeba, the process begins with the withdrawal of pseudopodia and the nucleus dividing by mitosis. Then, a constriction appears in the middle of the cell body, which gradually deepens and divides the cytoplasm into two halves. Finally, the cell splits into two daughter amoebae. This occurs under favorable conditions.`},
-    {q:"Q4. What are the benefits of Transgenic animals for human welfare?", 
-     a:`<b>Answer:</b> Transgenic animals are animals whose genetic material has been altered using genetic engineering techniques. <br><b>Benefits:</b><br>1. <b>Biological Research:</b> They are used as models to study human diseases and gene functions.<br>2. <b>Medicine:</b> Transgenic cows can produce human proteins (like insulin) in their milk.<br>3. <b>Agriculture:</b> Transgenic sheep can produce more wool, and pigs can be engineered for better meat quality.`},
-    {q:"Q5. Write a short note on Bio-fertilizers and their benefits.", 
-     a:`<b>Answer:</b> Bio-fertilizers are living organisms (like bacteria, fungi, and cyanobacteria) that enrich the nutrient quality of the soil. They are eco-friendly alternatives to chemical fertilizers. <br><b>Benefits:</b><br>1. They fix atmospheric nitrogen into the soil, making it available for plants (e.g., Rhizobium, Azotobacter).<br>2. They help in the absorption of phosphorus and other minerals from the soil.<br>3. They improve soil health, texture, and water-holding capacity, and protect plants from root-borne pathogens.`}
+    {q:"Q1. Define Global Warming and explain its main causes.", a:`<b>Answer:</b> Global warming is the gradual increase in the average temperature of the Earth's atmosphere and oceans. It is primarily caused by the enhanced greenhouse effect. The main causes include the burning of fossil fuels (like coal, oil, and natural gas) which releases large amounts of carbon dioxide (CO2), deforestation which reduces the number of trees that can absorb CO2, and industrial processes that release other greenhouse gases like methane (CH4) and nitrous oxide (N2O).`},
+    {q:"Q2. What is Tissue Culture? Mention any two of its advantages.", a:`<b>Answer:</b> Tissue culture is a technique used to grow plant cells, tissues, or organs on a suitable culture medium in a sterile, controlled environment (in vitro). <br><b>Advantages:</b><br>1. It helps in producing a large number of exact copies (clones) of a plant with desired characteristics in a short time.<br>2. It can be used to grow disease-free plants from virus-infected plants (meristem culture).`},
+    {q:"Q3. Describe the process of Binary fission in Amoeba with suitable examples.", a:`<b>Answer:</b> Binary fission is a type of asexual reproduction in which a parent cell divides into two identical daughter cells. In Amoeba, the process begins with the withdrawal of pseudopodia and the nucleus dividing by mitosis. Then, a constriction appears in the middle of the cell body, which gradually deepens and divides the cytoplasm into two halves. Finally, the cell splits into two daughter amoebae. This occurs under favorable conditions.`},
+    {q:"Q4. What are the benefits of Transgenic animals for human welfare?", a:`<b>Answer:</b> Transgenic animals are animals whose genetic material has been altered using genetic engineering techniques. <br><b>Benefits:</b><br>1. <b>Biological Research:</b> They are used as models to study human diseases and gene functions.<br>2. <b>Medicine:</b> Transgenic cows can produce human proteins (like insulin) in their milk.<br>3. <b>Agriculture:</b> Transgenic sheep can produce more wool, and pigs can be engineered for better meat quality.`},
+    {q:"Q5. Write a short note on Bio-fertilizers and their benefits.", a:`<b>Answer:</b> Bio-fertilizers are living organisms (like bacteria, fungi, and cyanobacteria) that enrich the nutrient quality of the soil. They are eco-friendly alternatives to chemical fertilizers. <br><b>Benefits:</b><br>1. They fix atmospheric nitrogen into the soil, making it available for plants (e.g., Rhizobium, Azotobacter).<br>2. They help in the absorption of phosphorus and other minerals from the soil.<br>3. They improve soil health, texture, and water-holding capacity, and protect plants from root-borne pathogens.`}
 ];
 
 const TOTAL = questions.length;
 const LETTERS = ['A','B','C','D'];
 let userName = "", userAnswers = new Array(TOTAL).fill(null);
 let clickHistory = {};
-let timeLeft = 60 * 60; // 60 Mins for Bio
+let questionFirstSeen = {}; // track jab pehli baar question dekha
+let timeLeft = 60 * 60;
 let timerInterval = null, startTime = 0, submitted = false;
 let userIP = "Fetching...", userLocation = "Unknown", ipSource = "-";
 let deviceDetails = {};
 let behavioralData = { tabSwitches: 0, rightClicks: 0, copyAttempts: 0 };
 let globalAdminData = [];
 let currentModalUserIndex = -1;
-let currentModalFilter = 'all'; // all, correct, wrong
+let currentModalFilter = 'all';
 
-// Dark Mode Setup
 if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
     document.documentElement.classList.add('dark');
 }
@@ -302,11 +275,7 @@ window.toggleDarkMode = function() {
 };
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function fmtQuestion(text){
-  let safe = esc(text);
-  safe = safe.replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>');
-  return safe.replace(/\n/g,'<br>');
-}
+function fmtQuestion(text){ let safe = esc(text); safe = safe.replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>'); return safe.replace(/\n/g,'<br>'); }
 
 document.addEventListener("DOMContentLoaded", () => {
     document.getElementById('desc-ans-container').innerHTML = descriptiveQuestions.map(dq => `
@@ -317,17 +286,13 @@ document.addEventListener("DOMContentLoaded", () => {
     `).join('');
 });
 
-// ============ HARDWARE & FORENSICS ============
 function getCanvasFingerprint() {
     try {
         const canvas = document.createElement('canvas');
         const ctx = canvas.getContext('2d');
-        ctx.textBaseline = "top";
-        ctx.font = "14px 'Arial'";
-        ctx.fillStyle = "#f60";
-        ctx.fillRect(125, 1, 62, 20);
-        ctx.fillStyle = "#069";
-        ctx.fillText("Studycare, testing fingerprint!", 2, 15);
+        ctx.textBaseline = "top"; ctx.font = "14px 'Arial'";
+        ctx.fillStyle = "#f60"; ctx.fillRect(125, 1, 62, 20);
+        ctx.fillStyle = "#069"; ctx.fillText("Studycare, testing fingerprint!", 2, 15);
         return btoa(canvas.toDataURL()).slice(-30);
     } catch(e) { return "Blocked"; }
 }
@@ -340,8 +305,7 @@ async function getAudioFingerprint() {
         oscillator.frequency.setValueAtTime(10000, context.currentTime);
         const compressor = context.createDynamicsCompressor();
         compressor.threshold.setValueAtTime(-50, context.currentTime);
-        oscillator.connect(compressor);
-        compressor.connect(context.destination);
+        oscillator.connect(compressor); compressor.connect(context.destination);
         oscillator.start(0);
         const buffer = await context.startRendering();
         return buffer.getChannelData(0).slice(4500, 5000).reduce((acc, val) => acc + Math.abs(val), 0).toString().slice(-10);
@@ -349,67 +313,32 @@ async function getAudioFingerprint() {
 }
 
 async function getHardwareDetails() {
-    let model = '';
-    let ua = navigator.userAgent;
-
+    let model = ''; let ua = navigator.userAgent;
     if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
         try {
             const hints = await navigator.userAgentData.getHighEntropyValues(['model', 'platform', 'platformVersion']);
             if (hints.model && hints.model.trim() !== "") model = hints.model;
-        } catch (e) { console.log("Hints blocked:", e); }
+        } catch (e) {}
     }
-
     if (!model || model === "K" || model === "Unknown") {
         if (/iPhone/i.test(ua)) model = "Apple iPhone";
         else if (/iPad/i.test(ua)) model = "Apple iPad";
         else if (/Macintosh/i.test(ua)) model = "Apple Mac";
         else if (/Android/i.test(ua)) {
             const m1 = ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/);
-            if (m1 && m1[1] && m1[1] !== "K" && !m1[1].includes("wv")) {
-                model = m1[1].trim();
-            } else {
-                const m2 = ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/);
-                if (m2 && m2[1] !== "K") model = m2[1].trim();
-            }
+            if (m1 && m1[1] && m1[1] !== "K" && !m1[1].includes("wv")) model = m1[1].trim();
+            else { const m2 = ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/); if (m2 && m2[1] !== "K") model = m2[1].trim(); }
         } else if (/Windows NT/i.test(ua)) model = "Windows PC";
         else if (/Linux/i.test(ua)) model = "Linux Device";
     }
-    
     if (!model || model === "K") model = "Privacy Blocked (Unknown)";
-
     let battery = "API Blocked";
-    try {
-        if (navigator.getBattery) {
-            const bat = await navigator.getBattery();
-            battery = `${Math.round(bat.level * 100)}% ${bat.charging ? '(Charging)' : ''}`;
-        }
-    } catch(e) {}
-
+    try { if (navigator.getBattery) { const bat = await navigator.getBattery(); battery = `${Math.round(bat.level * 100)}% ${bat.charging ? '(Charging)' : ''}`; } } catch(e) {}
     let net = "Unknown";
-    try {
-        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-        if (conn) net = `${conn.effectiveType || ''} | ${conn.downlink || '?'}Mbps | RTT: ${conn.rtt || '?'}ms`;
-    } catch(e) {}
-
+    try { const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection; if (conn) net = `${conn.effectiveType || ''} | ${conn.downlink || '?'}Mbps | RTT: ${conn.rtt || '?'}ms`; } catch(e) {}
     let gpu = "Unknown";
-    try {
-        const gl = document.createElement('canvas').getContext('webgl');
-        const dbg = gl.getExtension('WEBGL_debug_renderer_info');
-        if (dbg) gpu = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL);
-    } catch(e) {}
-
-    deviceDetails = { 
-        ua, model, 
-        platform: navigator.platform || '-', 
-        screen: `${screen.width}x${screen.height} (${window.devicePixelRatio}x DPR)`, 
-        cores: navigator.hardwareConcurrency || '-',
-        memory: navigator.deviceMemory ? navigator.deviceMemory + 'GB' : '-',
-        lang: navigator.language || '-', 
-        tz: Intl.DateTimeFormat().resolvedOptions().timeZone || '-',
-        battery, net, gpu,
-        canvasHash: getCanvasFingerprint(),
-        audioHash: await getAudioFingerprint()
-    };
+    try { const gl = document.createElement('canvas').getContext('webgl'); const dbg = gl.getExtension('WEBGL_debug_renderer_info'); if (dbg) gpu = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL); } catch(e) {}
+    deviceDetails = { ua, model, platform: navigator.platform || '-', screen: `${screen.width}x${screen.height} (${window.devicePixelRatio}x DPR)`, cores: navigator.hardwareConcurrency || '-', memory: navigator.deviceMemory ? navigator.deviceMemory + 'GB' : '-', lang: navigator.language || '-', tz: Intl.DateTimeFormat().resolvedOptions().timeZone || '-', battery, net, gpu, canvasHash: getCanvasFingerprint(), audioHash: await getAudioFingerprint() };
 }
 
 document.addEventListener('visibilitychange', () => { if (document.hidden) behavioralData.tabSwitches++; });
@@ -423,17 +352,9 @@ async function getIPAndLocation() {
   ];
   for (const s of sources) {
     try {
-      const r = await fetch(s.url);
-      if (!r.ok) continue;
-      const d = await r.json();
-      const m = s.map(d);
-      if (m.ip) {
-        userIP = m.ip;
-        userLocation = `${m.city||''}, ${m.region||''}, ${m.country||''}`.replace(/^,\s*|,\s*$/g,'');
-        ipSource = m.src;
-        deviceDetails.ipOrg = m.org || '-';
-        return;
-      }
+      const r = await fetch(s.url); if (!r.ok) continue;
+      const d = await r.json(); const m = s.map(d);
+      if (m.ip) { userIP = m.ip; userLocation = `${m.city||''}, ${m.region||''}, ${m.country||''}`.replace(/^,\s*|,\s*$/g,''); ipSource = m.src; deviceDetails.ipOrg = m.org || '-'; return; }
     } catch(e) {}
   }
   userIP = "Blocked"; ipSource = "none";
@@ -446,19 +367,12 @@ getIPAndLocation().then(getHardwareDetails).then(async () => {
     if (!res.committed) return;
     const visitorNum = res.snapshot.val();
     const resultsRef = window.firebaseRef(window.firebaseDB, 'biology_paper1_results');
-    
     await window.firebasePush(resultsRef, {
-      name: `User ${visitorNum}`, event: "Website Visit",
-      score:0, correct:0, wrong:0, unattempted:0, timeTaken:"-", totalClicks:0,
-      ip: userIP, ipSource, location: userLocation,
-      deviceModel: deviceDetails.model || 'Unknown',
-      deviceDetails, behavioralData,
-      timestamp: new Date().toLocaleString(), ts: Date.now(),
-      answers: {}, clickHistory: {}
+      name: `User ${visitorNum}`, event: "Website Visit", score:0, correct:0, wrong:0, unattempted:0, timeTaken:"-", totalClicks:0,
+      ip: userIP, ipSource, location: userLocation, deviceModel: deviceDetails.model || 'Unknown', deviceDetails, behavioralData,
+      timestamp: new Date().toLocaleString(), ts: Date.now(), answers: {}, clickHistory: {}
     });
-
     sendTelegramNotification(`🚨 <b>New Biology Test Visitor!</b>\n\n👤 <b>Name:</b> User ${visitorNum}\n📱 <b>Device:</b> ${deviceDetails.model}\n🌍 <b>Location:</b> ${userLocation}\n🔗 <b>IP:</b> ${userIP}`);
-
   } catch(e) { console.error("Visit log error", e); }
 });
 
@@ -502,27 +416,20 @@ window.renderAllQuestions = function() {
 };
 
 window.switchTab = function(tab) {
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.classList.remove('bg-primary', 'text-white');
-    btn.classList.add('bg-gray-200', 'dark:bg-gray-700', 'text-gray-800', 'dark:text-gray-200');
-  });
-  document.getElementById('tab-'+tab).classList.remove('bg-gray-200', 'dark:bg-gray-700', 'text-gray-800', 'dark:text-gray-200');
-  document.getElementById('tab-'+tab).classList.add('bg-primary', 'text-white');
-
+  document.querySelectorAll('.tab-btn').forEach(btn => { btn.classList.remove('bg-primary','text-white'); btn.classList.add('bg-gray-200','dark:bg-gray-700','text-gray-800','dark:text-gray-200'); });
+  document.getElementById('tab-'+tab).classList.remove('bg-gray-200','dark:bg-gray-700','text-gray-800','dark:text-gray-200');
+  document.getElementById('tab-'+tab).classList.add('bg-primary','text-white');
   document.getElementById('all-questions-container').classList.add('hidden');
   document.getElementById('subjective-container').classList.add('hidden');
-
-  if (tab === 'obj') {
-    document.getElementById('all-questions-container').classList.remove('hidden');
-  } else {
-    document.getElementById('subjective-container').classList.remove('hidden');
-  }
+  if (tab === 'obj') document.getElementById('all-questions-container').classList.remove('hidden');
+  else document.getElementById('subjective-container').classList.remove('hidden');
 };
 
 window.selectOption = function(qi, letter) {
   userAnswers[qi] = letter;
   if (!clickHistory[qi]) clickHistory[qi] = [];
-  const timeSpent = startTime ? Math.floor((Date.now() - startTime)/1000) : 0;
+  if (!questionFirstSeen[qi]) questionFirstSeen[qi] = Math.floor((Date.now() - startTime)/1000);
+  const timeSpent = Math.floor((Date.now() - startTime)/1000);
   clickHistory[qi].push({ opt: letter, time: timeSpent });
   window.updateProgress();
 };
@@ -536,16 +443,9 @@ window.startTimer = function() {
   const display = document.getElementById('timer-display');
   clearInterval(timerInterval);
   timerInterval = setInterval(() => {
-    if (timeLeft <= 0) {
-      clearInterval(timerInterval);
-      alert("Time up! Test submitted.");
-      window.submitQuiz(true);
-      return;
-    }
+    if (timeLeft <= 0) { clearInterval(timerInterval); alert("Time up! Test submitted."); window.submitQuiz(true); return; }
     timeLeft--;
-    const h = Math.floor(timeLeft / 3600);
-    const m = Math.floor((timeLeft % 3600) / 60);
-    const s = timeLeft % 60;
+    const h = Math.floor(timeLeft / 3600); const m = Math.floor((timeLeft % 3600) / 60); const s = timeLeft % 60;
     display.innerText = `${h}:${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
   }, 1000);
 };
@@ -554,13 +454,8 @@ window.submitQuiz = function(force) {
   if (submitted) return;
   clearInterval(timerInterval);
   const left = userAnswers.filter(a => a === null).length;
-  if (!force && left > 0) {
-    if (!confirm(`You left ${left} questions. Are you sure you want to submit?`)) {
-      window.startTimer(); return;
-    }
-  }
+  if (!force && left > 0) { if (!confirm(`You left ${left} questions. Are you sure you want to submit?`)) { window.startTimer(); return; } }
   submitted = true;
-
   let score = 0, correct = 0, wrong = 0, skipped = 0;
   const rc = document.getElementById('review-container');
   let reviewHTML = '';
@@ -576,44 +471,32 @@ window.submitQuiz = function(force) {
       <div class="p-4 rounded-xl border border-gray-100 dark:border-gray-700 border-l-4 ${borderClass} ${bgClass} mb-3 shadow-sm">
         <p class="font-semibold text-gray-800 dark:text-gray-200 text-sm mb-2">Q${i + 1}: ${fmtQuestion(q.q)}</p>
         <p class="text-xs md:text-sm text-gray-600 dark:text-gray-400">
-          <b>Your Answer:</b> ${esc(userAnsText)} <br>
-          <b>Correct Answer:</b> ${esc(correctAnsText)} <br>
-          <b class="${txtClass}">${txt}</b>
+          <b>Your Answer:</b> ${esc(userAnsText)} <br><b>Correct Answer:</b> ${esc(correctAnsText)} <br><b class="${txtClass}">${txt}</b>
         </p>
       </div>`;
   });
   rc.innerHTML = reviewHTML;
-
   const secs = Math.floor((Date.now() - startTime) / 1000);
   const tTaken = `${Math.floor(secs / 60)}m ${secs % 60}s`;
-  let totalClicks = 0;
-  Object.values(clickHistory).forEach(arr => totalClicks += arr.length);
-
+  let totalClicks = 0; Object.values(clickHistory).forEach(arr => totalClicks += arr.length);
   document.getElementById('final-score').innerText = score;
   document.getElementById('stat-correct').innerText = `✅ Correct: ${correct}`;
   document.getElementById('stat-wrong').innerText = `❌ Wrong: ${wrong}`;
   document.getElementById('stat-e').innerText = `⚪ Left: ${skipped}`;
   document.getElementById('time-taken-display').innerText = `Time Taken: ${tTaken} | Total Clicks: ${totalClicks}`;
-
   const resultsRef = window.firebaseRef(window.firebaseDB, 'biology_paper1_results');
   window.firebasePush(resultsRef, {
-    name: userName, event: "Test Submitted",
-    score, correct, wrong, unattempted: skipped, timeTaken: tTaken,
-    totalClicks,
-    ip: userIP, ipSource, location: userLocation,
-    deviceModel: deviceDetails.model || 'Unknown',
-    deviceDetails, behavioralData,
-    timestamp: new Date().toLocaleString(), ts: Date.now(),
-    answers: userAnswers, clickHistory
+    name: userName, event: "Test Submitted", score, correct, wrong, unattempted: skipped, timeTaken: tTaken, totalClicks,
+    ip: userIP, ipSource, location: userLocation, deviceModel: deviceDetails.model || 'Unknown', deviceDetails, behavioralData,
+    timestamp: new Date().toLocaleString(), ts: Date.now(), answers: userAnswers, clickHistory, questionFirstSeen
   }).catch(e => console.error("Save error:", e));
-
   sendTelegramNotification(`📝 <b>Biology Test Submitted!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/70\n📱 <b>Device:</b> ${deviceDetails.model}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}\n⏱️ <b>Time:</b> ${tTaken}`);
-
   document.getElementById('quiz-screen').classList.add('hidden');
   document.getElementById('result-screen').classList.remove('hidden');
   window.scrollTo(0, 0);
 };
 
+// ============ ADMIN PANEL FIXED ============
 window.openAdminPanel = function() {
   ['start-screen','result-screen','quiz-screen'].forEach(id => document.getElementById(id).classList.add('hidden'));
   document.getElementById('admin-screen').classList.remove('hidden');
@@ -625,36 +508,32 @@ window.loadAdminData = function() {
   tb.innerHTML = '<tr><td colspan="10" class="text-center py-4 text-gray-500">Loading Data...</td></tr>';
   const dbRef = window.firebaseRef(window.firebaseDB, 'biology_paper1_results');
   window.firebaseGet(dbRef).then(snapshot => {
-    if (!snapshot.exists()) {
-      tb.innerHTML = '<tr><td colspan="10" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return;
-    }
+    if (!snapshot.exists()) { tb.innerHTML = '<tr><td colspan="10" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return; }
     globalAdminData = [];
     snapshot.forEach(c => {
       const val = c.val();
-      if (val && typeof val === 'object') globalAdminData.push(val);
+      if (val && typeof val === 'object') { val._fbKey = c.key; globalAdminData.push(val); }
     });
     globalAdminData.sort((a,b) => (b.ts||0)-(a.ts||0));
     renderAdminTable(globalAdminData);
   }).catch(e => {
-    tb.innerHTML = `<tr><td colspan="10" class="text-center py-4 text-red-500 font-bold">Error: ${esc(e.message)}</td></tr>`;
+    tb.innerHTML = `<tr><td colspan="10" class="text-center py-4 text-red-500 font-bold">Error: ${esc(e.message)}<br><span class="text-xs">Check Firebase Rules — read permission true hona chahiye.</span></td></tr>`;
   });
 };
 
+// ✅ FIX: data-idx + dataset se click
 function renderAdminTable(data) {
   const tb = document.getElementById('admin-table-body');
+  if (data.length === 0) { tb.innerHTML = '<tr><td colspan="10" class="text-center py-4 text-gray-500">No matching records.</td></tr>'; return; }
   let html = '';
   data.forEach((d) => {
-    const originalIndex = globalAdminData.indexOf(d);
-    const eventBadge = d.event === 'Website Visit'
-      ? '<span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-bold">Visit</span>'
-      : '<span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
-    
+    const originalIndex = globalAdminData.findIndex(x => x._fbKey === d._fbKey);
+    const eventBadge = d.event === 'Website Visit' ? '<span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-bold">Visit</span>' : '<span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
     const ts = d.behavioralData ? d.behavioralData.tabSwitches : 0;
     const tsColor = ts > 3 ? 'text-red-500 font-bold' : (ts > 0 ? 'text-orange-500 font-bold' : 'text-gray-500');
     const modelStr = d.deviceModel || (d.deviceDetails ? d.deviceDetails.model : 'Unknown');
-
     html += `
-      <tr class="cursor-pointer hover:bg-purple-50 dark:hover:bg-purple-900/30 transition-colors border-b border-gray-100 dark:border-gray-700" onclick="openUserModal(${originalIndex})">
+      <tr class="cursor-pointer hover:bg-purple-50 dark:hover:bg-purple-900/30 transition-colors border-b border-gray-100 dark:border-gray-700" data-idx="${originalIndex}" onclick="openUserModalFromRow(this)">
         <td class="p-3 text-xs text-gray-500 dark:text-gray-400">${esc(d.timestamp)}</td>
         <td class="p-3">${eventBadge}</td>
         <td class="p-3 font-bold text-gray-800 dark:text-gray-200">${esc(d.name)}</td>
@@ -669,12 +548,21 @@ function renderAdminTable(data) {
   tb.innerHTML = html;
 }
 
+// ✅ NEW: row ke dataset se index nikalna (filter ke baad bhi sahi)
+window.openUserModalFromRow = function(rowEl) {
+  const idx = parseInt(rowEl.dataset.idx, 10);
+  if (isNaN(idx) || idx < 0) return;
+  window.openUserModal(idx);
+};
+
 window.filterAdminData = function() {
-  const query = document.getElementById('admin-search').value.toLowerCase();
+  const query = (document.getElementById('admin-search').value || '').toLowerCase().trim();
+  if (!query) { renderAdminTable(globalAdminData); return; }
   const filtered = globalAdminData.filter(d => 
-    (d.name && d.name.toLowerCase().includes(query)) || 
-    (d.ip && d.ip.toLowerCase().includes(query)) ||
-    (d.deviceModel && d.deviceModel.toLowerCase().includes(query))
+    (d.name && String(d.name).toLowerCase().includes(query)) || 
+    (d.ip && String(d.ip).toLowerCase().includes(query)) ||
+    (d.deviceModel && String(d.deviceModel).toLowerCase().includes(query)) ||
+    (d.deviceDetails && d.deviceDetails.model && String(d.deviceDetails.model).toLowerCase().includes(query))
   );
   renderAdminTable(filtered);
 };
@@ -684,6 +572,21 @@ window.openUserModal = function(index) {
   currentModalFilter = 'all';
   renderUserModal();
 };
+
+// ✅ DOUBT DETECTION HELPER
+function detectDoubt(ch) {
+  if (!ch || ch.length === 0) return { level: 'None', changes: 0, timeSpent: 0, sequence: '-' };
+  const changes = ch.length - 1;
+  const firstTime = ch[0].time;
+  const lastTime = ch[ch.length - 1].time;
+  const timeSpent = lastTime - firstTime;
+  let level = 'Low';
+  if (changes >= 3 || timeSpent > 60) level = 'High';
+  else if (changes >= 2 || timeSpent > 30) level = 'Medium';
+  else if (changes === 0 && timeSpent < 10) level = 'Instant';
+  const sequence = ch.map(c => (typeof c === 'object' ? c.opt : c)).join(' → ');
+  return { level, changes, timeSpent, sequence };
+}
 
 window.renderUserModal = function() {
   const user = globalAdminData[currentModalUserIndex];
@@ -695,32 +598,28 @@ window.renderUserModal = function() {
 
   let answersArr = Array.isArray(user.answers) ? user.answers : [];
   let clickHist = user.clickHistory || {};
-  let correctList = [], wrongList = [];
-  let highConfusionCount = 0;
-
-  for (const [qi, clicks] of Object.entries(clickHist)) {
-    if (!Array.isArray(clicks) || clicks.length === 0) continue;
-    if (clicks.length >= 4) highConfusionCount++;
-  }
+  let qFirstSeen = user.questionFirstSeen || {};
+  let correctList = [], wrongList = [], doubtList = [], highConfusionCount = 0;
 
   let questionsData = [];
   if (user.event === 'Test Submitted' && answersArr.length) {
     answersArr.forEach((ans, i) => {
-      const q = questions[i];
-      if (!q) return;
+      const q = questions[i]; if (!q) return;
       const qNum = i + 1;
-      const ch = clickHist[i] || [];
+      const ch = clickHist[i] || (clickHist[String(i)] || []);
+      const doubt = detectDoubt(ch);
       let status = 'skipped';
       if (ans === q.a) { correctList.push(qNum); status = 'correct'; }
       else if (ans) { wrongList.push(qNum); status = 'wrong'; }
-      
-      questionsData.push({ q, ans, qNum, status, ch });
+      if (doubt.level === 'High') { doubtList.push(qNum); highConfusionCount++; }
+      questionsData.push({ q, ans, qNum, status, ch, doubt, firstSeen: qFirstSeen[i] ?? qFirstSeen[String(i)] ?? null });
     });
   }
 
   const bd = user.behavioralData || { tabSwitches: 0, rightClicks: 0, copyAttempts: 0 };
   const dd = user.deviceDetails || {};
   const finalModel = user.deviceModel || dd.model || "Unknown Device";
+  const accuracy = questionsData.length ? ((correctList.length / questionsData.length) * 100).toFixed(1) : 0;
 
   let html = `
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -737,7 +636,7 @@ window.renderUserModal = function() {
             <div class="text-2xl font-black text-red-700 dark:text-red-300">${bd.copyAttempts}</div>
         </div>
         <div class="bg-purple-50 dark:bg-purple-900/20 p-3 rounded-xl border border-purple-200 dark:border-purple-800 text-center">
-            <div class="text-xs text-purple-600 dark:text-purple-400 font-bold mb-1">High Confusion</div>
+            <div class="text-xs text-purple-600 dark:text-purple-400 font-bold mb-1">High Doubt</div>
             <div class="text-2xl font-black text-purple-700 dark:text-purple-300">${highConfusionCount}</div>
         </div>
     </div>
@@ -764,30 +663,62 @@ window.renderUserModal = function() {
         <p class="col-span-1 md:col-span-2"><b>GPU Renderer:</b> <span class="text-xs">${esc(dd.gpu || '-')}</span></p>
       </div>
       <div class="mt-4 pt-3 border-t border-gray-200 dark:border-gray-700">
-          <p class="text-xs mb-1 text-gray-500"><b>Canvas Hash (Incognito Detection):</b></p>
+          <p class="text-xs mb-1 text-gray-500"><b>Canvas Hash:</b></p>
           <div class="fingerprint-hash">${esc(dd.canvasHash || 'Not Collected')}</div>
-          <p class="text-xs mb-1 mt-2 text-gray-500"><b>Audio Hash (Hardware ID):</b></p>
+          <p class="text-xs mb-1 mt-2 text-gray-500"><b>Audio Hash:</b></p>
           <div class="fingerprint-hash">${esc(dd.audioHash || 'Not Collected')}</div>
-          <p class="text-[10px] text-gray-400 mt-2 break-all"><b>Full User Agent:</b> ${esc(dd.ua || user.deviceInfo || '-')}</p>
+          <p class="text-[10px] text-gray-400 mt-2 break-all"><b>Full User Agent:</b> ${esc(dd.ua || '-')}</p>
       </div>
     </div>
   `;
 
   if (user.event === 'Test Submitted') {
+    // ✅ Summary + Doubt analysis box
+    html += `
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-green-50 dark:bg-green-900/20 p-3 rounded-xl border border-green-200 dark:border-green-800 text-center">
+            <div class="text-xs text-green-600 font-bold mb-1">✅ Sahi</div>
+            <div class="text-2xl font-black text-green-700">${correctList.length}</div>
+        </div>
+        <div class="bg-red-50 dark:bg-red-900/20 p-3 rounded-xl border border-red-200 dark:border-red-800 text-center">
+            <div class="text-xs text-red-600 font-bold mb-1">❌ Galat</div>
+            <div class="text-2xl font-black text-red-700">${wrongList.length}</div>
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800 p-3 rounded-xl border border-gray-200 dark:border-gray-700 text-center">
+            <div class="text-xs text-gray-600 font-bold mb-1">⚪ Left</div>
+            <div class="text-2xl font-black text-gray-700 dark:text-gray-300">${questionsData.length - correctList.length - wrongList.length}</div>
+        </div>
+        <div class="bg-primary/10 p-3 rounded-xl border border-primary/30 text-center">
+            <div class="text-xs text-primary font-bold mb-1">🎯 Accuracy</div>
+            <div class="text-2xl font-black text-primary">${accuracy}%</div>
+        </div>
+      </div>
+    `;
+
+    if (doubtList.length > 0) {
+      html += `
+        <div class="bg-yellow-50 dark:bg-yellow-900/20 p-4 rounded-xl border-2 border-yellow-300 dark:border-yellow-700">
+          <h4 class="font-bold text-yellow-800 dark:text-yellow-300 mb-2">⚠️ Doubt Analysis (${doubtList.length} questions)</h4>
+          <p class="text-sm text-yellow-700 dark:text-yellow-400 mb-2">In questions pe 3+ option changes ya 60s+ laga — weak areas:</p>
+          <div class="flex flex-wrap gap-1">
+            ${doubtList.map(n => `<span class="bg-yellow-200 dark:bg-yellow-800 text-yellow-900 dark:text-yellow-100 px-2 py-1 rounded text-xs font-bold">Q${n}</span>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
     html += `
       <div class="bg-white dark:bg-gray-800 p-4 rounded-xl border-2 border-primary/30">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
             <h4 class="font-bold text-primary flex items-center gap-2"><span class="text-xl">📝</span> Question-wise Breakdown</h4>
-            
             <div class="flex gap-2 w-full md:w-auto">
                 <button onclick="setModalFilter('all')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'all' ? 'bg-primary text-white border-primary' : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-transparent'}">All (${questionsData.length})</button>
                 <button onclick="setModalFilter('correct')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'correct' ? 'bg-green-500 text-white border-green-500' : 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 border-transparent'}">Correct (${correctList.length})</button>
                 <button onclick="setModalFilter('wrong')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'wrong' ? 'bg-red-500 text-white border-red-500' : 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400 border-transparent'}">Wrong (${wrongList.length})</button>
+                <button onclick="setModalFilter('doubt')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'doubt' ? 'bg-yellow-500 text-white border-yellow-500' : 'bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 border-transparent'}">Doubt (${doubtList.length})</button>
             </div>
         </div>
-        
-        <div class="max-h-[500px] overflow-y-auto pr-2 space-y-4" id="modal-questions-container">
-        </div>
+        <div class="max-h-[500px] overflow-y-auto pr-2 space-y-4" id="modal-questions-container"></div>
       </div>
     `;
   } else {
@@ -795,54 +726,37 @@ window.renderUserModal = function() {
   }
 
   body.innerHTML = html;
-  
-  if (user.event === 'Test Submitted') {
-      renderModalQuestions(questionsData);
-  }
-
+  if (user.event === 'Test Submitted') renderModalQuestions(questionsData);
   modal.classList.remove('hidden');
   modal.classList.add('flex');
 };
 
 window.setModalFilter = function(filterType) {
-    currentModalFilter = filterType;
-    window.renderUserModal(); 
+  currentModalFilter = filterType;
+  window.renderUserModal();
 };
 
 function renderModalQuestions(allData) {
     const container = document.getElementById('modal-questions-container');
     if (!container) return;
-
     let filteredData = allData;
     if (currentModalFilter === 'correct') filteredData = allData.filter(d => d.status === 'correct');
     else if (currentModalFilter === 'wrong') filteredData = allData.filter(d => d.status === 'wrong');
-    
+    else if (currentModalFilter === 'doubt') filteredData = allData.filter(d => d.doubt.level === 'High');
     filteredData.sort((a, b) => a.qNum - b.qNum);
-
-    if (filteredData.length === 0) {
-        container.innerHTML = '<p class="text-gray-500 text-center py-4">No questions match this filter.</p>';
-        return;
-    }
+    if (filteredData.length === 0) { container.innerHTML = '<p class="text-gray-500 text-center py-4">No questions match this filter.</p>'; return; }
 
     let html = '';
     filteredData.forEach(d => {
-        const { q, ans, qNum, status, ch } = d;
+        const { q, ans, qNum, status, ch, doubt, firstSeen } = d;
         let statusBadge, rowBg, borderCol;
-        
         if (status === 'correct') { statusBadge = `<span class="px-2 py-0.5 rounded bg-green-200 text-green-800 text-[10px] font-bold uppercase tracking-wider">✅ Correct</span>`; rowBg = 'bg-green-50/50 dark:bg-green-900/10'; borderCol = 'border-green-200 dark:border-green-800'; }
         else if (status === 'wrong') { statusBadge = `<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-[10px] font-bold uppercase tracking-wider">❌ Wrong</span>`; rowBg = 'bg-red-50/50 dark:bg-red-900/10'; borderCol = 'border-red-200 dark:border-red-800'; }
         else { statusBadge = `<span class="px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-300 text-[10px] font-bold uppercase tracking-wider">Skipped</span>`; rowBg = 'bg-gray-50 dark:bg-gray-800'; borderCol = 'border-gray-200 dark:border-gray-700'; }
 
+        const doubtColor = doubt.level === 'High' ? 'bg-red-100 text-red-800' : doubt.level === 'Medium' ? 'bg-orange-100 text-orange-800' : doubt.level === 'Instant' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800';
         let clickTraceStr = '—';
-        let timeSpentStr = '';
-        let isHigh = false;
-
         if (ch.length) {
-            isHigh = ch.length >= 4;
-            const firstTime = ch[0].time;
-            const lastTime = ch[ch.length - 1].time;
-            timeSpentStr = `<span class="text-[10px] bg-gray-200 dark:bg-gray-700 px-1.5 py-0.5 rounded text-gray-600 dark:text-gray-300">⏱️ ${lastTime - firstTime}s spent</span>`;
-            
             clickTraceStr = ch.map(c => {
                 const isObj = typeof c === 'object';
                 const opt = isObj ? c.opt : c;
@@ -855,29 +769,22 @@ function renderModalQuestions(allData) {
         <div class="p-4 rounded-xl border-l-4 ${borderCol} ${rowBg} border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col gap-2">
             <div class="flex justify-between items-start gap-2">
                 <div class="font-bold text-gray-800 dark:text-gray-100 text-sm md:text-base leading-snug">Q${qNum}. ${fmtQuestion(q.q)}</div>
-                <div class="flex flex-col items-end gap-1 flex-shrink-0">
-                    ${statusBadge}
-                    ${timeSpentStr}
-                </div>
+                <div class="flex flex-col items-end gap-1 flex-shrink-0">${statusBadge}</div>
             </div>
-            
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1">
-                <div class="text-gray-600 dark:text-gray-400">
-                    <b>Your Answer:</b> ${ans ? `<span class="${status === 'wrong' ? 'hl-wrong' : 'hl-correct'}">${ans}) ${esc(q.o[LETTERS.indexOf(ans)])}</span>` : '<span class="italic text-gray-400">Not Attempted</span>'}
-                </div>
-                <div class="text-gray-600 dark:text-gray-400">
-                    <b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${esc(q.o[LETTERS.indexOf(q.a)])}</span>
-                </div>
+                <div class="text-gray-600 dark:text-gray-400"><b>Your Answer:</b> ${ans ? `<span class="${status === 'wrong' ? 'hl-wrong' : 'hl-correct'}">${ans}) ${esc(q.o[LETTERS.indexOf(ans)])}</span>` : '<span class="italic text-gray-400">Not Attempted</span>'}</div>
+                <div class="text-gray-600 dark:text-gray-400"><b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${esc(q.o[LETTERS.indexOf(q.a)])}</span></div>
             </div>
-
-            <div class="mt-2 pt-2 border-t border-gray-200 dark:border-gray-700/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
-                <div class="text-[11px] text-gray-500 dark:text-gray-400 flex flex-wrap items-center gap-1">
-                    <b>Click Trace:</b> ${clickTraceStr}
+            <div class="mt-2 pt-2 border-t border-gray-200 dark:border-gray-700/50 flex flex-col gap-2">
+                <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                    <span class="px-2 py-0.5 rounded font-bold ${doubtColor}">🎯 Doubt: ${doubt.level}</span>
+                    <span class="px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300">🔄 ${doubt.changes} changes</span>
+                    <span class="px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300">⏱️ ${doubt.timeSpent}s on question</span>
+                    ${firstSeen !== null ? `<span class="px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300">🕐 first seen @ ${firstSeen}s</span>` : ''}
                 </div>
-                ${isHigh ? `<span class="px-2 py-0.5 rounded bg-yellow-200 text-yellow-800 text-[10px] font-bold shadow-sm animate-pulse">⚠️ HIGH GUESS / CONFUSION</span>` : ''}
+                <div class="text-[11px] text-gray-500 dark:text-gray-400"><b>Click Trace:</b> ${clickTraceStr}</div>
             </div>
-        </div>
-        `;
+        </div>`;
     });
     container.innerHTML = html;
 }
@@ -890,13 +797,15 @@ window.closeModal = function() {
 
 window.exportToCSV = function() {
     if (globalAdminData.length === 0) return alert("No data to export!");
-    let csvContent = "data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,Time,IP,Location,Device,CanvasHash\n";
+    let csvContent = "data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,RightClicks,CopyAttempts,Time,IP,Location,Device,CanvasHash\n";
     globalAdminData.forEach(row => {
         const escapedName = `"${row.name}"`;
         const ts = row.behavioralData ? row.behavioralData.tabSwitches : 0;
+        const rc = row.behavioralData ? row.behavioralData.rightClicks : 0;
+        const ca = row.behavioralData ? row.behavioralData.copyAttempts : 0;
         const canvas = row.deviceDetails ? row.deviceDetails.canvasHash : '-';
         const model = row.deviceModel || (row.deviceDetails ? row.deviceDetails.model : 'Unknown');
-        csvContent += `${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${row.timeTaken},${row.ip},${row.location},${model},${canvas}\n`;
+        csvContent += `${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${rc},${ca},${row.timeTaken},${row.ip},${row.location},${model},${canvas}\n`;
     });
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
