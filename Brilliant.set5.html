@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studycare - Brilliant Biology XII Paper 5 (Forensic)</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { sans: ['Poppins','system-ui','sans-serif'] },
+      colors: {
+        primary:'#0b5cff', primaryDark:'#073fd1', primaryLight:'#e7efff',
+        correct:'#0aa17a', wrong:'#e0344d', unattempted:'#94a3b8',
+        ink:'#0f172a', paper:'#f4f7ff'
+      }
+    }
+  }
+}
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --blue:#0b5cff; --blue-d:#073fd1; --ink:#0f172a;
+    --paper:#f4f7ff; --card:#ffffff;
+    --green:#0aa17a; --red:#e0344d; --slate:#64748b;
+  }
+  *{ -webkit-tap-highlight-color: transparent; }
+  html,body{ overscroll-behavior-y:contain; }
+  body{
+    background:
+      radial-gradient(1100px 500px at 12% -8%, #cfe0ff 0%, transparent 60%),
+      radial-gradient(900px 480px at 90% 0%, #dbe9ff 0%, transparent 55%),
+      linear-gradient(180deg,#eef3ff 0%, #e8eeff 40%, #f6f9ff 100%);
+    color:var(--ink);
+    font-family:'Poppins',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    min-height:100vh;
+  }
+  .glass { background: rgba(255,255,255,.78); backdrop-filter: blur(14px) saturate(140%); border:1px solid rgba(255,255,255,.9); }
+  .card { background: var(--card); border:1px solid #e3ebff; border-radius:20px; }
+
+  #main-title{
+    font-size: 2.4rem; letter-spacing:-.5px;
+    background: linear-gradient(180deg,#3b82ff 0%, #0b5cff 55%, #0849c7 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 10px rgba(11,92,255,.25)); transition: transform .15s ease;
+  }
+  #main-title:hover{ transform: scale(1.02); }
+  @media(min-width:768px){ #main-title{ font-size: 3.1rem; } }
+
+  .btn-3d {
+    position:relative; display:inline-flex; align-items:center; justify-content:center;
+    gap:.55rem; font-weight:700; color:#fff; border-radius:16px;
+    padding:.95rem 1.4rem; background:linear-gradient(180deg,#3b82ff 0%, #0b5cff 55%, #0849c7 100%);
+    box-shadow: 0 1px 0 #0a4bd6, 0 2px 0 #083fb8, 0 3px 0 #06349a, 0 4px 0 #052a7c, 0 10px 20px rgba(11,92,255,.35);
+    transform: translateY(0); transition: transform .08s ease, box-shadow .08s ease, filter .15s ease;
+    border:1px solid rgba(255,255,255,.25); text-shadow: 0 1px 0 rgba(0,0,0,.18);
+    user-select:none; cursor:pointer;
+  }
+  .btn-3d:hover{ transform: translateY(-1px); filter:brightness(1.05); }
+  .btn-3d:active{ transform: translateY(3px); box-shadow: 0 1px 0 #052a7c, 0 2px 0 #052a7c, inset 0 1px 2px rgba(0,0,0,.18); }
+  .btn-3d:disabled{ filter:grayscale(.3) brightness(.9); cursor:not-allowed; transform:none; }
+
+  .btn-3d-light{
+    color:#0b5cff; background:linear-gradient(180deg,#ffffff 0%, #eef3ff 100%);
+    box-shadow: 0 1px 0 #d6e2ff, 0 2px 0 #c3d5ff, 0 3px 0 #b1c7ff, 0 4px 0 #9fb9ff, 0 8px 14px rgba(11,92,255,.18);
+    border:1px solid #dbe6ff; text-shadow:none;
+  }
+  .btn-3d-green{
+    background: linear-gradient(180deg,#1cd48f 0%, #0aa17a 55%, #088a68 100%);
+    box-shadow: 0 1px 0 #0a8f6b, 0 2px 0 #088a68, 0 3px 0 #067656, 0 4px 0 #056146, 0 10px 20px rgba(10,161,122,.35);
+  }
+
+  .tab-btn{ position:relative; padding:.7rem 1.1rem; border-radius:14px; font-weight:700; font-size:.86rem; white-space:nowrap; transition: all .18s ease; border:1px solid #e3ebff; color:#334155; background:#f7faff; cursor:pointer; }
+  .tab-btn.active{ color:#fff; background:linear-gradient(180deg,#3b82ff, #0b5cff 60%, #0849c7); border-color:#0b5cff; box-shadow: 0 6px 16px rgba(11,92,255,.3); }
+
+  .question-card{
+    background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+    border:1px solid #e3ebff; border-radius: 22px;
+    box-shadow: 0 2px 4px rgba(15,23,42,.03), 0 12px 28px rgba(11,92,255,.06);
+    position:relative; overflow:hidden; animation: cardIn .35s ease both;
+  }
+  .question-card::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:6px;
+    background: linear-gradient(180deg,#3b82ff, #0b5cff 60%, #0849c7);
+    border-radius:22px 0 0 22px;
+  }
+  @keyframes cardIn{ from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
+
+  .qnum-badge{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-width:2.6em; height:2.6em; padding:0 .6em;
+    background: linear-gradient(180deg,#3b82ff, #0b5cff 60%, #0849c7);
+    color:#fff; font-weight:800; font-size:.9rem; border-radius:14px;
+    margin-right:.6rem; vertical-align:middle; flex-shrink:0;
+  }
+
+  .qtext{ font-size:1.045rem; line-height:1.85; color:#0f172a; font-weight:600; }
+  @media(min-width:768px){ .qtext{ font-size:1.11rem; } }
+
+  .option-label{
+    position:relative; display:flex; align-items:flex-start; gap:.75rem;
+    padding:.9rem 1rem; border-radius:16px; cursor:pointer;
+    border:1.6px solid #e5edff; background:#ffffff; transition: all .16s ease;
+  }
+  .option-label:hover{ border-color:#9db9ff; background:#f6f9ff; transform:translateY(-1px); }
+
+  .letter-box{
+    flex-shrink:0; width:2.1rem; height:2.1rem; display:flex; align-items:center; justify-content:center;
+    border-radius:11px; font-weight:800; font-size:.85rem; color:#46557a;
+    background:linear-gradient(180deg,#ffffff,#eef3ff); border:1.6px solid #d6e2ff;
+  }
+  .option-radio{ display:none; }
+  .option-radio:checked + .option-label{ border-color:#0b5cff; background: linear-gradient(180deg,#f3f7ff, #e7efff); }
+  .option-radio:checked + .option-label .letter-box{ background: linear-gradient(180deg,#3b82ff, #0b5cff 60%, #0849c7); border-color:#0b5cff; color:#fff; }
+
+  .option-correct{ background: linear-gradient(180deg,#effcf6, #d8f8ea) !important; border-color:#0aa17a !important; }
+  .option-correct .letter-box{ background: linear-gradient(180deg,#1cd48f, #0aa17a 60%, #088a68) !important; color:#fff !important; border-color:#0aa17a !important; }
+  .option-wrong{ background: linear-gradient(180deg,#fff1f3, #ffe1e5) !important; border-color:#e0344d !important; }
+  .option-wrong .letter-box{ background: linear-gradient(180deg,#f0546a, #e0344d 60%, #b71f3b) !important; color:#fff !important; border-color:#e0344d !important; }
+
+  .hl{ background:#fef08a; color:#854d0e; padding:1px 5px; border-radius:5px; font-weight:700; }
+  .hl-correct{ background:#d1fae5; color:#065f46; padding:1px 5px; border-radius:5px; font-weight:700; }
+  .hl-wrong{ background:#fee2e2; color:#991b1b; padding:1px 5px; border-radius:5px; font-weight:700; }
+
+  .badge-mark{ display:inline-flex; align-items:center; font-size:10.5px; font-weight:800; color:#0b5cff; background:#e7efff; padding:3px 9px; border-radius:999px; margin-left:.5em; vertical-align:middle; border:1px solid #d6e2ff; }
+  .badge-correct{ background: linear-gradient(180deg,#1cd48f, #0aa17a); color:#fff; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; }
+  .badge-wrong{ background: linear-gradient(180deg,#f0546a, #e0344d); color:#fff; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; }
+
+  .timer-pill{
+    background: linear-gradient(180deg,#ffffff,#eef3ff); color:#0b5cff; font-weight:800; font-size:1rem;
+    padding:.45rem 1rem; border-radius:12px; border:1px solid #dbe6ff;
+    font-variant-numeric: tabular-nums; min-width:96px; text-align:center;
+  }
+  .timer-warn{ color:#e0344d; animation: pulse 1.2s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.55} }
+
+  .progress-bar-outer{ height:6px; background:#e7efff; border-radius:999px; overflow:hidden; }
+  .progress-bar-inner{ height:100%; background:linear-gradient(90deg,#3b82ff,#0b5cff); border-radius:999px; transition: width .35s ease; }
+
+  .fingerprint-hash{ font-family:ui-monospace,monospace; font-size:10px; background:#eef3ff; padding:3px 6px; border-radius:5px; word-break:break-all; }
+
+  .admin-row{ transition: background .12s ease; }
+  .admin-row:hover{ background:#f3f7ff; cursor:pointer; }
+
+  .modal-scroll::-webkit-scrollbar{ width:8px; }
+  .modal-scroll::-webkit-scrollbar-thumb{ background:#c9d8ff; border-radius:8px; }
+
+  .pill-heading{ display:inline-flex; align-items:center; font-size:.78rem; font-weight:800; color:#0b5cff; background:#e7efff; padding:5px 12px; border-radius:999px; }
+
+  @media (max-width:640px){
+    .btn-3d{ padding:.85rem 1.1rem; font-size:.92rem; }
+    .qnum-badge{ min-width:2.2em; height:2.2em; font-size:.8rem; }
+    .qtext{ font-size:.98rem; }
+    #main-title{ font-size: 2rem; }
+  }
+  @keyframes popIn { 0%{opacity:0;transform:scale(.95)} 100%{opacity:1;transform:scale(1)} }
+</style>
+</head>
+<body class="pb-24">
+
+<!-- ========== HEADER ========== -->
+<div class="pt-8 pb-4 relative">
+  <div class="max-w-5xl mx-auto px-4 flex items-center justify-between">
+    <div>
+      <div class="text-[18px] font-black tracking-[4px] text-primary/70 uppercase mb-1">Studycare</div>
+      <h1 id="main-title" class="font-extrabold cursor-pointer select-none tracking-tight leading-tight">
+        Brilliant <span style="background:linear-gradient(180deg,#60a5fa,#0b5cff 60%,#0849c7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">Biology 5</span>
+      </h1>
+      <p class="text-sm md:text-base text-slate-500 font-semibold mt-1">• 70 MCQs • 60 Minutes</p>
+    </div>
+    <div class="hidden md:flex items-center gap-2">
+      <div class="pill-heading">🔒 Forensic Mode</div>
+      <div class="pill-heading">📘 Bihar Board</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== START SCREEN ========== -->
+<div class="max-w-3xl mx-auto px-4 my-4" id="start-screen">
+  <div class="glass rounded-3xl p-6 md:p-8 shadow-[0_10px_40px_-12px_rgba(11,92,255,.25)]">
+    <div class="rounded-2xl p-5 mb-6" style="background:linear-gradient(135deg,#eaf1ff,#dfe9ff); border:1px solid #d6e2ff;">
+      <div class="flex items-start gap-3">
+        <div class="text-2xl">📝</div>
+        <div>
+          <h4 class="text-primary font-bold mb-1">Instructions for Candidates</h4>
+          <ul class="text-sm space-y-1 text-slate-700 list-disc ml-4">
+            <li>Total Objective Questions: <b>70</b> | <b>Time: 60 Mins</b></li>
+            <li>Section-B: Short Answer (Q1-20, 2 marks) & Long Answer (Q21-26, 5 marks)</li>
+            <li>No negative marking for wrong answers.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <label class="block text-sm font-bold text-ink mb-2">Your Full Name</label>
+    <input type="text" id="username"
+      class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none mb-6 transition-all text-lg bg-white"
+      placeholder="Enter your name to begin">
+    <button class="btn-3d w-full text-lg" onclick="startQuiz()">
+      <span class="text-xl">▶</span> Start Test
+    </button>
+  </div>
+</div>
+
+<!-- ========== QUIZ SCREEN ========== -->
+<div id="quiz-screen" class="hidden">
+  <div class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/70 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 flex items-center justify-center text-white font-black shadow-md">BR</div>
+        <div class="min-w-0">
+          <div class="text-xs text-slate-500 font-semibold">Brilliant Biology 5 <span id="progress" class="text-primary font-black"></span></div>
+          <div class="text-sm font-extrabold text-ink truncate">Class 12 • 2027</div>
+        </div>
+      </div>
+      <div id="timer-display" class="timer-pill">1:00:00</div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 pb-2">
+      <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar" style="width:0%"></div></div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto">
+      <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn active">Section A • Objective</button>
+      <button onclick="switchTab('desc')" id="tab-desc" class="tab-btn">Section B • Subjective</button>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-3 md:px-4 mt-4" id="all-questions-container"></div>
+  <div id="subjective-container" class="hidden max-w-5xl mx-auto px-3 md:px-4 mt-4"><div id="desc-ans-container" class="space-y-4"></div></div>
+
+  <div class="text-center mt-10 mb-6 px-4">
+    <button id="submit-btn" class="btn-3d btn-3d-green w-full md:w-auto text-lg md:px-16" onclick="promptSubmit()">
+      <span class="text-xl">✅</span> Submit Test
+    </button>
+  </div>
+
+  <div id="inline-score-display" class="hidden max-w-5xl mx-auto px-3 md:px-4 mb-10">
+    <div class="card p-6 text-center animate-[popIn_.35s_ease-out]">
+      <div class="pill-heading mb-3">📊 Your Result</div>
+      <div class="flex justify-center flex-wrap gap-8 items-center mt-2">
+        <div><div class="text-5xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-slate-500 font-bold mt-1">SCORE / 70</div></div>
+        <div class="w-px h-14 bg-slate-200 hidden md:block"></div>
+        <div><div class="text-5xl font-black text-emerald-600" id="inline-percentage">0%</div><div class="text-xs text-slate-500 font-bold mt-1">PERCENTAGE</div></div>
+      </div>
+      <div class="flex justify-center flex-wrap gap-3 mt-5 text-sm font-bold">
+        <span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-xl" id="inline-correct">✅ 0 Correct</span>
+        <span class="text-red-700 bg-red-50 border border-red-200 px-4 py-2 rounded-xl" id="inline-wrong">❌ 0 Wrong</span>
+        <span class="text-slate-600 bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl" id="inline-left">⚪ 0 Skipped</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ADMIN SCREEN ========== -->
+<div class="hidden max-w-7xl mx-auto my-6 p-4 md:p-6" id="admin-screen">
+  <div class="card p-5 md:p-6 shadow-xl">
+    <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+      <div>
+        <div class="pill-heading mb-1">🔒 Forensic Admin</div>
+        <h2 class="text-xl md:text-2xl font-extrabold text-ink">Session Analytics</h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search name, IP, device..." class="px-3 py-2 rounded-xl border border-slate-200 outline-none text-sm w-56 focus:border-primary">
+        <button class="btn-3d btn-3d-light text-sm py-2 px-4" onclick="loadAdminData()">🔄 Refresh</button>
+        <button class="btn-3d btn-3d-green text-sm py-2 px-4" onclick="exportToCSV()">⬇ CSV</button>
+        <button class="btn-3d btn-3d-light text-sm py-2 px-4" onclick="exitAdmin()">Exit</button>
+      </div>
+    </div>
+    <div class="overflow-x-auto rounded-xl border border-slate-200">
+      <table class="w-full text-sm text-left whitespace-nowrap">
+        <thead class="bg-gradient-to-b from-blue-500 to-blue-700 text-white text-xs uppercase tracking-wider">
+          <tr><th class="p-3">Time</th><th class="p-3">Event</th><th class="p-3">Name</th><th class="p-3">Score</th><th class="p-3">✅</th><th class="p-3">❌</th><th class="p-3">Clicks</th><th class="p-3">Tabs</th><th class="p-3">Device</th></tr>
+        </thead>
+        <tbody id="admin-table-body" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL ========== -->
+<div id="userModal" class="hidden fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex justify-center items-center p-3">
+  <div class="bg-white rounded-3xl shadow-2xl w-full max-w-5xl max-h-[95vh] flex flex-col overflow-hidden animate-[popIn_.2s_ease-out]">
+    <div class="flex justify-between items-center p-4 border-b bg-slate-50">
+      <h2 id="modal-title" class="text-lg font-extrabold text-primary truncate">User Forensics</h2>
+      <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-red-500 hover:border-red-300 text-2xl leading-none flex items-center justify-center">&times;</button>
+    </div>
+    <div id="modal-body" class="modal-scroll p-4 md:p-6 overflow-y-auto space-y-5 text-sm"></div>
+  </div>
+</div>
+
+<!-- ========== MAIN SCRIPT ========== -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, push, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
+  authDomain: "studycare-physics.firebaseapp.com",
+  databaseURL: "https://studycare-physics-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "studycare-physics",
+  storageBucket: "studycare-physics.firebasestorage.app",
+  messagingSenderId: "72712119080",
+  appId: "1:72712119080:web:4476868e6eb2b4ad28661d"
+};
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+window.firebaseDB = database; window.firebaseRef = ref; window.firebasePush = push; window.firebaseRunTransaction = runTransaction; window.firebaseGet = get;
+
+const LETTERS = ['A','B','C','D'];
+
+// ============ 70 BIOLOGY QUESTIONS (Set 5 Complete) ============
+const questions = [
+    {id:1, q:"The chromosome number of a gamete, which represents one complete set of chromosomes, is written as", o:["n", "2n", "3n", "4n"], a:"A"},
+    {id:2, q:"The time from the birth of an organism to its natural death is called its", o:["juvenile phase", "reproductive phase", "senescent phase", "life span"], a:"D"},
+    {id:3, q:"A unisexual flower that bears only pistils is described as", o:["cleistogamous", "bisexual", "staminate", "pistillate"], a:"D"},
+    {id:4, q:"In most flowering plants, only one of the four megaspores develops into the embryo sac. This method of embryo sac formation is called", o:["polyembryony", "parthenocarpy", "monosporic development", "apomixis"], a:"C"},
+    {id:5, q:"In which of the following does the thalamus also contribute to the formation of the fruit?", o:["Tomato", "Pea", "Mango", "Apple"], a:"D"},
+    {id:6, q:"In Vallisneria, the female flower reaches the surface of water by means of", o:["floating leaves", "insects", "air bladders", "a long stalk"], a:"D"},
+    {id:7, q:"The special cellular thickenings present at the micropylar tip of the synergids are called", o:["germ pores", "filiform apparatus", "polar nuclei", "antipodals"], a:"B"},
+    {id:8, q:"Which of the following seeds retains a persistent, residual nucellus called perisperm?", o:["Black pepper", "Groundnut", "Bean", "Pea"], a:"A"},
+    {id:9, q:"Fruits that develop only from the ovary after fertilisation, with no other floral part taking part, are called", o:["false fruits", "parthenocarpic fruits", "apomictic fruits", "true fruits"], a:"D"},
+    {id:10, q:"A defect in which part of a human sperm would most directly reduce the energy available for its movement?", o:["acrosome", "head", "neck", "middle piece"], a:"D"},
+    {id:11, q:"The embedding of the blastocyst in the endometrium of the uterus is called", o:["parturition", "ovulation", "implantation", "gastrulation"], a:"C"},
+    {id:12, q:"The process by which sperms gain the ability to fertilise the ovum inside the female reproductive tract is called", o:["spermiogenesis", "insemination", "spermiation", "capacitation"], a:"D"},
+    {id:13, q:"During pregnancy, the developing embryo floats in the fluid present in the", o:["yolk sac", "amniotic cavity", "placenta", "oviduct"], a:"B"},
+    {id:14, q:"Which of the following hormones is secreted by the placenta during pregnancy?", o:["Human chorionic gonadotropin (hCG)", "Oxytocin", "Gonadotropin releasing hormone (GnRH)", "Prolactin"], a:"A"},
+    {id:15, q:"Which of the following shows the correct path of sperms from the seminiferous tubules?", o:["Vasa efferentia → rete testis → vas deferens → epididymis", "Rete testis → vasa efferentia → epididymis → vas deferens", "Rete testis → epididymis → vasa efferentia → vas deferens", "Vas deferens → epididymis → vasa efferentia → rete testis"], a:"B"},
+    {id:16, q:"The 'once a week' oral contraceptive pill Saheli contains", o:["a non-steroidal preparation", "copper ions", "only oestrogen", "a spermicidal cream"], a:"A"},
+    {id:17, q:"In tubectomy, a small part of which structure is removed or tied up?", o:["Vas deferens", "Uterus", "Fallopian tube", "Ovary"], a:"C"},
+    {id:18, q:"In the IUI (intra-uterine insemination) technique, the semen collected from the husband or a healthy donor is artificially introduced into the", o:["uterus", "vagina", "abdominal cavity", "ovary"], a:"A"},
+    {id:19, q:"The ABO blood groups in human beings are controlled by three alleles of the gene I. How many different genotypes are possible?", o:["3", "4", "6", "8"], a:"C"},
+    {id:20, q:"In codominance, the F1 generation", o:["resembles only the dominant parent", "resembles both parents", "resembles only the recessive parent", "shows a blend intermediate between the two parents"], a:"B"},
+    {id:21, q:"In honeybees, a male (drone) develops from", o:["a fertilised egg and is diploid", "a fertilised egg and is haploid", "an unfertilised egg and is diploid", "an unfertilised egg and is haploid"], a:"D"},
+    {id:22, q:"Which one of the following is a Mendelian disorder?", o:["Haemophilia", "Turner's syndrome", "Down's syndrome", "Klinefelter's syndrome"], a:"A"},
+    {id:23, q:"A cross between true-breeding red-flowered and white-flowered snapdragon plants gives pink-flowered F1 plants. This is an example of", o:["codominance", "multiple allelism", "incomplete dominance", "epistasis"], a:"C"},
+    {id:24, q:"Linking of amino acids to their cognate tRNA in the presence of ATP is called", o:["capping", "aminoacylation of tRNA", "splicing", "transformation"], a:"B"},
+    {id:25, q:"The genetic material of tobacco mosaic virus (TMV) is", o:["both DNA and RNA", "RNA", "protein", "DNA"], a:"B"},
+    {id:26, q:"Which pair of nitrogenous bases are purines?", o:["Cytosine and uracil", "Thymine and guanine", "Adenine and guanine", "Uracil and thymine"], a:"C"},
+    {id:27, q:"At the 3'-end of a polynucleotide chain, the sugar has a free", o:["3'-OH group", "5'-phosphate group", "nitrogenous base", "hydrogen bond"], a:"A"},
+    {id:28, q:"In Griffith's experiment, mice injected with a mixture of heat-killed S strain and live R strain bacteria died because", o:["the mixture contained a poisonous protein", "the R strain bacteria were transformed into virulent bacteria", "the R strain bacteria are always virulent", "the heat-killed S strain bacteria became alive again"], a:"B"},
+    {id:29, q:"The technique of DNA fingerprinting was initially developed by", o:["Matthew Meselson", "Alfred Hershey", "Frederick Griffith", "Alec Jeffreys"], a:"D"},
+    {id:30, q:"The idea that the long neck of the giraffe evolved by continuous stretching and was passed on to the next generation was given by", o:["Haeckel", "Lamarck", "Darwin", "Hugo de Vries"], a:"B"},
+    {id:31, q:"Karl Ernst von Baer disproved Ernst Haeckel's embryological support for evolution by noting that", o:["embryos of vertebrates never have gill slits", "acquired characters are never inherited", "embryos never pass through the adult stages of other animals", "all organisms have a common ancestor"], a:"C"},
+    {id:32, q:"The rapid appearance of bacteria resistant to antibiotics is an example of", o:["special creation", "natural selection of pre-existing variation", "use and disuse of organs", "inheritance of acquired characters"], a:"B"},
+    {id:33, q:"Which human ancestor used hides to protect the body and buried the dead?", o:["Ramapithecus", "Homo habilis", "Neanderthal man", "Homo erectus"], a:"C"},
+    {id:34, q:"Who showed that life did not come out of killed yeast in pre-sterilised flasks, thus disproving spontaneous generation?", o:["Louis Pasteur", "Lamarck", "Oparin", "Stanley Miller"], a:"A"},
+    {id:35, q:"The immune response mediated by antibodies present in the blood is called", o:["auto-immunity", "innate immunity", "humoral immune response", "cell-mediated immune response"], a:"C"},
+    {id:36, q:"Which cells of the human body are mainly attacked by HIV, causing a decrease in their number?", o:["Helper T-lymphocytes", "B-lymphocytes", "Red blood cells", "Neutrophils"], a:"A"},
+    {id:37, q:"Tuberculosis spreads from an infected person to a healthy person mainly through", o:["mosquito bites", "contaminated food", "air-borne droplets", "blood transfusion"], a:"C"},
+    {id:38, q:"Rheumatoid arthritis, in which the body attacks its own cells, is an example of", o:["an infectious disease", "an allergy", "an auto-immune disease", "a deficiency disease"], a:"C"},
+    {id:39, q:"Which of the following helps in preventing drug and alcohol abuse among adolescents?", o:["Avoiding undue peer pressure", "Hiding personal problems from parents", "Ignoring warning signs in a friend", "Pushing the child to perform beyond his or her limits"], a:"A"},
+    {id:40, q:"Which fish is introduced into ponds to feed on mosquito larvae?", o:["Rohu", "Catla", "Hilsa", "Gambusia"], a:"D"},
+    {id:41, q:"Which one of these fishes is caught from the sea and not reared in freshwater ponds?", o:["Catla", "Rohu", "Pomfret", "Mrigal"], a:"C"},
+    {id:42, q:"Himgiri, a variety resistant to leaf and stripe rust and hill bunt, is a variety of", o:["cauliflower", "wheat", "rice", "brinjal"], a:"B"},
+    {id:43, q:"A mule, produced by crossing a female horse with a male donkey, is an example of", o:["inbreeding", "mutation breeding", "interspecific hybridisation", "out-crossing within a breed"], a:"C"},
+    {id:44, q:"In controlled breeding of cattle by artificial insemination, the semen collected from the chosen male", o:["can be frozen and transported for later use", "is first fertilised in a test tube", "is injected directly into the ovary", "must be used within one hour"], a:"A"},
+    {id:45, q:"The greater the BOD of waste water,", o:["the cleaner the water is", "the more oxygen it has dissolved in it", "the less organic matter it contains", "the more is its polluting potential"], a:"D"},
+    {id:46, q:"The technology of biogas production in India was developed mainly due to the efforts of", o:["IARI and KVIC", "GEAC and NACO", "IUCN and WHO", "WHO and NACO"], a:"A"},
+    {id:47, q:"Lipases are used in detergent formulations because they", o:["kill bacteria on clothes", "help remove oily stains from the laundry", "make the detergent foam more", "give a pleasant smell to clothes"], a:"B"},
+    {id:48, q:"Ladybird beetles are useful in biological control because they feed on", o:["honeybees", "aphids", "mosquitoes", "earthworms"], a:"B"},
+    {id:49, q:"In recombinant DNA technology, the enzyme that joins the gene of interest to the cut vector is", o:["DNA ligase", "RNA polymerase", "reverse transcriptase", "restriction endonuclease"], a:"A"},
+    {id:50, q:"Taq polymerase remains active at the high temperature used to denature DNA in PCR. It is obtained from", o:["Agrobacterium tumefaciens", "Thermus aquaticus", "Escherichia coli", "Bacillus thuringiensis"], a:"B"},
+    {id:51, q:"When a foreign DNA is inserted into the coding sequence of β-galactosidase, the recombinant colonies grown on a chromogenic substrate", o:["produce red colour", "do not grow at all", "do not produce any colour", "produce blue colour"], a:"C"},
+    {id:52, q:"In a continuous culture system, used medium is drained out and fresh medium is added in order to", o:["kill the old cells", "keep the cells in their most active log phase", "separate the product from the cells", "stop the growth of the cells"], a:"B"},
+    {id:53, q:"Which body has been set up by the Indian Government to decide the validity of GM research and the safety of introducing GM organisms for public services?", o:["CPCB (Central Pollution Control Board)", "GEAC (Genetic Engineering Approval Committee)", "NACO (National AIDS Control Organisation)", "IARI (Indian Agricultural Research Institute)"], a:"B"},
+    {id:54, q:"PCR helps in the early diagnosis of HIV in suspected AIDS patients because it can", o:["count the lymphocytes in the blood", "produce antibodies against the virus", "kill the virus in the blood", "detect a very low amount of viral nucleic acid by amplifying it"], a:"D"},
+    {id:55, q:"Recombinant therapeutics are preferred over similar products isolated from non-human sources because they", o:["act faster than all other drugs", "do not induce unwanted immunological responses", "are always cheaper to produce", "can be taken without any prescription"], a:"B"},
+    {id:56, q:"In mycorrhizae, the fungal partner mainly absorbs which nutrient from the soil and passes it to the plant?", o:["Oxygen", "Phosphorus", "Nitrogen", "Carbon"], a:"B"},
+    {id:57, q:"Which of the following is NOT an adaptation of parasites?", o:["A well-developed digestive system", "Loss of unnecessary sense organs", "High reproductive capacity", "Suckers to cling on to the host"], a:"A"},
+    {id:58, q:"Which of the following organisms breeds only once in its lifetime?", o:["Most birds", "Pacific salmon fish", "Most mammals", "Oysters"], a:"B"},
+    {id:59, q:"The prickly pear cactus that spread over millions of hectares of rangeland in Australia was finally brought under control by", o:["spraying chemical herbicides", "introducing grazing cattle", "burning the rangeland", "introducing a cactus-feeding moth from its natural habitat"], a:"D"},
+    {id:60, q:"Under unfavourable conditions, many zooplankton species in lakes and ponds enter a stage of suspended development called", o:["migration", "aestivation", "diapause", "hibernation"], a:"C"},
+    {id:61, q:"The pyramid of biomass in a sea is generally inverted because", o:["the biomass of fishes far exceeds that of phytoplankton", "decomposers form the base of the pyramid", "energy increases at higher trophic levels", "phytoplankton are more in number than fishes"], a:"A"},
+    {id:62, q:"A network of interconnected food chains in an ecosystem is called", o:["a food web", "an ecological pyramid", "a nutrient cycle", "a trophic level"], a:"A"},
+    {id:63, q:"Plants capture only what percentage of the photosynthetically active radiation (PAR)?", o:["0.1-0.5 per cent", "2-10 per cent", "25-50 per cent", "50-75 per cent"], a:"B"},
+    {id:64, q:"The Red List of threatened species of the world is maintained by", o:["GEAC", "WHO", "NACO", "IUCN"], a:"D"},
+    {id:65, q:"Kaziranga National Park of Assam is famous for the protection of", o:["the snow leopard", "the one-horned rhinoceros", "the Asiatic lion", "the blackbuck"], a:"B"},
+    {id:66, q:"In the species-area relationship log S = log C + Z log A, the value of Z for small areas lies in the range", o:["0.01 to 0.02", "0.1 to 0.2", "0.6 to 1.2", "2.0 to 3.0"], a:"B"},
+    {id:67, q:"In the Chipko Movement of 1974 in the Garhwal Himalayas, local women protected trees from the axe of contractors by", o:["hugging them", "filing a case in court", "planting new saplings", "fencing the forest"], a:"A"},
+    {id:68, q:"By the end of 2002, all the buses of Delhi were converted to run on", o:["diesel", "kerosene", "CNG", "petrol"], a:"C"},
+    {id:69, q:"A very high sound level of 150 dB or more, as produced by a jet plane taking off, may", o:["increase the rate of photosynthesis", "damage the ear drums and impair hearing permanently", "improve concentration", "have no effect on human beings"], a:"B"},
+    {id:70, q:"The best solution for the treatment of electronic wastes, provided it is carried out in an environment-friendly manner, is", o:["recycling", "burying in landfills", "dumping in rivers", "open burning"], a:"A"}
+];
+
+// ============ DESCRIPTIVE QUESTIONS ============
+const shortAnswerData = [
+    ["Q.1. What is triple fusion? Why is fertilisation in flowering plants called double fertilisation?", "Ans. Triple fusion is the fusion of a male gamete with the two polar nuclei in the central cell, forming the triploid primary endosperm nucleus (PEN). The other male gamete fuses with the egg (syngamy) to form the zygote. As two types of fusion take place in one embryo sac, it is called double fertilisation."],
+    ["Q.2. Draw a labelled diagram of the pistil of Hibiscus.", "Ans. The pistil of Hibiscus is multicarpellary and syncarpous (five fused carpels). It has three parts—a five-lobed stigma, a long slender style and a swollen basal ovary seated on the thalamus. (Diagram should show: Stigma, Style, Ovary, Thalamus)."],
+    ["Q.3. What is Down's syndrome? Write its cause and two symptoms.", "Ans. Down's syndrome is a chromosomal disorder described by Langdon Down (1866). It is caused by the presence of an additional copy of chromosome number 21 (trisomy of 21). Symptoms— (i) The affected individual is short statured with a small round head and a furrowed tongue. (ii) Physical, psychomotor and mental development is retarded."],
+    ["Q.4. What are Expressed Sequence Tags (ESTs) and Sequence Annotation in the Human Genome Project?", "Ans. The Human Genome Project (HGP) used two major approaches— (i) Expressed Sequence Tags (ESTs) — In this approach, all the genes that are expressed as RNA are identified. (ii) Sequence Annotation — In this approach, the whole genome, with all coding and non-coding sequences, is first sequenced, and functions are assigned to different regions later."],
+    ["Q.5. Draw a labelled diagram of the human foetus within the uterus.", "Ans. The developing foetus lies in the amniotic cavity within the uterus and is connected to the placenta by the umbilical cord. During pregnancy, a plug of mucus closes the cervix. (Diagram should show: Placental villi, Umbilical cord with its vessels, Yolk sac, Cavity of uterus, Embryo, Plug of mucus in cervix)."],
+    ["Q.6. Draw a labelled diagram of the structure of a human sperm.", "Ans. A sperm has a head, a neck, a middle piece and a tail. (Diagram should show: Plasma membrane, Acrosome, Nucleus containing chromosomal material, Neck, Middle piece, Mitochondria (energy source for swimming), Tail)."],
+    ["Q.7. Distinguish between autosomes and sex chromosomes.", "Ans. (i) Autosomes carry genes for body characters, while sex chromosomes help determine sex and also carry other genes. (ii) Autosomes are alike in both sexes, while sex chromosomes differ in males (XY) and females (XX). (iii) There are 22 pairs of autosomes and one pair of sex chromosomes in humans."],
+    ["Q.8. What is transcription? Name the three regions of a transcription unit.", "Ans. Transcription is the process of copying genetic information from one strand of DNA into RNA. Only a segment of DNA is copied, with the help of the enzyme DNA-dependent RNA polymerase. A transcription unit in DNA has three regions— (i) a promoter, (ii) the structural gene, (iii) a terminator."],
+    ["Q.9. Why is HIV called a retrovirus? How does it multiply inside macrophages after entering the body?", "Ans. HIV is called a retrovirus because its RNA genome is copied into DNA by the enzyme reverse transcriptase. HIV enters macrophages, where its RNA replicates to form viral DNA. This viral DNA is incorporated into the host cell's DNA and directs the infected cells to produce virus particles, so macrophages act as an HIV factory."],
+    ["Q.10. What are primary and secondary lymphoid organs? Give examples.", "Ans. Primary lymphoid organs — These are the organs where immature lymphocytes differentiate into antigen-sensitive lymphocytes, e.g. bone marrow and thymus. Secondary lymphoid organs — These provide the sites for interaction of lymphocytes with the antigen, e.g. spleen, lymph nodes, tonsils, Peyer's patches of small intestine and appendix."],
+    ["Q.11. Name the species of Plasmodium that cause malaria. Which of them causes the most serious malignant malaria?", "Ans. Malaria is caused by different species of the protozoan Plasmodium, namely Plasmodium vivax, Plasmodium malariae and Plasmodium falciparum. They are transmitted by the female Anopheles mosquito. Malignant malaria, the most serious type, is caused by Plasmodium falciparum. It can even be fatal."],
+    ["Q.12. What are opioids? Name the source and the chemical name of heroin.", "Ans. Opioids are the drugs that bind to specific opioid receptors present in the central nervous system and the gastrointestinal tract. Heroin is chemically diacetylmorphine. It is obtained by acetylation of morphine, which is extracted from the latex of the poppy plant, Papaver somniferum. Heroin is a depressant and slows down body functions."],
+    ["Q.13. What is inbreeding depression? Why does continued inbreeding lead to it?", "Ans. Continued close inbreeding among closely related individuals of the same breed usually reduces fertility and even productivity. This is called inbreeding depression. It occurs because inbreeding increases homozygosity. So harmful recessive genes, which remain hidden in the heterozygous condition, come together in the homozygous form and express themselves in the progeny of the animals."],
+    ["Q.14. What are biofertilisers? Name two nitrogen-fixing bacteria used as biofertilisers.", "Ans. Biofertilisers are organisms that enrich the nutrient quality of the soil. The main sources of biofertilisers are bacteria, fungi and cyanobacteria. Examples— (i) Rhizobium, which fixes nitrogen in the root nodules of leguminous plants. (ii) Azotobacter, a free-living bacterium in the soil."],
+    ["Q.15. What is a selectable marker in a cloning vector? Name the antibiotic-resistance genes commonly used as selectable markers for E. coli.", "Ans. A selectable marker is a gene in a cloning vector that helps in identifying and eliminating non-transformants and selectively permits the growth of the transformants. The genes encoding resistance to ampicillin, chloramphenicol, tetracycline or kanamycin are useful selectable markers for E. coli, because normal E. coli cells carry no resistance against any of these antibiotics."],
+    ["Q.16. What are genetically modified organisms (GMOs)? Write any two benefits of GM plants.", "Ans. Plants, bacteria, fungi and animals whose genes have been altered by manipulation are called genetically modified organisms (GMOs). Benefits of GM plants— (i) They are more tolerant to abiotic stresses such as cold, drought, salt and heat. (ii) They have enhanced nutritional value, e.g. vitamin A enriched rice."],
+    ["Q.17. In what different ways can the density of a population be measured? Give examples.", "Ans. Population density is generally measured in numbers, e.g. deer in a forest. Where numbers mislead, per cent cover or biomass is used, e.g. one huge banyan tree versus 200 Parthenium plants. Relative density may serve, e.g. fish caught per trap. Indirect measures are also used, e.g. tiger pug marks and faecal pellets."],
+    ["Q.18. What are primary productivity and secondary productivity?", "Ans. Primary productivity — It is the rate of biomass production by plants during photosynthesis per unit area over a time period. Gross primary productivity minus respiration losses gives the net primary productivity. Secondary productivity — It is the rate of formation of new organic matter by consumers."],
+    ["Q.19. Draw a labelled diagram showing the stages of succession of plants on a bare rock (xerarch succession).", "Ans. (Diagram should show: 1. Bare rock, 2. Lichen stage (pioneers), 3. Bryophyte (moss) stage, 4. Herb stage, 5. Shrub stage, 6. Forest (climax) stage). Lichens are the pioneer species, and a forest is the climax community."],
+    ["Q.20. What is global warming? Write two of its effects.", "Ans. The rise in the mean temperature of the Earth due to increased greenhouse gases is called global warming. In the past century, the Earth's temperature has risen by 0.6 °C. Effects— (i) Odd climatic changes, e.g. El Nino effect. (ii) Melting of polar ice caps, causing a rise in sea level."]
+];
+
+const longAnswerData = [
+    ["Q.21. What is contraception? Describe the different methods of contraception.", "Ans. Contraception is the prevention of pregnancy by using different methods.<br>(i) <b>Natural methods</b> — Periodic abstinence, withdrawal (coitus interruptus) and lactational amenorrhea avoid meeting of the ovum and the sperms.<br>(ii) <b>Barrier methods</b> — Condoms, diaphragms, cervical caps and vaults prevent the ovum and sperms from meeting physically.<br>(iii) <b>Intra-uterine devices</b> — Lippes loop, CuT, Cu7 and LNG-20 are inserted into the uterus.<br>(iv) <b>Oral pills</b> — Pills of progestogens or progestogen-estrogen combination inhibit ovulation and implantation. Saheli is a non-steroidal, once-a-week pill.<br>(v) <b>Surgical methods</b> — Vasectomy in males and tubectomy in females block gamete transport.<br>Injections and implants under the skin are also used. An ideal contraceptive is reversible and has the least side effects."],
+    ["Q.22. What is pedigree analysis? Draw the symbols used in human pedigree analysis.", "Ans. Pedigree analysis is the study of the inheritance of a trait in several generations of a family. Since control crosses cannot be made in human beings, the family history is studied with the help of a chart called a pedigree. It is used to find out whether a trait is dominant or recessive, and whether it is linked to the sex chromosome. It also helps in genetic counselling for disorders such as haemophilia and sickle-cell anaemia."],
+    ["Q.23. Answer both parts:<br>(a) Why must a host cell be made competent? How is recombinant DNA introduced into it?<br>(b) What are nucleases? Distinguish between exonucleases and endonucleases.", "Ans. <b>(a)</b> DNA is a hydrophilic molecule, so it cannot pass through cell membranes. Hence bacterial cells are made competent by treating them with a divalent cation such as calcium. This increases the entry of DNA through pores in the cell wall. Recombinant DNA is forced into the cells by incubating them with it on ice, giving a brief heat shock at 42 °C and putting them back on ice.<br><br><b>(b)</b> Nucleases are enzymes that cleave nucleic acids. Restriction enzymes belong to this class and are called molecular scissors. The differences are given below—<br>(i) Exonucleases remove nucleotides from the ends of the DNA, while endonucleases make cuts at specific positions within the DNA.<br>(ii) Exonucleases do not recognise a specific internal sequence, while restriction endonucleases, e.g. EcoRI, recognise a specific palindromic sequence."],
+    ["Q.24. Describe the double helix model of DNA with a labelled diagram.", "Ans. The double helix model of DNA was proposed by Watson and Crick in 1953, based on X-ray diffraction data.<br>(i) DNA is made of two polynucleotide chains, whose backbone is formed by sugar and phosphates. The bases project inside.<br>(ii) The two chains are antiparallel.<br>(iii) Adenine pairs with thymine by two hydrogen bonds, and guanine with cytosine by three hydrogen bonds.<br>(iv) The two chains are coiled in a right-handed fashion. The pitch of the helix is 3.4 nm, with about 10 base pairs in each turn."],
+    ["Q.25. What is plant tissue culture? Explain totipotency, explant and micropropagation.", "Ans. Plant tissue culture is the technique of growing whole plants from cells, tissues or organs under sterile conditions in a special nutrient medium.<br>(i) <b>Explant</b> — Any part of a plant taken out and grown in a test tube under sterile conditions is called an explant.<br>(ii) <b>Totipotency</b> — The capacity of a cell or explant to generate a whole plant is called totipotency.<br>(iii) <b>Micropropagation</b> — Producing thousands of plants in a short time through tissue culture is called micropropagation. The plants are genetically identical to the original plant and are called somaclones, e.g. tomato, banana and apple.<br>The nutrient medium provides sucrose, inorganic salts, vitamins, amino acids and growth regulators like auxins and cytokinins. Virus-free plants are also obtained by meristem culture."],
+    ["Q.26. Write short notes on any two of the following:<br>(a) Pest-resistant plants<br>(b) Defences of prey against predators<br>(c) Ex situ conservation", "Ans. <b>(a) Pest-resistant plants:</b> Pest-resistant plants withstand pest attack and so reduce the use of pesticides. They may be developed by conventional breeding or by genetic engineering. Two genetically modified examples are— (i) Bt cotton — It carries cry genes of Bacillus thuringiensis, whose toxic proteins kill insects such as the cotton bollworm. (ii) Nematode-resistant tobacco — RNA interference silences the specific mRNA of the nematode Meloidogyne incognita, so it cannot survive.<br><br><b>(b) Defences of prey against predators:</b> Prey species have evolved defences against predators. (i) Camouflage — Some insects and frogs are cryptically coloured to avoid detection. (ii) Distasteful prey — The Monarch butterfly is distasteful because of a chemical it acquires from a poisonous weed during its caterpillar stage. (iii) Chemical defence — Plants produce chemicals such as nicotine, caffeine, quinine and cardiac glycosides (in Calotropis) that make them poisonous or distasteful to herbivores.<br><br><b>(c) Ex situ conservation:</b> Ex situ conservation is the protection of threatened plants and animals outside their natural habitat, in special settings. Examples— (i) Zoological parks, botanical gardens and wildlife safari parks. (ii) Seed banks, which preserve seeds of commercially important plants for long periods. (iii) Cryopreservation, which keeps gametes of threatened species viable and fertile for long periods. Eggs can be fertilised in vitro and plants propagated by tissue culture."]
+];
+
+const TOTAL = questions.length;
+let userName = "", userAnswers = new Array(TOTAL).fill(null);
+let clickHistory = {};
+let questionFirstSeen = {};
+let timeLeft = 60 * 60;
+let timerInterval = null, startTime = 0, submitted = false;
+let userIP = "Fetching...", userLocation = "Unknown", ipSource = "-";
+let deviceDetails = {};
+let behavioralData = { tabSwitches: 0, rightClicks: 0, copyAttempts: 0 };
+let globalAdminData = [];
+let currentModalUserIndex = -1;
+let currentModalFilter = 'all';
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtQuestion(text){ let safe = esc(text); safe = safe.replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>'); return safe.replace(/\n/g,'<br>'); }
+
+document.addEventListener("DOMContentLoaded", () => {
+    let shortHtml = shortAnswerData.map(dq => `
+        <div class="card p-5 border-l-4 border-l-primary mb-4">
+            <p class="font-bold text-ink mb-3 text-[15px]">${fmtQuestion(dq[0])}<span class="badge-mark">2 Marks</span></p>
+            <div class="text-sm text-ink bg-blue-50 p-4 rounded-xl overflow-x-auto border border-blue-100"><b class="text-primary">Answer:</b> ${dq[1]}</div>
+        </div>
+    `).join('');
+
+    let longHtml = longAnswerData.map(dq => `
+        <div class="card p-5 border-l-4 border-l-primary mb-4">
+            <p class="font-bold text-ink mb-3 text-[15px]">${fmtQuestion(dq[0])}<span class="badge-mark">5 Marks</span></p>
+            <div class="text-sm text-ink bg-blue-50 p-4 rounded-xl overflow-x-auto border border-blue-100"><b class="text-primary">Answer:</b> ${dq[1]}</div>
+        </div>
+    `).join('');
+
+    document.getElementById('desc-ans-container').innerHTML = `
+        <div class="mb-6">
+            <h3 class="text-lg font-bold text-gray-800 mb-3 ml-1">Short Answer Type Questions (Q1-20)</h3>
+            ${shortHtml}
+        </div>
+        <div>
+            <h3 class="text-lg font-bold text-gray-800 mb-3 ml-1">Long Answer Type Questions (Q21-26)</h3>
+            ${longHtml}
+        </div>
+    `;
+});
+
+function getCanvasFingerprint() {
+    try {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.textBaseline = "top"; ctx.font = "14px 'Arial'";
+        ctx.fillStyle = "#f60"; ctx.fillRect(125, 1, 62, 20);
+        ctx.fillStyle = "#069"; ctx.fillText("Studycare, testing fingerprint!", 2, 15);
+        return btoa(canvas.toDataURL()).slice(-30);
+    } catch(e) { return "Blocked"; }
+}
+
+async function getAudioFingerprint() {
+    try {
+        const context = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 44100, 44100);
+        const oscillator = context.createOscillator();
+        oscillator.type = 'triangle';
+        oscillator.frequency.setValueAtTime(10000, context.currentTime);
+        const compressor = context.createDynamicsCompressor();
+        compressor.threshold.setValueAtTime(-50, context.currentTime);
+        oscillator.connect(compressor); compressor.connect(context.destination);
+        oscillator.start(0);
+        const buffer = await context.startRendering();
+        return buffer.getChannelData(0).slice(4500, 5000).reduce((acc, val) => acc + Math.abs(val), 0).toString().slice(-10);
+    } catch(e) { return "Blocked"; }
+}
+
+async function getHardwareDetails() {
+    let model = ''; let ua = navigator.userAgent;
+    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+        try {
+            const hints = await navigator.userAgentData.getHighEntropyValues(['model', 'platform', 'platformVersion']);
+            if (hints.model && hints.model.trim() !== "") model = hints.model;
+        } catch (e) {}
+    }
+    if (!model || model === "K" || model === "Unknown") {
+        if (/iPhone/i.test(ua)) model = "Apple iPhone";
+        else if (/iPad/i.test(ua)) model = "Apple iPad";
+        else if (/Macintosh/i.test(ua)) model = "Apple Mac";
+        else if (/Android/i.test(ua)) {
+            const m1 = ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/);
+            if (m1 && m1[1] && m1[1] !== "K" && !m1[1].includes("wv")) model = m1[1].trim();
+            else { const m2 = ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/); if (m2 && m2[1] !== "K") model = m2[1].trim(); }
+        } else if (/Windows NT/i.test(ua)) model = "Windows PC";
+        else if (/Linux/i.test(ua)) model = "Linux Device";
+    }
+    if (!model || model === "K") model = "Privacy Blocked (Unknown)";
+    let battery = "API Blocked";
+    try { if (navigator.getBattery) { const bat = await navigator.getBattery(); battery = `${Math.round(bat.level * 100)}% ${bat.charging ? '(Charging)' : ''}`; } } catch(e) {}
+    let net = "Unknown";
+    try { const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection; if (conn) net = `${conn.effectiveType || ''} | ${conn.downlink || '?'}Mbps | RTT: ${conn.rtt || '?'}ms`; } catch(e) {}
+    let gpu = "Unknown";
+    try { const gl = document.createElement('canvas').getContext('webgl'); const dbg = gl.getExtension('WEBGL_debug_renderer_info'); if (dbg) gpu = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL); } catch(e) {}
+    deviceDetails = { ua, model, platform: navigator.platform || '-', screen: `${screen.width}x${screen.height} (${window.devicePixelRatio}x DPR)`, cores: navigator.hardwareConcurrency || '-', memory: navigator.deviceMemory ? navigator.deviceMemory + 'GB' : '-', lang: navigator.language || '-', tz: Intl.DateTimeFormat().resolvedOptions().timeZone || '-', battery, net, gpu, canvasHash: getCanvasFingerprint(), audioHash: await getAudioFingerprint() };
+}
+
+document.addEventListener('visibilitychange', () => { if (document.hidden) behavioralData.tabSwitches++; });
+document.addEventListener('contextmenu', () => { behavioralData.rightClicks++; });
+document.addEventListener('copy', () => { behavioralData.copyAttempts++; });
+
+async function getIPAndLocation() {
+  const sources = [
+    {url:'https://ipapi.co/json/', map:d=>({ip:d.ip, city:d.city, region:d.region, country:d.country_name, org:d.org, src:'ipapi.co'})},
+    {url:'https://ipwho.is/', map:d=>({ip:d.ip, city:d.city, region:d.region, country:d.country, org:d.connection?.isp, src:'ipwho.is'})}
+  ];
+  for (const s of sources) {
+    try {
+      const r = await fetch(s.url); if (!r.ok) continue;
+      const d = await r.json(); const m = s.map(d);
+      if (m.ip) { userIP = m.ip; userLocation = `${m.city||''}, ${m.region||''}, ${m.country||''}`.replace(/^,\s*|,\s*$/g,''); ipSource = m.src; deviceDetails.ipOrg = m.org || '-'; return; }
+    } catch(e) {}
+  }
+  userIP = "Blocked"; ipSource = "none";
+}
+
+getIPAndLocation().then(getHardwareDetails).then(async () => {
+  try {
+    const counterRef = window.firebaseRef(window.firebaseDB, 'global_counter_brilliant5');
+    const res = await window.firebaseRunTransaction(counterRef, c => (c || 0) + 1);
+    if (!res.committed) return;
+    const visitorNum = res.snapshot.val();
+    const resultsRef = window.firebaseRef(window.firebaseDB, 'brilliant_bio_5_results');
+    await window.firebasePush(resultsRef, {
+      name: `User ${visitorNum}`, event: "Website Visit", score:0, correct:0, wrong:0, unattempted:0, timeTaken:"-", totalClicks:0,
+      ip: userIP, ipSource, location: userLocation, deviceModel: deviceDetails.model || 'Unknown', deviceDetails, behavioralData,
+      timestamp: new Date().toLocaleString(), ts: Date.now(), answers: {}, clickHistory: {}
+    });
+  } catch(e) { console.error("Visit log error", e); }
+});
+
+window.tc = 0; window.tt;
+const titleEl = document.getElementById('main-title');
+if (titleEl) {
+  titleEl.addEventListener('click', () => {
+    window.tc++;
+    if (window.tc === 1) window.tt = setTimeout(() => window.tc = 0, 2000);
+    titleEl.style.transform = 'scale(0.96)';
+    setTimeout(() => { titleEl.style.transform = 'scale(1)'; }, 120);
+    if (window.tc >= 5) { clearTimeout(window.tt); window.tc = 0; window.openAdminPanel(); }
+  });
+}
+
+window.startQuiz = function() {
+  userName = document.getElementById('username').value.trim();
+  if (!userName) { alert("Please enter your name!"); return; }
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  window.renderAllQuestions();
+  window.updateProgress();
+  startTime = Date.now();
+  window.startTimer();
+};
+
+window.renderAllQuestions = function() {
+  const container = document.getElementById('all-questions-container');
+  let html = '';
+  questions.forEach((q, index) => {
+    let optionsHTML = q.o.map((opt, i) => `
+      <label class="block relative">
+        <input type="radio" name="q${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
+        <div class="option-label">
+          <span class="letter-box">${LETTERS[i]}</span>
+          <span class="text-[15px] text-ink leading-relaxed flex-1 min-w-0">${esc(opt)}</span>
+        </div>
+      </label>`).join('');
+    html += `
+      <div class="question-card p-4 md:p-6 mb-4 pl-5 md:pl-7" data-qindex="${index}">
+        <div class="flex items-start mb-4">
+          <span class="qnum-badge">${index + 1}</span>
+          <div class="qtext flex-1 min-w-0">${fmtQuestion(q.q)}</div>
+        </div>
+        <div class="flex flex-col gap-2.5">${optionsHTML}</div>
+      </div>`;
+  });
+  container.innerHTML = html;
+};
+
+window.switchTab = function(tab) {
+  ['obj','desc'].forEach(t => {
+    const el = document.getElementById('tab-'+t);
+    if(el) el.classList.toggle('active', t === tab);
+  });
+  document.getElementById('all-questions-container').classList.toggle('hidden', tab !== 'obj');
+  document.getElementById('subjective-container').classList.toggle('hidden', tab !== 'desc');
+};
+
+window.selectOption = function(qi, letter) {
+  if(submitted) return;
+  userAnswers[qi] = letter;
+  if (!clickHistory[qi]) clickHistory[qi] = [];
+  if (!questionFirstSeen[qi]) questionFirstSeen[qi] = Math.floor((Date.now() - startTime)/1000);
+  const timeSpent = Math.floor((Date.now() - startTime)/1000);
+  clickHistory[qi].push({ opt: letter, time: timeSpent });
+  window.updateProgress();
+};
+
+window.updateProgress = function() {
+  const done = userAnswers.filter(a => a !== null).length;
+  const el = document.getElementById('progress');
+  if(el) el.innerText = `(${done}/${TOTAL})`;
+  const bar = document.getElementById('progress-bar');
+  if(bar) bar.style.width = ((done/TOTAL)*100).toFixed(1) + '%';
+};
+
+window.startTimer = function() {
+  const display = document.getElementById('timer-display');
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (timeLeft <= 0) { clearInterval(timerInterval); alert("Time up! Test submitted."); window.submitQuiz(true); return; }
+    timeLeft--;
+    const h = Math.floor(timeLeft / 3600); const m = Math.floor((timeLeft % 3600) / 60); const s = timeLeft % 60;
+    display.innerText = `${h}:${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+    if(timeLeft <= 300) display.classList.add('timer-warn'); else display.classList.remove('timer-warn');
+  }, 1000);
+};
+
+window.promptSubmit = function() {
+  if(submitted) return;
+  const left = userAnswers.filter(a => a === null).length;
+  let msg = "Are you sure you want to submit your test?";
+  if(left > 0) msg = `You left ${left} questions unattempted. Are you sure you want to submit?`;
+  if(confirm(msg)) window.submitQuiz(true);
+};
+
+window.submitQuiz = function(force) {
+  if (submitted) return;
+  clearInterval(timerInterval);
+  submitted = true;
+  
+  let score = 0, correct = 0, wrong = 0, skipped = 0;
+  questions.forEach((q, i) => {
+    const ua = userAnswers[i];
+    if (ua === null) { skipped++; }
+    else if (ua === q.a) { score += 1; correct++; }
+    else { wrong++; }
+  });
+
+  const percentage = Math.round((score / TOTAL) * 100);
+
+  const scoreDisp = document.getElementById('inline-score-display');
+  if(scoreDisp) {
+    scoreDisp.classList.remove('hidden');
+    document.getElementById('inline-score').innerText = score;
+    document.getElementById('inline-percentage').innerText = percentage + '%';
+    document.getElementById('inline-correct').innerText = `✅ ${correct} Correct`;
+    document.getElementById('inline-wrong').innerText = `❌ ${wrong} Wrong`;
+    document.getElementById('inline-left').innerText = `⚪ ${skipped} Skipped`;
+  }
+
+  questions.forEach((q, index) => {
+    const card = document.querySelector(`.question-card[data-qindex="${index}"]`); 
+    if(!card) return;
+    const labels = card.querySelectorAll('.option-label'); 
+    const ua = userAnswers[index];
+    labels.forEach((label, optIdx) => {
+      const letter = LETTERS[optIdx]; 
+      label.style.pointerEvents = 'none';
+      if (letter === q.a) { 
+        label.classList.add('option-correct'); 
+        if (!label.querySelector('.badge-correct')) { 
+          const b = document.createElement('span'); b.className = 'badge-correct ml-auto'; b.textContent = '✓ Correct'; label.appendChild(b); 
+        } 
+      } else if (ua === letter && letter !== q.a) { 
+        label.classList.add('option-wrong'); 
+        if (!label.querySelector('.badge-wrong')) { 
+          const b = document.createElement('span'); b.className = 'badge-wrong ml-auto'; b.textContent = '✗ Your Answer'; label.appendChild(b); 
+        } 
+      }
+    });
+  });
+
+  const btn = document.getElementById('submit-btn');
+  if(btn) { btn.innerText = "✅ Test Submitted"; btn.disabled = true; }
+  setTimeout(() => { 
+    if(scoreDisp) scoreDisp.scrollIntoView({behavior:'smooth',block:'center'}); 
+  }, 100);
+
+  const secs = Math.floor((Date.now() - startTime) / 1000);
+  const tTaken = `${Math.floor(secs / 60)}m ${secs % 60}s`;
+  let totalClicks = 0; Object.values(clickHistory).forEach(arr => totalClicks += arr.length);
+  
+  const resultsRef = window.firebaseRef(window.firebaseDB, 'brilliant_bio_5_results');
+  window.firebasePush(resultsRef, {
+    name: userName, event: "Test Submitted", score, correct, wrong, unattempted: skipped, timeTaken: tTaken, totalClicks,
+    ip: userIP, ipSource, location: userLocation, deviceModel: deviceDetails.model || 'Unknown', deviceDetails, behavioralData,
+    timestamp: new Date().toLocaleString(), ts: Date.now(), answers: userAnswers, clickHistory, questionFirstSeen
+  }).catch(e => console.error("Save error:", e));
+};
+
+window.openAdminPanel = function() {
+  ['start-screen','result-screen','quiz-screen'].forEach(id => { const el = document.getElementById(id); if(el) el.classList.add('hidden'); });
+  document.getElementById('admin-screen').classList.remove('hidden');
+  window.loadAdminData();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+window.exitAdmin = function() {
+  document.getElementById('admin-screen').classList.add('hidden');
+  document.getElementById('start-screen').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+window.loadAdminData = function() {
+  const tb = document.getElementById('admin-table-body');
+  tb.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-gray-500">Loading Data...</td></tr>';
+  const dbRef = window.firebaseRef(window.firebaseDB, 'brilliant_bio_5_results');
+  window.firebaseGet(dbRef).then(snapshot => {
+    if (!snapshot.exists()) { tb.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return; }
+    globalAdminData = [];
+    snapshot.forEach(c => {
+      const val = c.val();
+      if (val && typeof val === 'object') { val._fbKey = c.key; globalAdminData.push(val); }
+    });
+    globalAdminData.sort((a,b) => (b.ts||0)-(a.ts||0));
+    renderAdminTable(globalAdminData);
+  }).catch(e => {
+    tb.innerHTML = `<tr><td colspan="9" class="text-center py-4 text-red-500 font-bold">Error: ${esc(e.message)}</td></tr>`;
+  });
+};
+
+function renderAdminTable(data) {
+  const tb = document.getElementById('admin-table-body');
+  if (data.length === 0) { tb.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-gray-500">No matching records.</td></tr>'; return; }
+  let html = '';
+  data.forEach((d) => {
+    const originalIndex = globalAdminData.findIndex(x => x._fbKey === d._fbKey);
+    const eventBadge = d.event === 'Website Visit' ? '<span class="bg-slate-200 text-slate-700 px-2 py-1 rounded text-xs font-bold">Visit</span>' : '<span class="bg-emerald-100 text-emerald-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
+    const ts = d.behavioralData ? d.behavioralData.tabSwitches : 0;
+    const tsColor = ts > 3 ? 'text-red-500 font-bold' : (ts > 0 ? 'text-orange-500 font-bold' : 'text-gray-500');
+    const modelStr = d.deviceModel || (d.deviceDetails ? d.deviceDetails.model : 'Unknown');
+    html += `
+      <tr class="admin-row border-b border-slate-100" data-idx="${originalIndex}" onclick="openUserModalFromRow(this)">
+        <td class="p-3 text-xs text-gray-500">${esc(d.timestamp)}</td>
+        <td class="p-3">${eventBadge}</td>
+        <td class="p-3 font-bold text-gray-800">${esc(d.name)}</td>
+        <td class="p-3 font-bold text-primary">${esc(d.score)}</td>
+        <td class="p-3 text-correct font-semibold">${esc(d.correct)}</td>
+        <td class="p-3 text-wrong font-semibold">${esc(d.wrong)}</td>
+        <td class="p-3 font-bold text-blue-600">${esc(d.totalClicks || 0)}</td>
+        <td class="p-3 ${tsColor}">${ts}</td>
+        <td class="p-3 text-xs text-gray-500">${esc(modelStr)}</td>
+      </tr>`;
+  });
+  tb.innerHTML = html;
+}
+
+window.openUserModalFromRow = function(rowEl) {
+  const idx = parseInt(rowEl.dataset.idx, 10);
+  if (isNaN(idx) || idx < 0) return;
+  window.openUserModal(idx);
+};
+
+window.filterAdminData = function() {
+  const query = (document.getElementById('admin-search').value || '').toLowerCase().trim();
+  if (!query) { renderAdminTable(globalAdminData); return; }
+  const filtered = globalAdminData.filter(d => 
+    (d.name && String(d.name).toLowerCase().includes(query)) || 
+    (d.ip && String(d.ip).toLowerCase().includes(query)) ||
+    (d.deviceModel && String(d.deviceModel).toLowerCase().includes(query)) ||
+    (d.deviceDetails && d.deviceDetails.model && String(d.deviceDetails.model).toLowerCase().includes(query))
+  );
+  renderAdminTable(filtered);
+};
+
+window.openUserModal = function(index) {
+  currentModalUserIndex = index;
+  currentModalFilter = 'all';
+  renderUserModal();
+};
+
+function detectDoubt(ch) {
+  if (!ch || ch.length === 0) return { level: 'None', changes: 0, timeSpent: 0, sequence: '-' };
+  const changes = ch.length - 1;
+  const firstTime = ch[0].time;
+  const lastTime = ch[ch.length - 1].time;
+  const timeSpent = lastTime - firstTime;
+  let level = 'Low';
+  if (changes >= 3 || timeSpent > 60) level = 'High';
+  else if (changes >= 2 || timeSpent > 30) level = 'Medium';
+  else if (changes === 0 && timeSpent < 10) level = 'Instant';
+  const sequence = ch.map(c => (typeof c === 'object' ? c.opt : c)).join(' → ');
+  return { level, changes, timeSpent, sequence };
+}
+
+window.renderUserModal = function() {
+  const user = globalAdminData[currentModalUserIndex];
+  if (!user) return;
+  const modal = document.getElementById('userModal');
+  const title = document.getElementById('modal-title');
+  const body = document.getElementById('modal-body');
+  title.innerText = `Forensics: ${user.name}`;
+
+  let answersArr = Array.isArray(user.answers) ? user.answers : [];
+  let clickHist = user.clickHistory || {};
+  let qFirstSeen = user.questionFirstSeen || {};
+  let correctList = [], wrongList = [], doubtList = [], highConfusionCount = 0;
+
+  let questionsData = [];
+  if (user.event === 'Test Submitted' && answersArr.length) {
+    answersArr.forEach((ans, i) => {
+      const q = questions[i]; if (!q) return;
+      const qNum = i + 1;
+      const ch = clickHist[i] || (clickHist[String(i)] || []);
+      const doubt = detectDoubt(ch);
+      let status = 'skipped';
+      if (ans === q.a) { correctList.push(qNum); status = 'correct'; }
+      else if (ans) { wrongList.push(qNum); status = 'wrong'; }
+      if (doubt.level === 'High') { doubtList.push(qNum); highConfusionCount++; }
+      questionsData.push({ q, ans, qNum, status, ch, doubt, firstSeen: qFirstSeen[i] ?? qFirstSeen[String(i)] ?? null });
+    });
+  }
+
+  const bd = user.behavioralData || { tabSwitches: 0, rightClicks: 0, copyAttempts: 0 };
+  const dd = user.deviceDetails || {};
+  const finalModel = user.deviceModel || dd.model || "Unknown Device";
+  const accuracy = questionsData.length ? ((correctList.length / questionsData.length) * 100).toFixed(1) : 0;
+
+  let html = `
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-blue-50 p-3 rounded-xl border border-blue-200 text-center">
+            <div class="text-xs text-blue-600 font-bold mb-1">Tab Switches</div>
+            <div class="text-2xl font-black ${bd.tabSwitches > 2 ? 'text-red-500' : 'text-blue-700'}">${bd.tabSwitches}</div>
+        </div>
+        <div class="bg-orange-50 p-3 rounded-xl border border-orange-200 text-center">
+            <div class="text-xs text-orange-600 font-bold mb-1">Right Clicks</div>
+            <div class="text-2xl font-black text-orange-700">${bd.rightClicks}</div>
+        </div>
+        <div class="bg-red-50 p-3 rounded-xl border border-red-200 text-center">
+            <div class="text-xs text-red-600 font-bold mb-1">Copy Attempts</div>
+            <div class="text-2xl font-black text-red-700">${bd.copyAttempts}</div>
+        </div>
+        <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 text-center">
+            <div class="text-xs text-purple-600 font-bold mb-1">High Doubt</div>
+            <div class="text-2xl font-black text-purple-700">${highConfusionCount}</div>
+        </div>
+    </div>
+
+    <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+      <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">🌐</span> Network & Location</h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+        <p><b>IP:</b> <span class="font-mono bg-gray-200 px-1 rounded">${esc(user.ip)}</span> (${esc(user.ipSource||'-')})</p>
+        <p><b>Location:</b> ${esc(user.location)}</p>
+        <p><b>ISP/Org:</b> ${esc(dd.ipOrg || '-')}</p>
+        <p><b>Connection:</b> ${esc(dd.net || '-')}</p>
+      </div>
+    </div>
+
+    <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+      <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">📱</span> Device & Hardware Forensics</h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 text-sm">
+        <p class="text-lg font-bold text-gray-800 col-span-1 md:col-span-2">Model: <span class="text-primary">${esc(finalModel)}</span></p>
+        <p><b>Platform:</b> ${esc(dd.platform || '-')}</p>
+        <p><b>Screen:</b> ${esc(dd.screen || '-')}</p>
+        <p><b>CPU Cores:</b> ${esc(dd.cores || '-')} | <b>RAM:</b> ${esc(dd.memory || '-')}</p>
+        <p><b>Battery:</b> ${esc(dd.battery || '-')}</p>
+        <p><b>Language:</b> ${esc(dd.lang || '-')} | <b>Timezone:</b> ${esc(dd.tz || '-')}</p>
+        <p class="col-span-1 md:col-span-2"><b>GPU Renderer:</b> <span class="text-xs">${esc(dd.gpu || '-')}</span></p>
+      </div>
+      <div class="mt-4 pt-3 border-t border-gray-200">
+          <p class="text-xs mb-1 text-gray-500"><b>Canvas Hash:</b></p>
+          <div class="fingerprint-hash">${esc(dd.canvasHash || 'Not Collected')}</div>
+          <p class="text-xs mb-1 mt-2 text-gray-500"><b>Audio Hash:</b></p>
+          <div class="fingerprint-hash">${esc(dd.audioHash || 'Not Collected')}</div>
+          <p class="text-[10px] text-gray-400 mt-2 break-all"><b>Full User Agent:</b> ${esc(dd.ua || '-')}</p>
+      </div>
+    </div>
+  `;
+
+  if (user.event === 'Test Submitted') {
+    html += `
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-green-50 p-3 rounded-xl border border-green-200 text-center">
+            <div class="text-xs text-green-600 font-bold mb-1">✅ Sahi</div>
+            <div class="text-2xl font-black text-green-700">${correctList.length}</div>
+        </div>
+        <div class="bg-red-50 p-3 rounded-xl border border-red-200 text-center">
+            <div class="text-xs text-red-600 font-bold mb-1">❌ Galat</div>
+            <div class="text-2xl font-black text-red-700">${wrongList.length}</div>
+        </div>
+        <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 text-center">
+            <div class="text-xs text-gray-600 font-bold mb-1">⚪ Left</div>
+            <div class="text-2xl font-black text-gray-700">${questionsData.length - correctList.length - wrongList.length}</div>
+        </div>
+        <div class="bg-primary/10 p-3 rounded-xl border border-primary/30 text-center">
+            <div class="text-xs text-primary font-bold mb-1">🎯 Accuracy</div>
+            <div class="text-2xl font-black text-primary">${accuracy}%</div>
+        </div>
+      </div>
+    `;
+
+    if (doubtList.length > 0) {
+      html += `
+        <div class="bg-yellow-50 p-4 rounded-xl border-2 border-yellow-300">
+          <h4 class="font-bold text-yellow-800 mb-2">⚠️ Doubt Analysis (${doubtList.length} questions)</h4>
+          <p class="text-sm text-yellow-700 mb-2">In questions pe 3+ option changes ya 60s+ laga — weak areas:</p>
+          <div class="flex flex-wrap gap-1">
+            ${doubtList.map(n => `<span class="bg-yellow-200 text-yellow-900 px-2 py-1 rounded text-xs font-bold">Q${n}</span>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    html += `
+      <div class="bg-white p-4 rounded-xl border-2 border-primary/30">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+            <h4 class="font-bold text-primary flex items-center gap-2"><span class="text-xl">📝</span> Question-wise Breakdown</h4>
+            <div class="flex gap-2 w-full md:w-auto">
+                <button onclick="setModalFilter('all')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'all' ? 'bg-primary text-white border-primary' : 'bg-gray-100 text-gray-700 border-transparent'}">All (${questionsData.length})</button>
+                <button onclick="setModalFilter('correct')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'correct' ? 'bg-green-500 text-white border-green-500' : 'bg-green-50 text-green-700 border-transparent'}">Correct (${correctList.length})</button>
+                <button onclick="setModalFilter('wrong')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'wrong' ? 'bg-red-500 text-white border-red-500' : 'bg-red-50 text-red-700 border-transparent'}">Wrong (${wrongList.length})</button>
+                <button onclick="setModalFilter('doubt')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'doubt' ? 'bg-yellow-500 text-white border-yellow-500' : 'bg-yellow-50 text-yellow-700 border-transparent'}">Doubt (${doubtList.length})</button>
+            </div>
+        </div>
+        <div class="max-h-[500px] overflow-y-auto pr-2 space-y-4" id="modal-questions-container"></div>
+      </div>
+    `;
+  } else {
+    html += `<div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 font-semibold text-center">User visited the website but did not start/submit the test.</div>`;
+  }
+
+  body.innerHTML = html;
+  if (user.event === 'Test Submitted') renderModalQuestions(questionsData);
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+};
+
+window.setModalFilter = function(filterType) {
+  currentModalFilter = filterType;
+  window.renderUserModal();
+};
+
+function renderModalQuestions(allData) {
+    const container = document.getElementById('modal-questions-container');
+    if (!container) return;
+    let filteredData = allData;
+    if (currentModalFilter === 'correct') filteredData = allData.filter(d => d.status === 'correct');
+    else if (currentModalFilter === 'wrong') filteredData = allData.filter(d => d.status === 'wrong');
+    else if (currentModalFilter === 'doubt') filteredData = allData.filter(d => d.doubt.level === 'High');
+    filteredData.sort((a, b) => a.qNum - b.qNum);
+    if (filteredData.length === 0) { container.innerHTML = '<p class="text-gray-500 text-center py-4">No questions match this filter.</p>'; return; }
+
+    let html = '';
+    filteredData.forEach(d => {
+        const { q, ans, qNum, status, ch, doubt, firstSeen } = d;
+        let statusBadge, rowBg, borderCol;
+        if (status === 'correct') { statusBadge = `<span class="px-2 py-0.5 rounded bg-green-200 text-green-800 text-[10px] font-bold uppercase tracking-wider">✅ Correct</span>`; rowBg = 'bg-green-50/50'; borderCol = 'border-green-200'; }
+        else if (status === 'wrong') { statusBadge = `<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-[10px] font-bold uppercase tracking-wider">❌ Wrong</span>`; rowBg = 'bg-red-50/50'; borderCol = 'border-red-200'; }
+        else { statusBadge = `<span class="px-2 py-0.5 rounded bg-gray-200 text-gray-800 text-[10px] font-bold uppercase tracking-wider">Skipped</span>`; rowBg = 'bg-gray-50'; borderCol = 'border-gray-200'; }
+
+        const doubtColor = doubt.level === 'High' ? 'bg-red-100 text-red-800' : doubt.level === 'Medium' ? 'bg-orange-100 text-orange-800' : doubt.level === 'Instant' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800';
+        let clickTraceStr = '—';
+        if (ch.length) {
+            clickTraceStr = ch.map(c => {
+                const isObj = typeof c === 'object';
+                const opt = isObj ? c.opt : c;
+                const time = isObj ? ` <span class="text-gray-400 text-[10px]">(${c.time}s)</span>` : '';
+                return `<span class="inline-block bg-white border border-gray-300 px-1.5 py-0.5 rounded shadow-sm mb-1">${opt}${time}</span>`;
+            }).join(' <span class="text-gray-400">➔</span> ');
+        }
+
+        html += `
+        <div class="p-4 rounded-xl border-l-4 ${borderCol} ${rowBg} border border-gray-100 shadow-sm flex flex-col gap-2">
+            <div class="flex justify-between items-start gap-2">
+                <div class="font-bold text-gray-800 text-sm md:text-base leading-snug">Q${qNum}. ${fmtQuestion(q.q)}</div>
+                <div class="flex flex-col items-end gap-1 flex-shrink-0">${statusBadge}</div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1">
+                <div class="text-gray-600"><b>Your Answer:</b> ${ans ? `<span class="${status === 'wrong' ? 'hl-wrong' : 'hl-correct'}">${ans}) ${esc(q.o[LETTERS.indexOf(ans)])}</span>` : '<span class="italic text-gray-400">Not Attempted</span>'}</div>
+                <div class="text-gray-600"><b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${esc(q.o[LETTERS.indexOf(q.a)])}</span></div>
+            </div>
+            <div class="mt-2 pt-2 border-t border-gray-200/50 flex flex-col gap-2">
+                <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                    <span class="px-2 py-0.5 rounded font-bold ${doubtColor}">🎯 Doubt: ${doubt.level}</span>
+                    <span class="px-2 py-0.5 rounded bg-gray-200 text-gray-700">🔄 ${doubt.changes} changes</span>
+                    <span class="px-2 py-0.5 rounded bg-gray-200 text-gray-700">⏱️ ${doubt.timeSpent}s on question</span>
+                    ${firstSeen !== null ? `<span class="px-2 py-0.5 rounded bg-gray-200 text-gray-700">🕐 first seen @ ${firstSeen}s</span>` : ''}
+                </div>
+                <div class="text-[11px] text-gray-500"><b>Click Trace:</b> ${clickTraceStr}</div>
+            </div>
+        </div>`;
+    });
+    container.innerHTML = html;
+}
+
+window.closeModal = function() {
+  const modal = document.getElementById('userModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+};
+
+window.exportToCSV = function() {
+    if (globalAdminData.length === 0) return alert("No data to export!");
+    let csvContent = "data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,RightClicks,CopyAttempts,Time,IP,Location,Device,CanvasHash\n";
+    globalAdminData.forEach(row => {
+        const escapedName = `"${row.name}"`;
+        const ts = row.behavioralData ? row.behavioralData.tabSwitches : 0;
+        const rc = row.behavioralData ? row.behavioralData.rightClicks : 0;
+        const ca = row.behavioralData ? row.behavioralData.copyAttempts : 0;
+        const canvas = row.deviceDetails ? row.deviceDetails.canvasHash : '-';
+        const model = row.deviceModel || (row.deviceDetails ? row.deviceDetails.model : 'Unknown');
+        csvContent += `${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${rc},${ca},${row.timeTaken},${row.ip},${row.location},${model},${canvas}\n`;
+    });
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", "brilliant_bio_5_forensics.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+};
+</script>
+</body>
+</html>
