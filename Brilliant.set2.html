@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Studycare - Brilliant Biology 2 (Forensic)</title>
+<title>Studycare - Brilliant Biology XII Paper 2 (Forensic)</title>
 
 <!-- Tailwind -->
 <script src="https://cdn.tailwindcss.com"></script>
@@ -176,7 +176,7 @@ tailwind.config = {
       <h1 id="main-title" class="font-extrabold cursor-pointer select-none tracking-tight leading-tight">
         Brilliant <span style="background:linear-gradient(180deg,#60a5fa,#0b5cff 60%,#0849c7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">Biology 2</span>
       </h1>
-      <p class="text-sm md:text-base text-slate-500 font-semibold mt-1">• 61 MCQs • 60 Minutes</p>
+      <p class="text-sm md:text-base text-slate-500 font-semibold mt-1">• 70 MCQs • 60 Minutes</p>
     </div>
     <div class="hidden md:flex items-center gap-2">
       <div class="pill-heading">🔒 Forensic Mode</div>
@@ -194,7 +194,8 @@ tailwind.config = {
         <div>
           <h4 class="text-primary font-bold mb-1">Instructions for Candidates</h4>
           <ul class="text-sm space-y-1 text-slate-700 list-disc ml-4">
-            <li>Total Objective Questions: <b>61</b> | <b>Time: 60 Mins</b></li>
+            <li>Total Objective Questions: <b>70</b> | <b>Time: 60 Mins</b></li>
+            <li>Section-B: Short Answer (Q1-20, 2 marks) & Long Answer (Q21-26, 5 marks)</li>
             <li>No negative marking for wrong answers.</li>
           </ul>
         </div>
@@ -226,9 +227,14 @@ tailwind.config = {
     <div class="max-w-5xl mx-auto px-4 pb-2">
       <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar" style="width:0%"></div></div>
     </div>
+    <div class="max-w-5xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto">
+      <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn active">Section A • Objective</button>
+      <button onclick="switchTab('desc')" id="tab-desc" class="tab-btn">Section B • Subjective</button>
+    </div>
   </div>
 
   <div class="max-w-5xl mx-auto px-3 md:px-4 mt-4" id="all-questions-container"></div>
+  <div id="subjective-container" class="hidden max-w-5xl mx-auto px-3 md:px-4 mt-4"><div id="desc-ans-container" class="space-y-4"></div></div>
 
   <div class="text-center mt-10 mb-6 px-4">
     <button id="submit-btn" class="btn-3d btn-3d-green w-full md:w-auto text-lg md:px-16" onclick="promptSubmit()">
@@ -240,7 +246,7 @@ tailwind.config = {
     <div class="card p-6 text-center animate-[popIn_.35s_ease-out]">
       <div class="pill-heading mb-3">📊 Your Result</div>
       <div class="flex justify-center flex-wrap gap-8 items-center mt-2">
-        <div><div class="text-5xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-slate-500 font-bold mt-1">SCORE / 61</div></div>
+        <div><div class="text-5xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-slate-500 font-bold mt-1">SCORE / 70</div></div>
         <div class="w-px h-14 bg-slate-200 hidden md:block"></div>
         <div><div class="text-5xl font-black text-emerald-600" id="inline-percentage">0%</div><div class="text-xs text-slate-500 font-bold mt-1">PERCENTAGE</div></div>
       </div>
@@ -310,7 +316,7 @@ window.firebaseDB = database; window.firebaseRef = ref; window.firebasePush = pu
 
 const LETTERS = ['A','B','C','D'];
 
-// ============ 61 BIOLOGY QUESTIONS ============
+// ============ 70 BIOLOGY QUESTIONS (Set 2 Complete) ============
 const questions = [
     {id:1, q:"Water hyacinth, called the 'terror of Bengal', is harmful in standing water bodies because it", o:["adds large amounts of salt to the water", "drains oxygen from the water, which leads to death of fishes", "releases toxic pollen into the water", "raises the temperature of the water"], a:"B"},
     {id:2, q:"In which of the following plants are male and female flowers borne on separate plants?", o:["Cucumber", "Coconut", "Maize", "Papaya"], a:"D"},
@@ -372,7 +378,49 @@ const questions = [
     {id:58, q:"Natural selection, which leads to the evolution of the desired traits, operates at the level of the", o:["population", "organ", "single gene", "cell"], a:"A"},
     {id:59, q:"Mammals from colder climates generally have shorter ears and limbs to minimise heat loss. This is known as", o:["Hardy-Weinberg principle", "Gause's principle", "Allen's rule", "Lindeman's 10 per cent law"], a:"C"},
     {id:60, q:"The cuckoo lays its eggs in the nest of the crow and lets the crow incubate them. This is called", o:["commensalism", "competitive exclusion", "brood parasitism", "mimicry"], a:"C"},
-    {id:61, q:"The rate of formation of new organic matter by consumers in an ecosystem is called", o:["gross primary productivity", "standing crop", "net primary productivity", "secondary productivity"], a:"D"}
+    {id:61, q:"The rate of formation of new organic matter by consumers in an ecosystem is called", o:["gross primary productivity", "standing crop", "net primary productivity", "secondary productivity"], a:"D"},
+    {id:62, q:"Which of the following is a producer in a pond ecosystem?", o:["Zooplankton", "Frog", "Phytoplankton", "Fish"], a:"C"},
+    {id:63, q:"In the food chain grass → grasshopper → frog → snake, the frog is a", o:["tertiary consumer", "secondary consumer", "producer", "primary consumer"], a:"B"},
+    {id:64, q:"Net primary productivity (NPP) is equal to (GPP = gross primary productivity, R = respiration losses)", o:["GPP - R", "GPP + R", "R - GPP", "GPP * R"], a:"A"},
+    {id:65, q:"Which forest, being cleared for cultivating soya beans and raising beef cattle, is so huge that it is called the 'lungs of the planet'?", o:["Western Ghats forest", "Himalayan forest", "Sundarbans mangrove forest", "Amazon rain forest"], a:"D"},
+    {id:66, q:"David Tilman's long-term outdoor experiments showed that plants with more species", o:["showed less year-to-year variation in total biomass", "always had lower productivity", "showed more year-to-year variation in total biomass", "were more easily invaded by alien species"], a:"A"},
+    {id:67, q:"Protecting a threatened species by protecting its entire ecosystem in its natural habitat is called", o:["cryopreservation", "tissue culture", "In situ conservation", "ex situ conservation"], a:"C"},
+    {id:68, q:"According to the Central Pollution Control Board, particulate matter of what size or less causes the greatest harm to human health?", o:["2.5 micrometres", "10 micrometres", "25 micrometres", "100 micrometres"], a:"A"},
+    {id:69, q:"Ozone in the stratosphere is degraded mainly by chlorine atoms released from", o:["carbon dioxide", "nitrogen", "methane", "chlorofluorocarbons (CFCs)"], a:"D"},
+    {id:70, q:"Excessive growth of free-floating algae in water rich in nutrients, which imparts a distinct colour to the water, is called", o:["biodegradation", "biomagnification", "flocculation", "algal bloom"], a:"D"}
+];
+
+// ============ DESCRIPTIVE QUESTIONS ============
+const shortAnswerData = [
+    ["Q.1. What are haploid and diploid cells? Give one example of each in human beings.", "Ans. A cell having a single set of chromosomes (n) is called haploid, e.g. sperm or ovum of human beings, which has 23 chromosomes. A cell having two sets of chromosomes (2n) is called diploid, e.g. the zygote or any nucleated body cell of human beings, which has 46 chromosomes."],
+    ["Q.2. Why is the endosperm of angiosperms triploid?", "Ans. In the embryo sac of angiosperms, one male gamete fuses with the two polar nuclei located in the central cell. This triple fusion of three haploid nuclei forms the primary endosperm nucleus (PEN), which is triploid (3n). The PEN develops into the endosperm, so the endosperm is triploid."],
+    ["Q.3. What is hydrophily? Explain it with the example of Vallisneria.", "Ans. Pollination by water is called hydrophily. It is rare and occurs in about 30 genera, mostly monocots. In Vallisneria, the female flower reaches the surface of water by its long stalk. Male flowers or pollen grains released on the water surface are carried passively by water currents to the female flowers."],
+    ["Q.4. Write any two differences between spermatogenesis and oogenesis.", "Ans. (i) Spermatogenesis takes place in the testes; oogenesis takes place in the ovaries. (ii) One primary spermatocyte forms four sperms; one primary oocyte forms one ovum."],
+    ["Q.5. What is placenta? Write its two functions.", "Ans. Placenta is a structural and functional unit between the foetus and the mother, formed by chorionic villi and uterine tissue. Functions— (i) It supplies oxygen and nutrients to the embryo and removes carbon dioxide and excretory wastes. (ii) It acts as an endocrine tissue and produces hormones such as hCG and hPL."],
+    ["Q.6. State the law of segregation. Why is it also called the law of purity of gametes?", "Ans. Law of segregation states that the two alleles of a character do not blend in a parent and separate during gamete formation, so that each gamete receives only one allele. It is called the law of purity of gametes because a gamete is always pure for one allele of a character."],
+    ["Q.7. Why is colour blindness more common in males than in females?", "Ans. Colour blindness is a sex-linked recessive disorder due to a defect in a gene present on the X chromosome. A male has only one X chromosome, so a single recessive allele makes him colour blind. A female becomes colour blind only when both her X chromosomes carry the recessive allele, which is rare."],
+    ["Q.8. What is Turner's syndrome? Write its two symptoms.", "Ans. Turner's syndrome is a chromosomal disorder caused by the absence of one of the X chromosomes in a female, i.e. 45 chromosomes with XO. Symptoms— (i) Such females are sterile, as their ovaries are rudimentary. (ii) They lack other secondary sexual characters."],
+    ["Q.9. Draw a labelled diagram of a bacteriophage.", "Ans. (Diagram should show: Head (capsid), DNA, Collar, Tail sheath, Base plate, Tail fibres). A bacteriophage is a virus that infects bacteria. Its DNA, packed in the head, is injected into the bacterial cell through the tail."],
+    ["Q.10. Name the three types of RNA that take part in protein synthesis. Write one function of each.", "Ans. The three types of RNA in protein synthesis are— (i) mRNA (messenger RNA) — It provides the template for translation. (ii) tRNA (transfer RNA) — It brings amino acids and reads the genetic code. (iii) rRNA (ribosomal RNA) — It plays structural and catalytic roles in translation, e.g. bacterial 23S rRNA acts as a ribozyme."],
+    ["Q.11. Explain point mutation with an example. How do mutations help in evolution?", "Ans. A change in a single base pair of DNA is called a point mutation, e.g. sickle-cell anaemia. Such mutations are random and directionless. They produce new variations, which act as the raw material for evolution. Natural selection acts on these variations, and their accumulation over generations leads to the formation of new species."],
+    ["Q.12. Name the causative organism of amoebiasis. Write its symptoms.", "Ans. Amoebiasis (amoebic dysentery) is caused by Entamoeba histolytica, a protozoan parasite in the large intestine of human beings. Its symptoms are constipation, abdominal pain and cramps, and stools with excess mucus and blood clots. Houseflies act as mechanical carriers of the parasite."],
+    ["Q.13. Draw a labelled diagram of the structure of an antibody molecule.", "Ans. (Diagram should show: Antigen binding site, N, Light chain, Heavy chain, Disulphide bonds, C). Each antibody has four peptide chains, two small light chains and two longer heavy chains. Hence it is represented as H2L2."],
+    ["Q.14. What is micropropagation? Write its two advantages.", "Ans. The method of producing thousands of plants in a very short time through tissue culture is called micropropagation. Advantages— (i) The plants produced are genetically identical to the original plant (somaclones). (ii) Healthy, virus-free plants can be obtained by culturing the meristem of a diseased plant."],
+    ["Q.15. What are statins? Name their source and write their use.", "Ans. Statins are bioactive molecules produced by the yeast Monascus purpureus. They are used as blood-cholesterol lowering agents. They act by competitively inhibiting the enzyme responsible for the synthesis of cholesterol."],
+    ["Q.16. What is Taq polymerase? Why is it used in PCR?", "Ans. Taq polymerase is a thermostable DNA polymerase isolated from the bacterium Thermus aquaticus. It is used in PCR because it remains active during the high temperature used for denaturation of double-stranded DNA. It extends the primers using the nucleotides provided in the reaction and the genomic DNA as template."],
+    ["Q.17. What is biopiracy? Explain it with the example of basmati rice.", "Ans. Biopiracy is the use of bio-resources by multinational companies and other organisations without proper authorisation from the countries and people concerned, and without compensatory payment. In 1997, an American company got patent rights on a 'new' variety of basmati rice, which had actually been derived from Indian farmers' varieties."],
+    ["Q.18. What is gene therapy? Name the disease for which it was first used.", "Ans. Gene therapy is a collection of methods that allows correction of a gene defect diagnosed in a child or embryo. Here, genes are inserted into a person's cells and tissues to treat a disease. The first clinical gene therapy was given in 1990 to a 4-year-old girl with adenosine deaminase (ADA) deficiency."],
+    ["Q.19. What does the IUCN Red List (2004) report about recent extinctions? Name any two extinct animals.", "Ans. The IUCN Red List (2004) documents the extinction of 784 species, including 338 vertebrates, 359 invertebrates and 87 plants, in the last 500 years. Examples of recent extinctions are the dodo of Mauritius and the thylacine of Australia."],
+    ["Q.20. What is biomagnification? Explain it with the example of DDT.", "Ans. Biomagnification is the increase in the concentration of a toxicant at successive trophic levels, because the toxicant cannot be metabolised or excreted. For example, DDT at 0.003 ppb in water can reach 25 ppm in fish-eating birds. High concentration of DDT disturbs calcium metabolism in birds and causes thinning of eggshells."]
+];
+
+const longAnswerData = [
+    ["Q.21. What is crossing over? When and how does it take place? Write its significance.", "Ans. Crossing over is the exchange of segments between non-sister chromatids of homologous chromosomes during meiosis.<br>(i) <b>Time</b> — It takes place during the pachytene stage of prophase I of meiosis.<br>(ii) <b>Process</b> — Homologous chromosomes pair (synapsis) and form bivalents. Non-sister chromatids break at corresponding points and exchange segments. The points of exchange appear as X-shaped chiasmata. The enzyme recombinase helps in this process.<br><b>Significance—</b><br>(i) It produces new combinations of genes (recombination), which cause variation.<br>(ii) Variations act as raw material for evolution.<br>(iii) The frequency of recombination is used to map the position of genes on a chromosome, as done by Sturtevant."],
+    ["Q.22. Describe the role of microbes in human welfare.", "Ans. Microbes are useful to human beings in many ways—<br>(i) <b>Household products</b> — Lactobacillus converts milk into curd, and yeast is used to make bread dough.<br>(ii) <b>Industrial products</b> — Microbes are used to produce beverages, antibiotics such as penicillin, organic acids, enzymes and bioactive molecules such as cyclosporin A and statins.<br>(iii) <b>Sewage treatment</b> — Heterotrophic microbes reduce the organic matter of sewage in secondary treatment.<br>(iv) <b>Biogas</b> — Methanogens produce methane-rich biogas from cattle dung.<br>(v) <b>Biocontrol agents</b> — Bacillus thuringiensis and baculoviruses control insect pests.<br>(vi) <b>Biofertilisers</b> — Rhizobium, Azotobacter and cyanobacteria enrich the nutrient quality of soil.<br>Thus, microbes help in food, health, agriculture and a clean environment."],
+    ["Q.23. Answer both parts:<br>(a) Describe the phases of the menstrual cycle.<br>(b) What is entomophily? Write the features of insect-pollinated flowers.", "Ans. <b>(a)</b> The menstrual cycle has four phases—<br>(i) <b>Menstrual phase</b> — If the ovum is not fertilised, the endometrium breaks down, causing menstrual flow (3–5 days).<br>(ii) <b>Follicular phase</b> — Under FSH and LH, primary follicles grow into a Graafian follicle and the endometrium regenerates.<br>(iii) <b>Ovulatory phase</b> — The LH surge on about day 14 causes ovulation.<br>(iv) <b>Luteal phase</b> — The corpus luteum secretes progesterone to maintain the endometrium.<br><br><b>(b)</b> Pollination by insects is called entomophily. Bees are the dominant insect pollinators.<br><b>Features of insect-pollinated flowers—</b><br>(i) They are large, colourful, fragrant and rich in nectar.<br>(ii) Small flowers are clustered into an inflorescence to make them conspicuous.<br>(iii) Their pollen grains are generally sticky.<br>(iv) They provide floral rewards such as nectar and pollen."],
+    ["Q.24. Describe the process of recombinant DNA technology with a labelled diagram.", "Ans. Recombinant DNA technology involves the following steps—<br>(i) Isolation of DNA from the source organism.<br>(ii) Cutting the DNA and the vector (plasmid) with the same restriction enzyme, which gives the same kind of sticky ends.<br>(iii) Isolation of the desired DNA fragment by gel electrophoresis.<br>(iv) Amplification of the gene of interest by PCR, if required.<br>(v) Joining the DNA fragment to the vector by DNA ligase to form recombinant DNA.<br>(vi) Transfer of recombinant DNA into the host, e.g. E. coli (transformation).<br>(vii) Culturing the host cells on a large scale in a bioreactor and extracting the desired product."],
+    ["Q.25. What are hydrophytes? Describe their adaptations to the aquatic habitat.", "Ans. Plants that grow wholly or partly in water are called hydrophytes, e.g. Hydrilla, Vallisneria and Nymphaea.<br>Their adaptations are—<br>(i) <b>Roots</b> — Roots are poorly developed or absent, as water and minerals are absorbed by the whole body surface.<br>(ii) <b>Stem</b> — The stem is soft and spongy with large air chambers (aerenchyma), which give buoyancy and help in gaseous exchange.<br>(iii) <b>Leaves</b> — Submerged leaves are thin, ribbon-like or finely dissected. Floating leaves have a waxy coating on the upper surface.<br>(iv) <b>Stomata</b> — Submerged plants lack stomata, while in floating leaves stomata are present on the upper surface.<br>(v) <b>Tissues</b> — Mechanical and conducting tissues, especially xylem, are poorly developed."],
+    ["Q.26. Write short notes on any two of the following:<br>(a) Homologous organs<br>(b) Typhoid<br>(c) Carbon cycle", "Ans. <b>(a) Homologous organs:</b> Organs that have the same basic structure and origin but perform different functions are called homologous organs. For example, the forelimbs of whale, bat, cheetah and human have similar bones—humerus, radius, ulna, carpals, metacarpals and phalanges—but perform different functions. Thorns of Bougainvillea and tendrils of Cucurbita are homologous in plants. Homology indicates common ancestry and divergent evolution.<br><br><b>(b) Typhoid:</b> Typhoid is caused by the bacterium Salmonella typhi. The pathogen enters the small intestine through contaminated food and water and migrates to other organs through blood. Its symptoms are sustained high fever (39 °C to 40 °C), weakness, stomach pain, constipation, headache and loss of appetite. Intestinal perforation and death may occur in severe cases. It is confirmed by the Widal test.<br><br><b>(c) Carbon cycle:</b> Carbon constitutes 49 per cent of the dry weight of organisms. About 71 per cent of global carbon is dissolved in oceans, which regulate the CO₂ of the atmosphere. About 4 x 10¹³ kg of carbon is fixed every year by photosynthesis. Carbon returns to the atmosphere as CO₂ by respiration of organisms, activity of decomposers, burning of wood and fossil fuels, forest fires and volcanic activity."]
 ];
 
 const TOTAL = questions.length;
@@ -390,6 +438,33 @@ let currentModalFilter = 'all';
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function fmtQuestion(text){ let safe = esc(text); safe = safe.replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>'); return safe.replace(/\n/g,'<br>'); }
+
+document.addEventListener("DOMContentLoaded", () => {
+    let shortHtml = shortAnswerData.map(dq => `
+        <div class="card p-5 border-l-4 border-l-primary mb-4">
+            <p class="font-bold text-ink mb-3 text-[15px]">${fmtQuestion(dq[0])}<span class="badge-mark">2 Marks</span></p>
+            <div class="text-sm text-ink bg-blue-50 p-4 rounded-xl overflow-x-auto border border-blue-100"><b class="text-primary">Answer:</b> ${dq[1]}</div>
+        </div>
+    `).join('');
+
+    let longHtml = longAnswerData.map(dq => `
+        <div class="card p-5 border-l-4 border-l-primary mb-4">
+            <p class="font-bold text-ink mb-3 text-[15px]">${fmtQuestion(dq[0])}<span class="badge-mark">5 Marks</span></p>
+            <div class="text-sm text-ink bg-blue-50 p-4 rounded-xl overflow-x-auto border border-blue-100"><b class="text-primary">Answer:</b> ${dq[1]}</div>
+        </div>
+    `).join('');
+
+    document.getElementById('desc-ans-container').innerHTML = `
+        <div class="mb-6">
+            <h3 class="text-lg font-bold text-gray-800 mb-3 ml-1">Short Answer Type Questions (Q1-20)</h3>
+            ${shortHtml}
+        </div>
+        <div>
+            <h3 class="text-lg font-bold text-gray-800 mb-3 ml-1">Long Answer Type Questions (Q21-26)</h3>
+            ${longHtml}
+        </div>
+    `;
+});
 
 function getCanvasFingerprint() {
     try {
@@ -525,6 +600,15 @@ window.renderAllQuestions = function() {
       </div>`;
   });
   container.innerHTML = html;
+};
+
+window.switchTab = function(tab) {
+  ['obj','desc'].forEach(t => {
+    const el = document.getElementById('tab-'+t);
+    if(el) el.classList.toggle('active', t === tab);
+  });
+  document.getElementById('all-questions-container').classList.toggle('hidden', tab !== 'obj');
+  document.getElementById('subjective-container').classList.toggle('hidden', tab !== 'desc');
 };
 
 window.selectOption = function(qi, letter) {
@@ -953,4 +1037,4 @@ window.exportToCSV = function() {
 };
 </script>
 </body>
-</html>
+  </html>
