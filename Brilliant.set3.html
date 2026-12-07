@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studycare - Brilliant Biology XII Paper 3 (Forensic)</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { sans: ['Poppins','system-ui','sans-serif'] },
+      colors: {
+        primary:'#0b5cff', primaryDark:'#073fd1', primaryLight:'#e7efff',
+        correct:'#0aa17a', wrong:'#e0344d', unattempted:'#94a3b8',
+        ink:'#0f172a', paper:'#f4f7ff'
+      }
+    }
+  }
+}
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --blue:#0b5cff; --blue-d:#073fd1; --ink:#0f172a;
+    --paper:#f4f7ff; --card:#ffffff;
+    --green:#0aa17a; --red:#e0344d; --slate:#64748b;
+  }
+  *{ -webkit-tap-highlight-color: transparent; }
+  html,body{ overscroll-behavior-y:contain; }
+  body{
+    background:
+      radial-gradient(1100px 500px at 12% -8%, #cfe0ff 0%, transparent 60%),
+      radial-gradient(900px 480px at 90% 0%, #dbe9ff 0%, transparent 55%),
+      linear-gradient(180deg,#eef3ff 0%, #e8eeff 40%, #f6f9ff 100%);
+    color:var(--ink);
+    font-family:'Poppins',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    min-height:100vh;
+  }
+  .glass { background: rgba(255,255,255,.78); backdrop-filter: blur(14px) saturate(140%); border:1px solid rgba(255,255,255,.9); }
+  .card { background: var(--card); border:1px solid #e3ebff; border-radius:20px; }
+
+  #main-title{
+    font-size: 2.4rem; letter-spacing:-.5px;
+    background: linear-gradient(180deg,#3b82ff 0%, #0b5cff 55%, #0849c7 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 10px rgba(11,92,255,.25)); transition: transform .15s ease;
+  }
+  #main-title:hover{ transform: scale(1.02); }
+  @media(min-width:768px){ #main-title{ font-size: 3.1rem; } }
+
+  .btn-3d {
+    position:relative; display:inline-flex; align-items:center; justify-content:center;
+    gap:.55rem; font-weight:700; color:#fff; border-radius:16px;
+    padding:.95rem 1.4rem; background:linear-gradient(180deg,#3b82ff 0%, #0b5cff 55%, #0849c7 100%);
+    box-shadow: 0 1px 0 #0a4bd6, 0 2px 0 #083fb8, 0 3px 0 #06349a, 0 4px 0 #052a7c, 0 10px 20px rgba(11,92,255,.35);
+    transform: translateY(0); transition: transform .08s ease, box-shadow .08s ease, filter .15s ease;
+    border:1px solid rgba(255,255,255,.25); text-shadow: 0 1px 0 rgba(0,0,0,.18);
+    user-select:none; cursor:pointer;
+  }
+  .btn-3d:hover{ transform: translateY(-1px); filter:brightness(1.05); }
+  .btn-3d:active{ transform: translateY(3px); box-shadow: 0 1px 0 #052a7c, 0 2px 0 #052a7c, inset 0 1px 2px rgba(0,0,0,.18); }
+  .btn-3d:disabled{ filter:grayscale(.3) brightness(.9); cursor:not-allowed; transform:none; }
+
+  .btn-3d-light{
+    color:#0b5cff; background:linear-gradient(180deg,#ffffff 0%, #eef3ff 100%);
+    box-shadow: 0 1px 0 #d6e2ff, 0 2px 0 #c3d5ff, 0 3px 0 #b1c7ff, 0 4px 0 #9fb9ff, 0 8px 14px rgba(11,92,255,.18);
+    border:1px solid #dbe6ff; text-shadow:none;
+  }
+  .btn-3d-green{
+    background: linear-gradient(180deg,#1cd48f 0%, #0aa17a 55%, #088a68 100%);
+    box-shadow: 0 1px 0 #0a8f6b, 0 2px 0 #088a68, 0 3px 0 #067656, 0 4px 0 #056146, 0 10px 20px rgba(10,161,122,.35);
+  }
+
+  .tab-btn{ position:relative; padding:.7rem 1.1rem; border-radius:14px; font-weight:700; font-size:.86rem; white-space:nowrap; transition: all .18s ease; border:1px solid #e3ebff; color:#334155; background:#f7faff; cursor:pointer; }
+  .tab-btn.active{ color:#fff; background:linear-gradient(180deg,#3b82ff, #0b5cff 60%, #0849c7); border-color:#0b5cff; box-shadow: 0 6px 16px rgba(11,92,255,.3); }
+
+  .question-card{
+    background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+    border:1px solid #e3ebff; border-radius: 22px;
+    box-shadow: 0 2px 4px rgba(15,23,42,.03), 0 12px 28px rgba(11,92,255,.06);
+    position:relative; overflow:hidden; animation: cardIn .35s ease both;
+  }
+  .question-card::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:6px;
+    background: linear-gradient(180deg,#3b82ff, #0b5cff 60%, #0849c7);
+    border-radius:22px 0 0 22px;
+  }
+  @keyframes cardIn{ from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
+
+  .qnum-badge{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-width:2.6em; height:2.6em; padding:0 .6em;
+    background: linear-gradient(180deg,#3b82ff, #0b5cff 60%, #0849c7);
+    color:#fff; font-weight:800; font-size:.9rem; border-radius:14px;
+    margin-right:.6rem; vertical-align:middle; flex-shrink:0;
+  }
+
+  .qtext{ font-size:1.045rem; line-height:1.85; color:#0f172a; font-weight:600; }
+  @media(min-width:768px){ .qtext{ font-size:1.11rem; } }
+
+  .option-label{
+    position:relative; display:flex; align-items:flex-start; gap:.75rem;
+    padding:.9rem 1rem; border-radius:16px; cursor:pointer;
+    border:1.6px solid #e5edff; background:#ffffff; transition: all .16s ease;
+  }
+  .option-label:hover{ border-color:#9db9ff; background:#f6f9ff; transform:translateY(-1px); }
+
+  .letter-box{
+    flex-shrink:0; width:2.1rem; height:2.1rem; display:flex; align-items:center; justify-content:center;
+    border-radius:11px; font-weight:800; font-size:.85rem; color:#46557a;
+    background:linear-gradient(180deg,#ffffff,#eef3ff); border:1.6px solid #d6e2ff;
+  }
+  .option-radio{ display:none; }
+  .option-radio:checked + .option-label{ border-color:#0b5cff; background: linear-gradient(180deg,#f3f7ff, #e7efff); }
+  .option-radio:checked + .option-label .letter-box{ background: linear-gradient(180deg,#3b82ff, #0b5cff 60%, #0849c7); border-color:#0b5cff; color:#fff; }
+
+  .option-correct{ background: linear-gradient(180deg,#effcf6, #d8f8ea) !important; border-color:#0aa17a !important; }
+  .option-correct .letter-box{ background: linear-gradient(180deg,#1cd48f, #0aa17a 60%, #088a68) !important; color:#fff !important; border-color:#0aa17a !important; }
+  .option-wrong{ background: linear-gradient(180deg,#fff1f3, #ffe1e5) !important; border-color:#e0344d !important; }
+  .option-wrong .letter-box{ background: linear-gradient(180deg,#f0546a, #e0344d 60%, #b71f3b) !important; color:#fff !important; border-color:#e0344d !important; }
+
+  .hl{ background:#fef08a; color:#854d0e; padding:1px 5px; border-radius:5px; font-weight:700; }
+  .hl-correct{ background:#d1fae5; color:#065f46; padding:1px 5px; border-radius:5px; font-weight:700; }
+  .hl-wrong{ background:#fee2e2; color:#991b1b; padding:1px 5px; border-radius:5px; font-weight:700; }
+
+  .badge-mark{ display:inline-flex; align-items:center; font-size:10.5px; font-weight:800; color:#0b5cff; background:#e7efff; padding:3px 9px; border-radius:999px; margin-left:.5em; vertical-align:middle; border:1px solid #d6e2ff; }
+  .badge-correct{ background: linear-gradient(180deg,#1cd48f, #0aa17a); color:#fff; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; }
+  .badge-wrong{ background: linear-gradient(180deg,#f0546a, #e0344d); color:#fff; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; }
+
+  .timer-pill{
+    background: linear-gradient(180deg,#ffffff,#eef3ff); color:#0b5cff; font-weight:800; font-size:1rem;
+    padding:.45rem 1rem; border-radius:12px; border:1px solid #dbe6ff;
+    font-variant-numeric: tabular-nums; min-width:96px; text-align:center;
+  }
+  .timer-warn{ color:#e0344d; animation: pulse 1.2s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.55} }
+
+  .progress-bar-outer{ height:6px; background:#e7efff; border-radius:999px; overflow:hidden; }
+  .progress-bar-inner{ height:100%; background:linear-gradient(90deg,#3b82ff,#0b5cff); border-radius:999px; transition: width .35s ease; }
+
+  .fingerprint-hash{ font-family:ui-monospace,monospace; font-size:10px; background:#eef3ff; padding:3px 6px; border-radius:5px; word-break:break-all; }
+
+  .admin-row{ transition: background .12s ease; }
+  .admin-row:hover{ background:#f3f7ff; cursor:pointer; }
+
+  .modal-scroll::-webkit-scrollbar{ width:8px; }
+  .modal-scroll::-webkit-scrollbar-thumb{ background:#c9d8ff; border-radius:8px; }
+
+  .pill-heading{ display:inline-flex; align-items:center; font-size:.78rem; font-weight:800; color:#0b5cff; background:#e7efff; padding:5px 12px; border-radius:999px; }
+
+  @media (max-width:640px){
+    .btn-3d{ padding:.85rem 1.1rem; font-size:.92rem; }
+    .qnum-badge{ min-width:2.2em; height:2.2em; font-size:.8rem; }
+    .qtext{ font-size:.98rem; }
+    #main-title{ font-size: 2rem; }
+  }
+  @keyframes popIn { 0%{opacity:0;transform:scale(.95)} 100%{opacity:1;transform:scale(1)} }
+</style>
+</head>
+<body class="pb-24">
+
+<!-- ========== HEADER ========== -->
+<div class="pt-8 pb-4 relative">
+  <div class="max-w-5xl mx-auto px-4 flex items-center justify-between">
+    <div>
+      <div class="text-[18px] font-black tracking-[4px] text-primary/70 uppercase mb-1">Studycare</div>
+      <h1 id="main-title" class="font-extrabold cursor-pointer select-none tracking-tight leading-tight">
+        Brilliant <span style="background:linear-gradient(180deg,#60a5fa,#0b5cff 60%,#0849c7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">Biology 3</span>
+      </h1>
+      <p class="text-sm md:text-base text-slate-500 font-semibold mt-1">• 70 MCQs • 60 Minutes</p>
+    </div>
+    <div class="hidden md:flex items-center gap-2">
+      <div class="pill-heading">🔒 Forensic Mode</div>
+      <div class="pill-heading">📘 Bihar Board</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== START SCREEN ========== -->
+<div class="max-w-3xl mx-auto px-4 my-4" id="start-screen">
+  <div class="glass rounded-3xl p-6 md:p-8 shadow-[0_10px_40px_-12px_rgba(11,92,255,.25)]">
+    <div class="rounded-2xl p-5 mb-6" style="background:linear-gradient(135deg,#eaf1ff,#dfe9ff); border:1px solid #d6e2ff;">
+      <div class="flex items-start gap-3">
+        <div class="text-2xl">📝</div>
+        <div>
+          <h4 class="text-primary font-bold mb-1">Instructions for Candidates</h4>
+          <ul class="text-sm space-y-1 text-slate-700 list-disc ml-4">
+            <li>Total Objective Questions: <b>70</b> | <b>Time: 60 Mins</b></li>
+            <li>Section-B: Short Answer (Q1-20, 2 marks) & Long Answer (Q21-26, 5 marks)</li>
+            <li>No negative marking for wrong answers.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <label class="block text-sm font-bold text-ink mb-2">Your Full Name</label>
+    <input type="text" id="username"
+      class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none mb-6 transition-all text-lg bg-white"
+      placeholder="Enter your name to begin">
+    <button class="btn-3d w-full text-lg" onclick="startQuiz()">
+      <span class="text-xl">▶</span> Start Test
+    </button>
+  </div>
+</div>
+
+<!-- ========== QUIZ SCREEN ========== -->
+<div id="quiz-screen" class="hidden">
+  <div class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/70 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 flex items-center justify-center text-white font-black shadow-md">BR</div>
+        <div class="min-w-0">
+          <div class="text-xs text-slate-500 font-semibold">Brilliant Biology 3 <span id="progress" class="text-primary font-black"></span></div>
+          <div class="text-sm font-extrabold text-ink truncate">Class 12 • 2027</div>
+        </div>
+      </div>
+      <div id="timer-display" class="timer-pill">1:00:00</div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 pb-2">
+      <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar" style="width:0%"></div></div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto">
+      <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn active">Section A • Objective</button>
+      <button onclick="switchTab('desc')" id="tab-desc" class="tab-btn">Section B • Subjective</button>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-3 md:px-4 mt-4" id="all-questions-container"></div>
+  <div id="subjective-container" class="hidden max-w-5xl mx-auto px-3 md:px-4 mt-4"><div id="desc-ans-container" class="space-y-4"></div></div>
+
+  <div class="text-center mt-10 mb-6 px-4">
+    <button id="submit-btn" class="btn-3d btn-3d-green w-full md:w-auto text-lg md:px-16" onclick="promptSubmit()">
+      <span class="text-xl">✅</span> Submit Test
+    </button>
+  </div>
+
+  <div id="inline-score-display" class="hidden max-w-5xl mx-auto px-3 md:px-4 mb-10">
+    <div class="card p-6 text-center animate-[popIn_.35s_ease-out]">
+      <div class="pill-heading mb-3">📊 Your Result</div>
+      <div class="flex justify-center flex-wrap gap-8 items-center mt-2">
+        <div><div class="text-5xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-slate-500 font-bold mt-1">SCORE / 70</div></div>
+        <div class="w-px h-14 bg-slate-200 hidden md:block"></div>
+        <div><div class="text-5xl font-black text-emerald-600" id="inline-percentage">0%</div><div class="text-xs text-slate-500 font-bold mt-1">PERCENTAGE</div></div>
+      </div>
+      <div class="flex justify-center flex-wrap gap-3 mt-5 text-sm font-bold">
+        <span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-xl" id="inline-correct">✅ 0 Correct</span>
+        <span class="text-red-700 bg-red-50 border border-red-200 px-4 py-2 rounded-xl" id="inline-wrong">❌ 0 Wrong</span>
+        <span class="text-slate-600 bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl" id="inline-left">⚪ 0 Skipped</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ADMIN SCREEN ========== -->
+<div class="hidden max-w-7xl mx-auto my-6 p-4 md:p-6" id="admin-screen">
+  <div class="card p-5 md:p-6 shadow-xl">
+    <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+      <div>
+        <div class="pill-heading mb-1">🔒 Forensic Admin</div>
+        <h2 class="text-xl md:text-2xl font-extrabold text-ink">Session Analytics</h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search name, IP, device..." class="px-3 py-2 rounded-xl border border-slate-200 outline-none text-sm w-56 focus:border-primary">
+        <button class="btn-3d btn-3d-light text-sm py-2 px-4" onclick="loadAdminData()">🔄 Refresh</button>
+        <button class="btn-3d btn-3d-green text-sm py-2 px-4" onclick="exportToCSV()">⬇ CSV</button>
+        <button class="btn-3d btn-3d-light text-sm py-2 px-4" onclick="exitAdmin()">Exit</button>
+      </div>
+    </div>
+    <div class="overflow-x-auto rounded-xl border border-slate-200">
+      <table class="w-full text-sm text-left whitespace-nowrap">
+        <thead class="bg-gradient-to-b from-blue-500 to-blue-700 text-white text-xs uppercase tracking-wider">
+          <tr><th class="p-3">Time</th><th class="p-3">Event</th><th class="p-3">Name</th><th class="p-3">Score</th><th class="p-3">✅</th><th class="p-3">❌</th><th class="p-3">Clicks</th><th class="p-3">Tabs</th><th class="p-3">Device</th></tr>
+        </thead>
+        <tbody id="admin-table-body" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL ========== -->
+<div id="userModal" class="hidden fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex justify-center items-center p-3">
+  <div class="bg-white rounded-3xl shadow-2xl w-full max-w-5xl max-h-[95vh] flex flex-col overflow-hidden animate-[popIn_.2s_ease-out]">
+    <div class="flex justify-between items-center p-4 border-b bg-slate-50">
+      <h2 id="modal-title" class="text-lg font-extrabold text-primary truncate">User Forensics</h2>
+      <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-red-500 hover:border-red-300 text-2xl leading-none flex items-center justify-center">&times;</button>
+    </div>
+    <div id="modal-body" class="modal-scroll p-4 md:p-6 overflow-y-auto space-y-5 text-sm"></div>
+  </div>
+</div>
+
+<!-- ========== MAIN SCRIPT ========== -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, push, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
+  authDomain: "studycare-physics.firebaseapp.com",
+  databaseURL: "https://studycare-physics-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "studycare-physics",
+  storageBucket: "studycare-physics.firebasestorage.app",
+  messagingSenderId: "72712119080",
+  appId: "1:72712119080:web:4476868e6eb2b4ad28661d"
+};
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+window.firebaseDB = database; window.firebaseRef = ref; window.firebasePush = push; window.firebaseRunTransaction = runTransaction; window.firebaseGet = get;
+
+const LETTERS = ['A','B','C','D'];
+
+// ============ 70 BIOLOGY QUESTIONS (Set 3 Complete) ============
+const questions = [
+    {id:1, q:"In Amoeba and Paramecium, the cell divides into two halves and each half rapidly grows into an adult. This mode of reproduction is called", o:["budding", "conidia formation", "fragmentation", "binary fission"], a:"D"},
+    {id:2, q:"The dominant, independent plant body of a moss is", o:["tetraploid", "haploid", "triploid", "diploid"], a:"B"},
+    {id:3, q:"Cyclical changes in the reproductive organs during reproduction in non-primate mammals such as cows, sheep and dogs are called", o:["oestrus cycle", "menstrual cycle", "cell cycle", "life cycle"], a:"A"},
+    {id:4, q:"Each gamete of a housefly has 6 chromosomes. How many chromosomes are present in its meiocyte?", o:["3", "6", "12", "24"], a:"C"},
+    {id:5, q:"Animals that give birth to young ones, instead of laying eggs, are called", o:["hermaphrodite", "viviparous", "oviparous", "parthenogenetic"], a:"B"},
+    {id:6, q:"Which of the following seeds retains a part of the endosperm and is therefore albuminous?", o:["Groundnut", "Pea", "Gram", "Castor"], a:"D"},
+    {id:7, q:"The leaf cells of a flowering plant have 2n = 16 chromosomes. How many chromosomes are present in a cell of its endosperm?", o:["8", "16", "24", "32"], a:"C"},
+    {id:8, q:"In over 60 per cent of angiosperms, pollen grains are shed at the", o:["2-celled stage", "3-celled stage", "tetrad stage", "microspore mother cell stage"], a:"A"},
+    {id:9, q:"In the embryo of a grass, the single cotyledon situated towards one side of the embryonal axis is called", o:["coleoptile", "perisperm", "scutellum", "epicotyl"], a:"C"},
+    {id:10, q:"Transfer of pollen grains from the anther to the stigma of another flower of the same plant is called", o:["autogamy", "xenogamy", "geitonogamy", "cleistogamy"], a:"C"},
+    {id:11, q:"In the relationship between Fucus and a species of moth, the moth", o:["lays its eggs in the locule of the ovary and pollinates the flower", "eats the pollen grains and destroys the ovary", "pollinates the flower without getting any reward", "feeds only on the nectar of the flower"], a:"A"},
+    {id:12, q:"Which of the following cells in human gametogenesis is diploid?", o:["Primary spermatocyte", "Ovum", "Secondary spermatocyte", "Spermatid"], a:"A"},
+    {id:13, q:"The signals for parturition originate from the fully developed foetus and the placenta and induce mild uterine contractions called", o:["lactation", "implantation", "foetal ejection reflex", "ovulation"], a:"C"},
+    {id:14, q:"In the mammary gland, milk is secreted by the cells of the", o:["mammary ampulla", "lactiferous duct", "mammary tubules", "alveoli"], a:"D"},
+    {id:15, q:"The cells of the inner cell mass of the blastocyst that have the potency to give rise to all the tissues and organs are called", o:["stem cells", "trophoblast cells", "Sertoli cells", "Leydig cells"], a:"A"},
+    {id:16, q:"Amniocentesis is a test based on the study of", o:["the blood group of the mother", "the hormones in the urine of the pregnant woman", "the chromosomal pattern in the amniotic fluid surrounding the developing embryo", "the structure of the placenta"], a:"C"},
+    {id:17, q:"Which of the following sexually transmitted diseases is completely curable if detected early and treated properly?", o:["Genital herpes", "Gonorrhoea", "Hepatitis-B", "HIV infection"], a:"B"},
+    {id:18, q:"Which chromosomal disorder is caused by an additional copy of chromosome number 21?", o:["Haemophilia", "Down's syndrome", "Turner's syndrome", "Klinefelter's syndrome"], a:"B"},
+    {id:19, q:"Overall masculine development along with development of breasts (gynaecomastia) and sterility are features of", o:["Turner's syndrome", "Phenylketonuria", "Down's syndrome", "Klinefelter's syndrome"], a:"D"},
+    {id:20, q:"How many pairs of autosomes are present in a human diploid cell?", o:["21", "22", "23", "44"], a:"B"},
+    {id:21, q:"A colour-blind man marries a woman who is homozygous for normal vision. What is the probability of their son being colour-blind?", o:["0%", "25%", "50%", "100%"], a:"A"},
+    {id:22, q:"A pea plant heterozygous for two characters (RrYy) is crossed with a double recessive plant (rryy). The phenotypic ratio of the progeny is", o:["1:2:1", "1:1:1:1", "9:3:3:1", "3:1"], a:"B"},
+    {id:23, q:"In Mendel's monohybrid cross between tall and dwarf pea plants, the phenotypic ratio of tall to dwarf plants in the F2 generation is", o:["1:2:1", "3:1", "1:1", "9:3:3:1"], a:"B"},
+    {id:24, q:"Thomas Hunt Morgan carried out his experiments on linkage and recombination using", o:["Escherichia coli", "Streptococcus pneumoniae", "Pisum sativum", "Drosophila melanogaster"], a:"D"},
+    {id:25, q:"DNA is chemically less reactive and more stable than RNA because", o:["RNA lacks a sugar-phosphate backbone", "the 2'-OH group present in every nucleotide of RNA makes it reactive", "DNA is a single-stranded molecule", "DNA contains uracil in place of thymine"], a:"B"},
+    {id:26, q:"Insertion or deletion of one or two bases changes the reading frame of a gene from the point of change. Such mutations are called", o:["chromosomal aberrations", "frameshift mutations", "point mutations", "polyploidy"], a:"B"},
+    {id:27, q:"DNA-dependent DNA polymerases can polymerize nucleic acids only in one direction, that is", o:["from the centre of the replication fork onwards", "both 5' → 3' and 3' → 5'", "5' → 3'", "3' → 5'"], a:"C"},
+    {id:28, q:"In bacteria, the RNA polymerase associates transiently with which factor to initiate transcription?", o:["Sigma (σ) factor", "Release factor", "Rho (ρ) factor", "Termination factor"], a:"A"},
+    {id:29, q:"A typical nucleosome contains about how many base pairs of DNA helix?", o:["100 bp", "200 bp", "400 bp", "1000 bp"], a:"B"},
+    {id:30, q:"Packaging of chromatin at a higher level requires an additional set of proteins called", o:["Cry proteins", "carrier proteins", "repressor proteins", "non-histone chromosomal (NHC) proteins"], a:"D"},
+    {id:31, q:"Besides acting as substrates during DNA replication, deoxyribonucleoside triphosphates also", o:["provide energy for the polymerisation reaction", "act as primers for DNA polymerase", "unwind the two strands of DNA", "join the discontinuous fragments"], a:"A"},
+    {id:32, q:"The evolution of a number of different marsupials from an ancestral stock within the Australian continent is an example of", o:["genetic drift", "artificial selection", "adaptive radiation", "industrial melanism"], a:"C"},
+    {id:33, q:"The dinosaurs suddenly disappeared from the earth about", o:["2 million years ago", "65 million years ago", "200 million years ago", "500 million years ago"], a:"B"},
+    {id:34, q:"In England, after industrialisation, dark-winged moths outnumbered white-winged moths because", o:["dark moths were immune to industrial smoke", "white moths changed their colour to dark", "white moths migrated to other countries", "dark moths on soot-covered tree trunks were less visible to predators"], a:"D"},
+    {id:35, q:"When natural selection favours individuals with extreme character values at both ends of the distribution curve, it is called", o:["stabilising selection", "disruptive selection", "directional selection", "artificial selection"], a:"B"},
+    {id:36, q:"The idea that evolution occurs through large, sudden mutations (saltation) was put forward by", o:["Charles Darwin", "Lamarck", "Hugo de Vries", "Alfred Wallace"], a:"C"},
+    {id:37, q:"The antibodies produced in the body in response to allergens are of the type", o:["IgA", "IgG", "IgE", "IgM"], a:"C"},
+    {id:38, q:"Antibiotics are best described as", o:["antibodies produced by B-lymphocytes", "hormones secreted by the thymus", "proteins secreted by virus-infected cells", "chemicals produced by microbes that kill or retard the growth of other microbes"], a:"D"},
+    {id:39, q:"The yellowish fluid colostrum, secreted by the mother during the initial days of lactation, has abundant antibodies of the type", o:["IgG", "IgM", "IgE", "IgA"], a:"D"},
+    {id:40, q:"After HIV enters a macrophage, its RNA genome is copied into viral DNA by the enzyme", o:["DNA ligase", "RNA polymerase", "reverse transcriptase", "restriction endonuclease"], a:"C"},
+    {id:41, q:"Ringworm, which causes dry, scaly lesions on the skin, nails and scalp, is caused by fungi of the genera", o:["Microsporum, Trichophyton and Epidermophyton", "Salmonella and Streptococcus", "Plasmodium and Entamoeba", "Ascaris and Wuchereria"], a:"A"},
+    {id:42, q:"Mucosa-associated lymphoid tissue (MALT) constitutes about what per cent of the lymphoid tissue in the human body?", o:["10 per cent", "25 per cent", "50 per cent", "75 per cent"], a:"C"},
+    {id:43, q:"Injecting preformed antibodies (antitoxin) into a person bitten by a snake is an example of", o:["active immunity", "innate immunity", "autoimmunity", "passive immunity"], a:"D"},
+    {id:44, q:"In its extended sense, animal husbandry also includes", o:["cultivation of mushrooms", "poultry farming and fisheries", "organic farming of crops", "tissue culture of plants"], a:"B"},
+    {id:45, q:"Mating of animals within the same breed but having no common ancestors on either side of their pedigree up to 4–6 generations is called", o:["interspecific hybridisation", "inbreeding", "out-crossing", "cross-breeding"], a:"C"},
+    {id:46, q:"In biological control, dragonflies are useful to get rid of", o:["nematodes", "mosquitoes", "bollworms", "aphids"], a:"B"},
+    {id:47, q:"Lactic acid bacteria improve the nutritional quality of milk, while converting it into curd, by increasing the content of", o:["vitamin A", "vitamin K", "vitamin C", "vitamin B12"], a:"D"},
+    {id:48, q:"Which microbe is used for fermenting malted cereals and fruit juices to produce ethanol?", o:["Streptococcus", "Monascus purpureus", "Penicillium notatum", "Saccharomyces cerevisiae"], a:"D"},
+    {id:49, q:"Citric acid is produced commercially by the fungus", o:["Aspergillus niger", "Acetobacter aceti", "Lactobacillus", "Clostridium butylicum"], a:"A"},
+    {id:50, q:"The majority of baculoviruses used as biological control agents of insects belong to the genus", o:["Trichoderma", "Rhizobium", "Anabaena", "Nucleopolyhedrovirus"], a:"D"},
+    {id:51, q:"In a stirred-tank bioreactor, the stirrer", o:["separates the product from the medium", "kills the contaminating microbes", "cools the culture medium", "facilitates even mixing and oxygen availability throughout the bioreactor"], a:"D"},
+    {id:52, q:"Which cloning vectors have very high copy numbers of their genomes within bacterial cells, and in great high copy numbers of the linked DNA?", o:["Bacteriophages", "T1 phage", "Disarmed pathogens", "Retroviruses"], a:"A"},
+    {id:53, q:"In agarose gel electrophoresis, DNA fragments separate from each other according to their", o:["colour after staining", "size", "number of strands", "source organism"], a:"B"},
+    {id:54, q:"The first restriction endonuclease, which always cuts DNA molecules at a particular point by recognising a specific sequence of six base pairs, was", o:["Hind II", "Pst I", "EcoRI", "BamHI"], a:"A"},
+    {id:55, q:"The yellow colour of the transgenic golden rice is due to its high content of", o:["β-carotene", "iron", "lysine", "vitamin C"], a:"A"},
+    {id:56, q:"The milk of the first transgenic cow, Rosie (1997), contained human protein at a level of about", o:["0.24 grams per litre", "2.4 grams per litre", "24 grams per litre", "240 grams per litre"], a:"B"},
+    {id:57, q:"Transgenic mice are being used to test the safety of which vaccine, so that they could replace monkeys in such tests?", o:["Rabies vaccine", "Hepatitis-B vaccine", "BCG vaccine", "Polio vaccine"], a:"D"},
+    {id:58, q:"An interaction in which one species benefits and the other is neither harmed nor benefited is called", o:["amensalism", "mutualism", "commensalism", "parasitism"], a:"C"},
+    {id:59, q:"Organisms that can tolerate and thrive in a wide range of temperatures are called", o:["eurythermal", "stenohaline", "euryhaline", "stenothermal"], a:"A"},
+    {id:60, q:"Organisms that maintain homeostasis by physiological, and sometimes behavioural, means are called", o:["decomposers", "parasites", "regulators", "conformers"], a:"C"},
+    {id:61, q:"In ecological succession, the final community that is in near equilibrium with the environment is called", o:["seral community", "sere (a series of communities)", "pioneer community", "climax community"], a:"D"},
+    {id:62, q:"Secondary succession begins in areas where", o:["no living organisms ever existed, as on bare rock", "natural biotic communities have been destroyed, as in cut forests", "newly cooled lava has formed land", "a new pond has just been created"], a:"B"},
+    {id:63, q:"Which of the following is one of the biodiversity hotspots that cover India's regions of exceptionally high biodiversity?", o:["Western Ghats and Sri Lanka", "Indo-Gangetic Plain", "Thar Desert", "Deccan Plateau"], a:"A"},
+    {id:64, q:"When a host fish species becomes extinct, the unique parasites living on it also become extinct. This is called", o:["over-exploitation", "alien species invasion", "co-extinction", "habitat fragmentation"], a:"C"},
+    {id:65, q:"The Sundarbans in West Bengal are famous for which type of vegetation?", o:["Mangrove forests", "Desert scrub", "Alpine meadows", "Coniferous forests"], a:"A"},
+    {id:66, q:"India has about how many national parks?", o:["14", "34", "90", "448"], a:"C"},
+    {id:67, q:"The Dobson unit (DU) is used to measure", o:["the BOD of water", "the amount of particulate matter in air", "the intensity of noise", "the thickness of the ozone layer"], a:"D"},
+    {id:68, q:"Rain water is called acid rain when its pH falls below", o:["4.5", "5.6", "6.5", "7.0"], a:"B"},
+    {id:69, q:"In a sanitary landfill, solid wastes are", o:["dumped in a depression after compaction and covered with dust every day", "dumped into rivers", "burnt in incinerators at very high temperature", "burnt in open dumps"], a:"A"},
+    {id:70, q:"The international treaty signed in 1987 to control the emission of ozone-depleting substances is the", o:["Montreal Protocol", "Kyoto Protocol", "Earth Summit", "Air (Prevention and Control of Pollution) Act"], a:"A"}
+];
+
+// ============ DESCRIPTIVE QUESTIONS ============
+const shortAnswerData = [
+    ["Q.1. Draw a labelled diagram of the metaphase stage of mitosis.", "Ans. At metaphase, the chromosomes lie at the metaphase plate and spindle fibres from both poles attach to their centromeres. (Diagram should show: Metaphase plate, Centriole (pole), Spindle fibres, Chromatid, Centromere, Cell membrane, Cytoplasm)."],
+    ["Q.2. What are vegetative propagules? Name the vegetative propagule of potato, ginger and Agave.", "Ans. Vegetative propagules are the units of vegetative propagation, such as runner, rhizome, sucker, tuber, offset and bulb, which give rise to new plants. Examples— (i) Potato — eyes of the tuber. (ii) Ginger — rhizome. (iii) Agave — bulbils."],
+    ["Q.3. Draw labelled diagrams of the morula and the blastocyst stages of the human embryo.", "Ans. (Diagram should show: (a) Morula: Blastomeres, Zona pellucida. (b) Blastocyst: Inner cell mass, Trophoblast, Blastocoel). The embryo with 8 to 16 blastomeres formed by cleavage is called a morula. It transforms into the blastocyst, whose outer trophoblast attaches to the endometrium, while the inner cell mass differentiates into the embryo."],
+    ["Q.4. What are Sertoli cells? Write their role.", "Ans. Sertoli cells are the cells that line the inside of the seminiferous tubules along with the male germ cells (spermatogonia). They provide nutrition to the germ cells. FSH acts on the Sertoli cells and stimulates the secretion of some factors which help in spermiogenesis."],
+    ["Q.5. What is ZIFT? How is it different from IUT?", "Ans. In ZIFT (zygote intra-fallopian transfer), the zygote or early embryo up to 8 blastomeres, formed by in vitro fertilisation, is transferred into the fallopian tube. In IUT (intra-uterine transfer), an embryo with more than 8 blastomeres is transferred into the uterus for further development."],
+    ["Q.6. State Mendel's law of dominance and law of independent assortment.", "Ans. Mendel's two laws are— (i) Law of dominance — Characters are controlled by factors that occur in pairs. In a dissimilar pair, one factor (dominant) expresses itself over the other (recessive). (ii) Law of independent assortment — In a dihybrid cross, the segregation of one pair of characters is independent of the other pair."],
+    ["Q.7. What is the cause of sickle-cell anaemia? Why do the RBCs become sickle-shaped?", "Ans. Sickle-cell anaemia is an autosome-linked recessive disorder. Glutamic acid is replaced by valine at the sixth position of the β-globin chain, due to change of the codon GAG to GUG. The mutant haemoglobin polymerises under low oxygen tension, which changes the RBC from a biconcave disc to an elongated sickle shape."],
+    ["Q.8. What is incomplete dominance? Explain with a cross in snapdragon.", "Ans. When the F1 has a phenotype that does not resemble either parent and is in between the two, it is called incomplete dominance. In snapdragon (dog flower), a cross between true-breeding red and white flowered plants gives pink flowered F1. F1 × F1 gives F2 phenotypic ratio Red : Pink : White = 1:2:1."],
+    ["Q.9. State Chargaff's rule. A double-stranded DNA has 20 per cent adenine. Find the percentage of cytosine in it.", "Ans. According to Chargaff's rule, in double-stranded DNA the amount of adenine equals thymine and guanine equals cytosine. So the ratio of purines to pyrimidines is 1. Here, A = T = 20%. So, G + C = 100 - 40 = 60%. Hence, cytosine = 60 ÷ 2 = 30%."],
+    ["Q.10. Why is the genetic code called 'degenerate' and 'nearly universal'?", "Ans. The genetic code is called degenerate because some amino acids are coded by more than one codon. It is nearly universal because a codon codes for the same amino acid in almost all organisms, e.g. UUU codes for phenylalanine from bacteria to human. A few exceptions are found in mitochondrial codons and in some protozoans."],
+    ["Q.11. What are analogous organs? Give two examples. Which type of evolution do they show?", "Ans. Analogous organs are organs that are not anatomically similar but perform similar functions. They show convergent evolution. Examples— (i) Wings of a butterfly and of a bird. (ii) Eye of an octopus and of a mammal."],
+    ["Q.12. What is the theory of recapitulation? Who disproved it?", "Ans. The theory of recapitulation, proposed by Ernst Haeckel, states that ontogeny (development of an individual) repeats phylogeny (evolutionary history of its group). For example, embryos of all vertebrates, including humans, develop vestigial gill slits. Karl Ernst von Baer disproved it, as embryos never pass through the adult stages of other animals."],
+    ["Q.13. What are oncogenes? Name any two methods used for the detection of cancer.", "Ans. Oncogenes are cancer-causing genes. Oncogenic viruses have viral oncogenes, while normal cells have cellular oncogenes (proto-oncogenes), which on activation lead to oncogenic transformation of cells. Cancer is detected by (i) biopsy and histopathological study of tissue and (ii) radiography (X-ray), CT and MRI."],
+    ["Q.14. Name the pathogen of ascariasis. How does the disease spread? Write two symptoms.", "Ans. Ascariasis is caused by Ascaris, the common round worm. Its eggs are excreted with the faeces of infected persons and contaminate soil, water and plants. A healthy person gets infected through contaminated water, vegetables and fruits. Symptoms are internal bleeding, muscular pain, fever, anaemia and blockage of the intestinal passage."],
+    ["Q.15. What is biofortification? Name the vegetable crops released by IARI that are enriched with vitamin A and vitamin C.", "Ans. Biofortification is breeding crops with higher levels of vitamins and minerals, or higher protein and healthier fats. The Indian Agricultural Research Institute, New Delhi, has released— (i) Vitamin A enriched carrots, spinach and pumpkin. (ii) Vitamin C enriched bitter gourd, bathua, mustard and tomato."],
+    ["Q.16. What is a palindromic nucleotide sequence? Write the recognition sequence of EcoRI.", "Ans. A palindromic nucleotide sequence is a sequence of base pairs that reads the same on the two strands when the orientation of reading is kept the same. Restriction endonucleases recognise such sequences. The recognition sequence of EcoRI is 5'-GAATTC-3' and 3'-CTTAAG-5', and it cuts between G and A."],
+    ["Q.17. Write any two differences between hydrophytes and xerophytes.", "Ans. (i) Hydrophytes grow in water and have poorly developed roots, while xerophytes grow in dry habitats and have deep roots. (ii) In hydrophytes, the cuticle is absent or thin and stomata are few or absent, while in xerophytes the cuticle is thick and stomata are sunken."],
+    ["Q.18. Distinguish between food chain and food web.", "Ans. (i) A food chain is a single linear pathway of energy transfer, while a food web is a network of interconnected food chains. (ii) In a food chain, removal of one organism can break the chain, while in a food web alternative pathways keep the web stable when one organism is removed."],
+    ["Q.19. What are the biotic components of an ecosystem? Give one example of each.", "Ans. The living components of an ecosystem are called its biotic components. They are— (i) Producers— Green plants which make food by photosynthesis, e.g. grasses. (ii) Consumers— Animals which depend on plants directly or indirectly for food, e.g. cow and lion. (iii) Decomposers— e.g. bacteria and fungi."],
+    ["Q.20. What is photochemical smog? Name its main components.", "Ans. Photochemical smog is formed when nitrogen oxides and hydrocarbons released by automobiles react in the presence of sunlight. Its main components are ozone, peroxyacetyl nitrate (PAN) and nitrogen oxides. It irritates the eyes, causes respiratory problems and damages plants."]
+];
+
+const longAnswerData = [
+    ["Q.21. Describe the development of the female gametophyte (embryo sac) in angiosperms. Draw a labelled diagram of a mature embryo sac.", "Ans. A megaspore mother cell (MMC) in the micropylar region of the nucellus undergoes meiosis and forms four haploid megaspores. In a majority of flowering plants, one megaspore is functional and the other three degenerate. This is called monosporic development. The nucleus of the functional megaspore divides mitotically three times to form 2, 4 and 8 nuclei. Six nuclei get surrounded by cell walls. Three cells at the micropylar end form the egg apparatus (two synergids and one egg cell), and three at the chalazal end form the antipodals. The remaining two polar nuclei lie in the large central cell. Thus, a mature embryo sac is 8-nucleate and 7-celled. (Diagram should show: Antipodals, Polar nuclei, Central cell, Egg, Synergids, Filiform apparatus)."],
+    ["Q.22. Describe the structure of the cloning vector pBR322 with a labelled diagram.", "Ans. pBR322 is a plasmid cloning vector of E. coli. Its main features are—<br>(i) <b>ori</b> — It is the origin of replication, from where replication starts. It also controls the copy number of the linked DNA.<br>(ii) <b>rop</b> — It codes for the proteins involved in the replication of the plasmid.<br>(iii) <b>Selectable markers</b> — Two antibiotic resistance genes, ampR (ampicillin) and tetR (tetracycline).<br>(iv) <b>Restriction sites</b> — It has single recognition sites for Hind III, EcoRI, BamHI, Sal I, Pvu II, Pst I, Cla I and Pvu I. When foreign DNA is ligated at the BamHI site of tetR, the recombinant plasmid loses tetracycline resistance. Recombinants grow on ampicillin medium but not on tetracycline medium, and so are selected."],
+    ["Q.23. Answer both parts:<br>(a) Name the primary lymphoid organs. Where do B-lymphocytes and T-lymphocytes mature?<br>(b) Name the four types of barriers of innate immunity with one example of each.", "Ans. <b>(a)</b> The primary lymphoid organs are the bone marrow and the thymus. In these organs, immature lymphocytes differentiate into antigen-sensitive lymphocytes. All lymphocytes are produced in the bone marrow. B-lymphocytes mature in the bone marrow, and T-lymphocytes mature in the thymus. After maturation, they migrate to secondary lymphoid organs such as the spleen, lymph nodes and tonsils.<br><br><b>(b)</b> Innate immunity consists of four types of barriers—<br>(i) <b>Physical barriers</b> — e.g. skin, and mucus coating of the respiratory and gastrointestinal tracts.<br>(ii) <b>Physiological barriers</b> — e.g. acid in the stomach, saliva in the mouth and tears from the eyes.<br>(iii) <b>Cellular barriers</b> — e.g. neutrophils (PMNL), monocytes, natural killer lymphocytes and macrophages.<br>(iv) <b>Cytokine barriers</b> — e.g. interferons secreted by virus-infected cells, which protect non-infected cells."],
+    ["Q.24. What is Bt cotton? Describe how it is made and how it resists insect pests.", "Ans. Bt cotton is a transgenic cotton plant that carries a toxin gene of the bacterium Bacillus thuringiensis (Bt), and so it is resistant to insect pests.<br>(i) B. thuringiensis forms protein crystals containing an insecticidal protein during a particular phase of its growth.<br>(ii) The toxin is coded by genes named cry. The proteins coded by cryIAC and cryIIAB control the cotton bollworms.<br>(iii) The specific cry gene is isolated from the bacterium and incorporated into cotton plants.<br>(iv) The toxin exists as an inactive toxin. In the alkaline gut of the bollworm larva, it becomes active, binds to the midgut epithelial cells and creates pores, so the cells swell and lyse, and the larva dies.<br>Thus, Bt cotton reduces the use of chemical pesticides."],
+    ["Q.25. Describe the phosphorus cycle in an ecosystem. How does it differ from the carbon cycle?", "Ans. Phosphorus is a major constituent of biological membranes, nucleic acids and cellular energy transfer systems. Animals also need it to make shells, bones and teeth.<br>(i) The natural reservoir of phosphorus is rock, which contains phosphorus in the form of phosphates.<br>(ii) When rocks are weathered, minute amounts of phosphates dissolve in the soil solution and are absorbed by the roots of plants.<br>(iii) Herbivores and other animals obtain phosphorus from plants.<br>(iv) Waste products and dead organisms are decomposed by phosphate-solubilising bacteria, which release phosphorus.<br>Unlike the carbon cycle (gaseous), the phosphorus cycle is sedimentary, with its reservoir in rocks. There is no respiratory release of phosphorus into the atmosphere, atmospheric inputs through rainfall are much smaller, and gaseous exchanges of phosphorus are negligible."],
+    ["Q.26. Write short notes on any two of the following:<br>(a) Fisheries<br>(b) Inbreeding<br>(c) RNA interference", "Ans. <b>(a) Fisheries:</b> Fishery is an industry devoted to the catching, processing or selling of fish, shellfish or other aquatic animals. A large part of our population depends on fish, prawns, crabs and oysters for food and livelihood. Common freshwater fishes are catla, rohu and common carp. Marine fishes that are eaten include hilsa, sardines, mackerel and pomfrets. Blue Revolution is being implemented to increase fish production.<br><br><b>(b) Inbreeding:</b> Inbreeding is the mating of more closely related individuals within the same breed for 4-6 generations. It increases homozygosity and so helps in developing a pure line. It exposes harmful recessive genes, which are eliminated by selection, and helps in the accumulation of superior genes. However, continued inbreeding reduces fertility and productivity. This is called inbreeding depression.<br><br><b>(c) RNA interference:</b> RNA interference (RNAi) takes place in all eukaryotic organisms as a method of cellular defence. A complementary double-stranded RNA (dsRNA) binds to a specific mRNA and prevents its translation (silencing). The dsRNA may come from RNA viruses or transposons. RNAi is used to make tobacco plants resistant to the nematode Meloidogyne incognita. The nematode-specific dsRNA silences the parasite's mRNA, so it cannot survive in the transgenic host."]
+];
+
+const TOTAL = questions.length;
+let userName = "", userAnswers = new Array(TOTAL).fill(null);
+let clickHistory = {};
+let questionFirstSeen = {};
+let timeLeft = 60 * 60;
+let timerInterval = null, startTime = 0, submitted = false;
+let userIP = "Fetching...", userLocation = "Unknown", ipSource = "-";
+let deviceDetails = {};
+let behavioralData = { tabSwitches: 0, rightClicks: 0, copyAttempts: 0 };
+let globalAdminData = [];
+let currentModalUserIndex = -1;
+let currentModalFilter = 'all';
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtQuestion(text){ let safe = esc(text); safe = safe.replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>'); return safe.replace(/\n/g,'<br>'); }
+
+document.addEventListener("DOMContentLoaded", () => {
+    let shortHtml = shortAnswerData.map(dq => `
+        <div class="card p-5 border-l-4 border-l-primary mb-4">
+            <p class="font-bold text-ink mb-3 text-[15px]">${fmtQuestion(dq[0])}<span class="badge-mark">2 Marks</span></p>
+            <div class="text-sm text-ink bg-blue-50 p-4 rounded-xl overflow-x-auto border border-blue-100"><b class="text-primary">Answer:</b> ${dq[1]}</div>
+        </div>
+    `).join('');
+
+    let longHtml = longAnswerData.map(dq => `
+        <div class="card p-5 border-l-4 border-l-primary mb-4">
+            <p class="font-bold text-ink mb-3 text-[15px]">${fmtQuestion(dq[0])}<span class="badge-mark">5 Marks</span></p>
+            <div class="text-sm text-ink bg-blue-50 p-4 rounded-xl overflow-x-auto border border-blue-100"><b class="text-primary">Answer:</b> ${dq[1]}</div>
+        </div>
+    `).join('');
+
+    document.getElementById('desc-ans-container').innerHTML = `
+        <div class="mb-6">
+            <h3 class="text-lg font-bold text-gray-800 mb-3 ml-1">Short Answer Type Questions (Q1-20)</h3>
+            ${shortHtml}
+        </div>
+        <div>
+            <h3 class="text-lg font-bold text-gray-800 mb-3 ml-1">Long Answer Type Questions (Q21-26)</h3>
+            ${longHtml}
+        </div>
+    `;
+});
+
+function getCanvasFingerprint() {
+    try {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.textBaseline = "top"; ctx.font = "14px 'Arial'";
+        ctx.fillStyle = "#f60"; ctx.fillRect(125, 1, 62, 20);
+        ctx.fillStyle = "#069"; ctx.fillText("Studycare, testing fingerprint!", 2, 15);
+        return btoa(canvas.toDataURL()).slice(-30);
+    } catch(e) { return "Blocked"; }
+}
+
+async function getAudioFingerprint() {
+    try {
+        const context = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 44100, 44100);
+        const oscillator = context.createOscillator();
+        oscillator.type = 'triangle';
+        oscillator.frequency.setValueAtTime(10000, context.currentTime);
+        const compressor = context.createDynamicsCompressor();
+        compressor.threshold.setValueAtTime(-50, context.currentTime);
+        oscillator.connect(compressor); compressor.connect(context.destination);
+        oscillator.start(0);
+        const buffer = await context.startRendering();
+        return buffer.getChannelData(0).slice(4500, 5000).reduce((acc, val) => acc + Math.abs(val), 0).toString().slice(-10);
+    } catch(e) { return "Blocked"; }
+}
+
+async function getHardwareDetails() {
+    let model = ''; let ua = navigator.userAgent;
+    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+        try {
+            const hints = await navigator.userAgentData.getHighEntropyValues(['model', 'platform', 'platformVersion']);
+            if (hints.model && hints.model.trim() !== "") model = hints.model;
+        } catch (e) {}
+    }
+    if (!model || model === "K" || model === "Unknown") {
+        if (/iPhone/i.test(ua)) model = "Apple iPhone";
+        else if (/iPad/i.test(ua)) model = "Apple iPad";
+        else if (/Macintosh/i.test(ua)) model = "Apple Mac";
+        else if (/Android/i.test(ua)) {
+            const m1 = ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/);
+            if (m1 && m1[1] && m1[1] !== "K" && !m1[1].includes("wv")) model = m1[1].trim();
+            else { const m2 = ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/); if (m2 && m2[1] !== "K") model = m2[1].trim(); }
+        } else if (/Windows NT/i.test(ua)) model = "Windows PC";
+        else if (/Linux/i.test(ua)) model = "Linux Device";
+    }
+    if (!model || model === "K") model = "Privacy Blocked (Unknown)";
+    let battery = "API Blocked";
+    try { if (navigator.getBattery) { const bat = await navigator.getBattery(); battery = `${Math.round(bat.level * 100)}% ${bat.charging ? '(Charging)' : ''}`; } } catch(e) {}
+    let net = "Unknown";
+    try { const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection; if (conn) net = `${conn.effectiveType || ''} | ${conn.downlink || '?'}Mbps | RTT: ${conn.rtt || '?'}ms`; } catch(e) {}
+    let gpu = "Unknown";
+    try { const gl = document.createElement('canvas').getContext('webgl'); const dbg = gl.getExtension('WEBGL_debug_renderer_info'); if (dbg) gpu = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL); } catch(e) {}
+    deviceDetails = { ua, model, platform: navigator.platform || '-', screen: `${screen.width}x${screen.height} (${window.devicePixelRatio}x DPR)`, cores: navigator.hardwareConcurrency || '-', memory: navigator.deviceMemory ? navigator.deviceMemory + 'GB' : '-', lang: navigator.language || '-', tz: Intl.DateTimeFormat().resolvedOptions().timeZone || '-', battery, net, gpu, canvasHash: getCanvasFingerprint(), audioHash: await getAudioFingerprint() };
+}
+
+document.addEventListener('visibilitychange', () => { if (document.hidden) behavioralData.tabSwitches++; });
+document.addEventListener('contextmenu', () => { behavioralData.rightClicks++; });
+document.addEventListener('copy', () => { behavioralData.copyAttempts++; });
+
+async function getIPAndLocation() {
+  const sources = [
+    {url:'https://ipapi.co/json/', map:d=>({ip:d.ip, city:d.city, region:d.region, country:d.country_name, org:d.org, src:'ipapi.co'})},
+    {url:'https://ipwho.is/', map:d=>({ip:d.ip, city:d.city, region:d.region, country:d.country, org:d.connection?.isp, src:'ipwho.is'})}
+  ];
+  for (const s of sources) {
+    try {
+      const r = await fetch(s.url); if (!r.ok) continue;
+      const d = await r.json(); const m = s.map(d);
+      if (m.ip) { userIP = m.ip; userLocation = `${m.city||''}, ${m.region||''}, ${m.country||''}`.replace(/^,\s*|,\s*$/g,''); ipSource = m.src; deviceDetails.ipOrg = m.org || '-'; return; }
+    } catch(e) {}
+  }
+  userIP = "Blocked"; ipSource = "none";
+}
+
+getIPAndLocation().then(getHardwareDetails).then(async () => {
+  try {
+    const counterRef = window.firebaseRef(window.firebaseDB, 'global_counter_brilliant3');
+    const res = await window.firebaseRunTransaction(counterRef, c => (c || 0) + 1);
+    if (!res.committed) return;
+    const visitorNum = res.snapshot.val();
+    const resultsRef = window.firebaseRef(window.firebaseDB, 'brilliant_bio_3_results');
+    await window.firebasePush(resultsRef, {
+      name: `User ${visitorNum}`, event: "Website Visit", score:0, correct:0, wrong:0, unattempted:0, timeTaken:"-", totalClicks:0,
+      ip: userIP, ipSource, location: userLocation, deviceModel: deviceDetails.model || 'Unknown', deviceDetails, behavioralData,
+      timestamp: new Date().toLocaleString(), ts: Date.now(), answers: {}, clickHistory: {}
+    });
+  } catch(e) { console.error("Visit log error", e); }
+});
+
+window.tc = 0; window.tt;
+const titleEl = document.getElementById('main-title');
+if (titleEl) {
+  titleEl.addEventListener('click', () => {
+    window.tc++;
+    if (window.tc === 1) window.tt = setTimeout(() => window.tc = 0, 2000);
+    titleEl.style.transform = 'scale(0.96)';
+    setTimeout(() => { titleEl.style.transform = 'scale(1)'; }, 120);
+    if (window.tc >= 5) { clearTimeout(window.tt); window.tc = 0; window.openAdminPanel(); }
+  });
+}
+
+window.startQuiz = function() {
+  userName = document.getElementById('username').value.trim();
+  if (!userName) { alert("Please enter your name!"); return; }
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  window.renderAllQuestions();
+  window.updateProgress();
+  startTime = Date.now();
+  window.startTimer();
+};
+
+window.renderAllQuestions = function() {
+  const container = document.getElementById('all-questions-container');
+  let html = '';
+  questions.forEach((q, index) => {
+    let optionsHTML = q.o.map((opt, i) => `
+      <label class="block relative">
+        <input type="radio" name="q${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
+        <div class="option-label">
+          <span class="letter-box">${LETTERS[i]}</span>
+          <span class="text-[15px] text-ink leading-relaxed flex-1 min-w-0">${esc(opt)}</span>
+        </div>
+      </label>`).join('');
+    html += `
+      <div class="question-card p-4 md:p-6 mb-4 pl-5 md:pl-7" data-qindex="${index}">
+        <div class="flex items-start mb-4">
+          <span class="qnum-badge">${index + 1}</span>
+          <div class="qtext flex-1 min-w-0">${fmtQuestion(q.q)}</div>
+        </div>
+        <div class="flex flex-col gap-2.5">${optionsHTML}</div>
+      </div>`;
+  });
+  container.innerHTML = html;
+};
+
+window.switchTab = function(tab) {
+  ['obj','desc'].forEach(t => {
+    const el = document.getElementById('tab-'+t);
+    if(el) el.classList.toggle('active', t === tab);
+  });
+  document.getElementById('all-questions-container').classList.toggle('hidden', tab !== 'obj');
+  document.getElementById('subjective-container').classList.toggle('hidden', tab !== 'desc');
+};
+
+window.selectOption = function(qi, letter) {
+  if(submitted) return;
+  userAnswers[qi] = letter;
+  if (!clickHistory[qi]) clickHistory[qi] = [];
+  if (!questionFirstSeen[qi]) questionFirstSeen[qi] = Math.floor((Date.now() - startTime)/1000);
+  const timeSpent = Math.floor((Date.now() - startTime)/1000);
+  clickHistory[qi].push({ opt: letter, time: timeSpent });
+  window.updateProgress();
+};
+
+window.updateProgress = function() {
+  const done = userAnswers.filter(a => a !== null).length;
+  const el = document.getElementById('progress');
+  if(el) el.innerText = `(${done}/${TOTAL})`;
+  const bar = document.getElementById('progress-bar');
+  if(bar) bar.style.width = ((done/TOTAL)*100).toFixed(1) + '%';
+};
+
+window.startTimer = function() {
+  const display = document.getElementById('timer-display');
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (timeLeft <= 0) { clearInterval(timerInterval); alert("Time up! Test submitted."); window.submitQuiz(true); return; }
+    timeLeft--;
+    const h = Math.floor(timeLeft / 3600); const m = Math.floor((timeLeft % 3600) / 60); const s = timeLeft % 60;
+    display.innerText = `${h}:${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+    if(timeLeft <= 300) display.classList.add('timer-warn'); else display.classList.remove('timer-warn');
+  }, 1000);
+};
+
+window.promptSubmit = function() {
+  if(submitted) return;
+  const left = userAnswers.filter(a => a === null).length;
+  let msg = "Are you sure you want to submit your test?";
+  if(left > 0) msg = `You left ${left} questions unattempted. Are you sure you want to submit?`;
+  if(confirm(msg)) window.submitQuiz(true);
+};
+
+window.submitQuiz = function(force) {
+  if (submitted) return;
+  clearInterval(timerInterval);
+  submitted = true;
+  
+  let score = 0, correct = 0, wrong = 0, skipped = 0;
+  questions.forEach((q, i) => {
+    const ua = userAnswers[i];
+    if (ua === null) { skipped++; }
+    else if (ua === q.a) { score += 1; correct++; }
+    else { wrong++; }
+  });
+
+  const percentage = Math.round((score / TOTAL) * 100);
+
+  const scoreDisp = document.getElementById('inline-score-display');
+  if(scoreDisp) {
+    scoreDisp.classList.remove('hidden');
+    document.getElementById('inline-score').innerText = score;
+    document.getElementById('inline-percentage').innerText = percentage + '%';
+    document.getElementById('inline-correct').innerText = `✅ ${correct} Correct`;
+    document.getElementById('inline-wrong').innerText = `❌ ${wrong} Wrong`;
+    document.getElementById('inline-left').innerText = `⚪ ${skipped} Skipped`;
+  }
+
+  questions.forEach((q, index) => {
+    const card = document.querySelector(`.question-card[data-qindex="${index}"]`); 
+    if(!card) return;
+    const labels = card.querySelectorAll('.option-label'); 
+    const ua = userAnswers[index];
+    labels.forEach((label, optIdx) => {
+      const letter = LETTERS[optIdx]; 
+      label.style.pointerEvents = 'none';
+      if (letter === q.a) { 
+        label.classList.add('option-correct'); 
+        if (!label.querySelector('.badge-correct')) { 
+          const b = document.createElement('span'); b.className = 'badge-correct ml-auto'; b.textContent = '✓ Correct'; label.appendChild(b); 
+        } 
+      } else if (ua === letter && letter !== q.a) { 
+        label.classList.add('option-wrong'); 
+        if (!label.querySelector('.badge-wrong')) { 
+          const b = document.createElement('span'); b.className = 'badge-wrong ml-auto'; b.textContent = '✗ Your Answer'; label.appendChild(b); 
+        } 
+      }
+    });
+  });
+
+  const btn = document.getElementById('submit-btn');
+  if(btn) { btn.innerText = "✅ Test Submitted"; btn.disabled = true; }
+  setTimeout(() => { 
+    if(scoreDisp) scoreDisp.scrollIntoView({behavior:'smooth',block:'center'}); 
+  }, 100);
+
+  const secs = Math.floor((Date.now() - startTime) / 1000);
+  const tTaken = `${Math.floor(secs / 60)}m ${secs % 60}s`;
+  let totalClicks = 0; Object.values(clickHistory).forEach(arr => totalClicks += arr.length);
+  
+  const resultsRef = window.firebaseRef(window.firebaseDB, 'brilliant_bio_3_results');
+  window.firebasePush(resultsRef, {
+    name: userName, event: "Test Submitted", score, correct, wrong, unattempted: skipped, timeTaken: tTaken, totalClicks,
+    ip: userIP, ipSource, location: userLocation, deviceModel: deviceDetails.model || 'Unknown', deviceDetails, behavioralData,
+    timestamp: new Date().toLocaleString(), ts: Date.now(), answers: userAnswers, clickHistory, questionFirstSeen
+  }).catch(e => console.error("Save error:", e));
+};
+
+window.openAdminPanel = function() {
+  ['start-screen','result-screen','quiz-screen'].forEach(id => { const el = document.getElementById(id); if(el) el.classList.add('hidden'); });
+  document.getElementById('admin-screen').classList.remove('hidden');
+  window.loadAdminData();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+window.exitAdmin = function() {
+  document.getElementById('admin-screen').classList.add('hidden');
+  document.getElementById('start-screen').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+window.loadAdminData = function() {
+  const tb = document.getElementById('admin-table-body');
+  tb.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-gray-500">Loading Data...</td></tr>';
+  const dbRef = window.firebaseRef(window.firebaseDB, 'brilliant_bio_3_results');
+  window.firebaseGet(dbRef).then(snapshot => {
+    if (!snapshot.exists()) { tb.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return; }
+    globalAdminData = [];
+    snapshot.forEach(c => {
+      const val = c.val();
+      if (val && typeof val === 'object') { val._fbKey = c.key; globalAdminData.push(val); }
+    });
+    globalAdminData.sort((a,b) => (b.ts||0)-(a.ts||0));
+    renderAdminTable(globalAdminData);
+  }).catch(e => {
+    tb.innerHTML = `<tr><td colspan="9" class="text-center py-4 text-red-500 font-bold">Error: ${esc(e.message)}</td></tr>`;
+  });
+};
+
+function renderAdminTable(data) {
+  const tb = document.getElementById('admin-table-body');
+  if (data.length === 0) { tb.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-gray-500">No matching records.</td></tr>'; return; }
+  let html = '';
+  data.forEach((d) => {
+    const originalIndex = globalAdminData.findIndex(x => x._fbKey === d._fbKey);
+    const eventBadge = d.event === 'Website Visit' ? '<span class="bg-slate-200 text-slate-700 px-2 py-1 rounded text-xs font-bold">Visit</span>' : '<span class="bg-emerald-100 text-emerald-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
+    const ts = d.behavioralData ? d.behavioralData.tabSwitches : 0;
+    const tsColor = ts > 3 ? 'text-red-500 font-bold' : (ts > 0 ? 'text-orange-500 font-bold' : 'text-gray-500');
+    const modelStr = d.deviceModel || (d.deviceDetails ? d.deviceDetails.model : 'Unknown');
+    html += `
+      <tr class="admin-row border-b border-slate-100" data-idx="${originalIndex}" onclick="openUserModalFromRow(this)">
+        <td class="p-3 text-xs text-gray-500">${esc(d.timestamp)}</td>
+        <td class="p-3">${eventBadge}</td>
+        <td class="p-3 font-bold text-gray-800">${esc(d.name)}</td>
+        <td class="p-3 font-bold text-primary">${esc(d.score)}</td>
+        <td class="p-3 text-correct font-semibold">${esc(d.correct)}</td>
+        <td class="p-3 text-wrong font-semibold">${esc(d.wrong)}</td>
+        <td class="p-3 font-bold text-blue-600">${esc(d.totalClicks || 0)}</td>
+        <td class="p-3 ${tsColor}">${ts}</td>
+        <td class="p-3 text-xs text-gray-500">${esc(modelStr)}</td>
+      </tr>`;
+  });
+  tb.innerHTML = html;
+}
+
+window.openUserModalFromRow = function(rowEl) {
+  const idx = parseInt(rowEl.dataset.idx, 10);
+  if (isNaN(idx) || idx < 0) return;
+  window.openUserModal(idx);
+};
+
+window.filterAdminData = function() {
+  const query = (document.getElementById('admin-search').value || '').toLowerCase().trim();
+  if (!query) { renderAdminTable(globalAdminData); return; }
+  const filtered = globalAdminData.filter(d => 
+    (d.name && String(d.name).toLowerCase().includes(query)) || 
+    (d.ip && String(d.ip).toLowerCase().includes(query)) ||
+    (d.deviceModel && String(d.deviceModel).toLowerCase().includes(query)) ||
+    (d.deviceDetails && d.deviceDetails.model && String(d.deviceDetails.model).toLowerCase().includes(query))
+  );
+  renderAdminTable(filtered);
+};
+
+window.openUserModal = function(index) {
+  currentModalUserIndex = index;
+  currentModalFilter = 'all';
+  renderUserModal();
+};
+
+function detectDoubt(ch) {
+  if (!ch || ch.length === 0) return { level: 'None', changes: 0, timeSpent: 0, sequence: '-' };
+  const changes = ch.length - 1;
+  const firstTime = ch[0].time;
+  const lastTime = ch[ch.length - 1].time;
+  const timeSpent = lastTime - firstTime;
+  let level = 'Low';
+  if (changes >= 3 || timeSpent > 60) level = 'High';
+  else if (changes >= 2 || timeSpent > 30) level = 'Medium';
+  else if (changes === 0 && timeSpent < 10) level = 'Instant';
+  const sequence = ch.map(c => (typeof c === 'object' ? c.opt : c)).join(' → ');
+  return { level, changes, timeSpent, sequence };
+}
+
+window.renderUserModal = function() {
+  const user = globalAdminData[currentModalUserIndex];
+  if (!user) return;
+  const modal = document.getElementById('userModal');
+  const title = document.getElementById('modal-title');
+  const body = document.getElementById('modal-body');
+  title.innerText = `Forensics: ${user.name}`;
+
+  let answersArr = Array.isArray(user.answers) ? user.answers : [];
+  let clickHist = user.clickHistory || {};
+  let qFirstSeen = user.questionFirstSeen || {};
+  let correctList = [], wrongList = [], doubtList = [], highConfusionCount = 0;
+
+  let questionsData = [];
+  if (user.event === 'Test Submitted' && answersArr.length) {
+    answersArr.forEach((ans, i) => {
+      const q = questions[i]; if (!q) return;
+      const qNum = i + 1;
+      const ch = clickHist[i] || (clickHist[String(i)] || []);
+      const doubt = detectDoubt(ch);
+      let status = 'skipped';
+      if (ans === q.a) { correctList.push(qNum); status = 'correct'; }
+      else if (ans) { wrongList.push(qNum); status = 'wrong'; }
+      if (doubt.level === 'High') { doubtList.push(qNum); highConfusionCount++; }
+      questionsData.push({ q, ans, qNum, status, ch, doubt, firstSeen: qFirstSeen[i] ?? qFirstSeen[String(i)] ?? null });
+    });
+  }
+
+  const bd = user.behavioralData || { tabSwitches: 0, rightClicks: 0, copyAttempts: 0 };
+  const dd = user.deviceDetails || {};
+  const finalModel = user.deviceModel || dd.model || "Unknown Device";
+  const accuracy = questionsData.length ? ((correctList.length / questionsData.length) * 100).toFixed(1) : 0;
+
+  let html = `
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-blue-50 p-3 rounded-xl border border-blue-200 text-center">
+            <div class="text-xs text-blue-600 font-bold mb-1">Tab Switches</div>
+            <div class="text-2xl font-black ${bd.tabSwitches > 2 ? 'text-red-500' : 'text-blue-700'}">${bd.tabSwitches}</div>
+        </div>
+        <div class="bg-orange-50 p-3 rounded-xl border border-orange-200 text-center">
+            <div class="text-xs text-orange-600 font-bold mb-1">Right Clicks</div>
+            <div class="text-2xl font-black text-orange-700">${bd.rightClicks}</div>
+        </div>
+        <div class="bg-red-50 p-3 rounded-xl border border-red-200 text-center">
+            <div class="text-xs text-red-600 font-bold mb-1">Copy Attempts</div>
+            <div class="text-2xl font-black text-red-700">${bd.copyAttempts}</div>
+        </div>
+        <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 text-center">
+            <div class="text-xs text-purple-600 font-bold mb-1">High Doubt</div>
+            <div class="text-2xl font-black text-purple-700">${highConfusionCount}</div>
+        </div>
+    </div>
+
+    <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+      <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">🌐</span> Network & Location</h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+        <p><b>IP:</b> <span class="font-mono bg-gray-200 px-1 rounded">${esc(user.ip)}</span> (${esc(user.ipSource||'-')})</p>
+        <p><b>Location:</b> ${esc(user.location)}</p>
+        <p><b>ISP/Org:</b> ${esc(dd.ipOrg || '-')}</p>
+        <p><b>Connection:</b> ${esc(dd.net || '-')}</p>
+      </div>
+    </div>
+
+    <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+      <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">📱</span> Device & Hardware Forensics</h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 text-sm">
+        <p class="text-lg font-bold text-gray-800 col-span-1 md:col-span-2">Model: <span class="text-primary">${esc(finalModel)}</span></p>
+        <p><b>Platform:</b> ${esc(dd.platform || '-')}</p>
+        <p><b>Screen:</b> ${esc(dd.screen || '-')}</p>
+        <p><b>CPU Cores:</b> ${esc(dd.cores || '-')} | <b>RAM:</b> ${esc(dd.memory || '-')}</p>
+        <p><b>Battery:</b> ${esc(dd.battery || '-')}</p>
+        <p><b>Language:</b> ${esc(dd.lang || '-')} | <b>Timezone:</b> ${esc(dd.tz || '-')}</p>
+        <p class="col-span-1 md:col-span-2"><b>GPU Renderer:</b> <span class="text-xs">${esc(dd.gpu || '-')}</span></p>
+      </div>
+      <div class="mt-4 pt-3 border-t border-gray-200">
+          <p class="text-xs mb-1 text-gray-500"><b>Canvas Hash:</b></p>
+          <div class="fingerprint-hash">${esc(dd.canvasHash || 'Not Collected')}</div>
+          <p class="text-xs mb-1 mt-2 text-gray-500"><b>Audio Hash:</b></p>
+          <div class="fingerprint-hash">${esc(dd.audioHash || 'Not Collected')}</div>
+          <p class="text-[10px] text-gray-400 mt-2 break-all"><b>Full User Agent:</b> ${esc(dd.ua || '-')}</p>
+      </div>
+    </div>
+  `;
+
+  if (user.event === 'Test Submitted') {
+    html += `
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-green-50 p-3 rounded-xl border border-green-200 text-center">
+            <div class="text-xs text-green-600 font-bold mb-1">✅ Sahi</div>
+            <div class="text-2xl font-black text-green-700">${correctList.length}</div>
+        </div>
+        <div class="bg-red-50 p-3 rounded-xl border border-red-200 text-center">
+            <div class="text-xs text-red-600 font-bold mb-1">❌ Galat</div>
+            <div class="text-2xl font-black text-red-700">${wrongList.length}</div>
+        </div>
+        <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 text-center">
+            <div class="text-xs text-gray-600 font-bold mb-1">⚪ Left</div>
+            <div class="text-2xl font-black text-gray-700">${questionsData.length - correctList.length - wrongList.length}</div>
+        </div>
+        <div class="bg-primary/10 p-3 rounded-xl border border-primary/30 text-center">
+            <div class="text-xs text-primary font-bold mb-1">🎯 Accuracy</div>
+            <div class="text-2xl font-black text-primary">${accuracy}%</div>
+        </div>
+      </div>
+    `;
+
+    if (doubtList.length > 0) {
+      html += `
+        <div class="bg-yellow-50 p-4 rounded-xl border-2 border-yellow-300">
+          <h4 class="font-bold text-yellow-800 mb-2">⚠️ Doubt Analysis (${doubtList.length} questions)</h4>
+          <p class="text-sm text-yellow-700 mb-2">In questions pe 3+ option changes ya 60s+ laga — weak areas:</p>
+          <div class="flex flex-wrap gap-1">
+            ${doubtList.map(n => `<span class="bg-yellow-200 text-yellow-900 px-2 py-1 rounded text-xs font-bold">Q${n}</span>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    html += `
+      <div class="bg-white p-4 rounded-xl border-2 border-primary/30">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+            <h4 class="font-bold text-primary flex items-center gap-2"><span class="text-xl">📝</span> Question-wise Breakdown</h4>
+            <div class="flex gap-2 w-full md:w-auto">
+                <button onclick="setModalFilter('all')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'all' ? 'bg-primary text-white border-primary' : 'bg-gray-100 text-gray-700 border-transparent'}">All (${questionsData.length})</button>
+                <button onclick="setModalFilter('correct')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'correct' ? 'bg-green-500 text-white border-green-500' : 'bg-green-50 text-green-700 border-transparent'}">Correct (${correctList.length})</button>
+                <button onclick="setModalFilter('wrong')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'wrong' ? 'bg-red-500 text-white border-red-500' : 'bg-red-50 text-red-700 border-transparent'}">Wrong (${wrongList.length})</button>
+                <button onclick="setModalFilter('doubt')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'doubt' ? 'bg-yellow-500 text-white border-yellow-500' : 'bg-yellow-50 text-yellow-700 border-transparent'}">Doubt (${doubtList.length})</button>
+            </div>
+        </div>
+        <div class="max-h-[500px] overflow-y-auto pr-2 space-y-4" id="modal-questions-container"></div>
+      </div>
+    `;
+  } else {
+    html += `<div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 font-semibold text-center">User visited the website but did not start/submit the test.</div>`;
+  }
+
+  body.innerHTML = html;
+  if (user.event === 'Test Submitted') renderModalQuestions(questionsData);
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+};
+
+window.setModalFilter = function(filterType) {
+  currentModalFilter = filterType;
+  window.renderUserModal();
+};
+
+function renderModalQuestions(allData) {
+    const container = document.getElementById('modal-questions-container');
+    if (!container) return;
+    let filteredData = allData;
+    if (currentModalFilter === 'correct') filteredData = allData.filter(d => d.status === 'correct');
+    else if (currentModalFilter === 'wrong') filteredData = allData.filter(d => d.status === 'wrong');
+    else if (currentModalFilter === 'doubt') filteredData = allData.filter(d => d.doubt.level === 'High');
+    filteredData.sort((a, b) => a.qNum - b.qNum);
+    if (filteredData.length === 0) { container.innerHTML = '<p class="text-gray-500 text-center py-4">No questions match this filter.</p>'; return; }
+
+    let html = '';
+    filteredData.forEach(d => {
+        const { q, ans, qNum, status, ch, doubt, firstSeen } = d;
+        let statusBadge, rowBg, borderCol;
+        if (status === 'correct') { statusBadge = `<span class="px-2 py-0.5 rounded bg-green-200 text-green-800 text-[10px] font-bold uppercase tracking-wider">✅ Correct</span>`; rowBg = 'bg-green-50/50'; borderCol = 'border-green-200'; }
+        else if (status === 'wrong') { statusBadge = `<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-[10px] font-bold uppercase tracking-wider">❌ Wrong</span>`; rowBg = 'bg-red-50/50'; borderCol = 'border-red-200'; }
+        else { statusBadge = `<span class="px-2 py-0.5 rounded bg-gray-200 text-gray-800 text-[10px] font-bold uppercase tracking-wider">Skipped</span>`; rowBg = 'bg-gray-50'; borderCol = 'border-gray-200'; }
+
+        const doubtColor = doubt.level === 'High' ? 'bg-red-100 text-red-800' : doubt.level === 'Medium' ? 'bg-orange-100 text-orange-800' : doubt.level === 'Instant' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800';
+        let clickTraceStr = '—';
+        if (ch.length) {
+            clickTraceStr = ch.map(c => {
+                const isObj = typeof c === 'object';
+                const opt = isObj ? c.opt : c;
+                const time = isObj ? ` <span class="text-gray-400 text-[10px]">(${c.time}s)</span>` : '';
+                return `<span class="inline-block bg-white border border-gray-300 px-1.5 py-0.5 rounded shadow-sm mb-1">${opt}${time}</span>`;
+            }).join(' <span class="text-gray-400">➔</span> ');
+        }
+
+        html += `
+        <div class="p-4 rounded-xl border-l-4 ${borderCol} ${rowBg} border border-gray-100 shadow-sm flex flex-col gap-2">
+            <div class="flex justify-between items-start gap-2">
+                <div class="font-bold text-gray-800 text-sm md:text-base leading-snug">Q${qNum}. ${fmtQuestion(q.q)}</div>
+                <div class="flex flex-col items-end gap-1 flex-shrink-0">${statusBadge}</div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1">
+                <div class="text-gray-600"><b>Your Answer:</b> ${ans ? `<span class="${status === 'wrong' ? 'hl-wrong' : 'hl-correct'}">${ans}) ${esc(q.o[LETTERS.indexOf(ans)])}</span>` : '<span class="italic text-gray-400">Not Attempted</span>'}</div>
+                <div class="text-gray-600"><b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${esc(q.o[LETTERS.indexOf(q.a)])}</span></div>
+            </div>
+            <div class="mt-2 pt-2 border-t border-gray-200/50 flex flex-col gap-2">
+                <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                    <span class="px-2 py-0.5 rounded font-bold ${doubtColor}">🎯 Doubt: ${doubt.level}</span>
+                    <span class="px-2 py-0.5 rounded bg-gray-200 text-gray-700">🔄 ${doubt.changes} changes</span>
+                    <span class="px-2 py-0.5 rounded bg-gray-200 text-gray-700">⏱️ ${doubt.timeSpent}s on question</span>
+                    ${firstSeen !== null ? `<span class="px-2 py-0.5 rounded bg-gray-200 text-gray-700">🕐 first seen @ ${firstSeen}s</span>` : ''}
+                </div>
+                <div class="text-[11px] text-gray-500"><b>Click Trace:</b> ${clickTraceStr}</div>
+            </div>
+        </div>`;
+    });
+    container.innerHTML = html;
+}
+
+window.closeModal = function() {
+  const modal = document.getElementById('userModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+};
+
+window.exportToCSV = function() {
+    if (globalAdminData.length === 0) return alert("No data to export!");
+    let csvContent = "data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,RightClicks,CopyAttempts,Time,IP,Location,Device,CanvasHash\n";
+    globalAdminData.forEach(row => {
+        const escapedName = `"${row.name}"`;
+        const ts = row.behavioralData ? row.behavioralData.tabSwitches : 0;
+        const rc = row.behavioralData ? row.behavioralData.rightClicks : 0;
+        const ca = row.behavioralData ? row.behavioralData.copyAttempts : 0;
+        const canvas = row.deviceDetails ? row.deviceDetails.canvasHash : '-';
+        const model = row.deviceModel || (row.deviceDetails ? row.deviceDetails.model : 'Unknown');
+        csvContent += `${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${rc},${ca},${row.timeTaken},${row.ip},${row.location},${model},${canvas}\n`;
+    });
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", "brilliant_bio_3_forensics.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+};
+</script>
+</body>
+</html>
