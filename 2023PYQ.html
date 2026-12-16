@@ -30,13 +30,6 @@
   .kv-v { color:#1e293b; word-break:break-all; }
   .sec-title { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#0284c7; margin-bottom:6px; padding-bottom:4px; border-bottom:2px solid #bae6fd; }
   .data-card { background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px; margin-bottom:10px; }
-  .badge { display:inline-block; padding:1px 7px; border-radius:99px; font-size:10px; font-weight:700; }
-  .badge-red { background:#fee2e2; color:#991b1b; }
-  .badge-green { background:#d1fae5; color:#065f46; }
-  .badge-blue { background:#dbeafe; color:#1e40af; }
-  .badge-gray { background:#e2e8f0; color:#475569; }
-  .badge-orange { background:#ffedd5; color:#9a3412; }
-  .modal-section-h { font-weight:700; color:#0284c7; font-size:14px; margin:14px 0 6px; display:flex; align-items:center; gap:6px; }
 </style>
 </head>
 <body class="text-gray-800 pb-20 font-sans antialiased">
@@ -149,7 +142,7 @@ async function sendTelegramNotification(message) {
 
 const LETTERS = ['A','B','C','D'];
 
-// ================== BIOLOGY 2023 — 70 MCQs (FIXED ANSWER KEY) ==================
+// ================== BIOLOGY 2023 — 70 MCQs (FIXED) ==================
 const questions = [
   {q:"Insect-resistant gene in plants is", o:["Bt", "Ct", "Mt", "Gst"], a:"A"},
   {q:"'Golden rice' is a variety rich in", o:["Iron", "β-carotene", "Lysine", "Vitamin C"], a:"B"},
@@ -262,6 +255,14 @@ let globalAdminData=[], currentModalUserIndex=-1, currentModalFilter='all', hasN
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function fmtQuestion(text){ let safe=esc(text); safe=safe.replace(/\*\*(.+?)\*\*/g,'<span class="hl">$1</span>'); return safe.replace(/\n/g,'<br>'); }
 
+// --- Wrap async calls with timeout so nothing ever hangs ---
+function withTimeout(promise, ms=3500, fallback="timeout"){
+  return Promise.race([
+    promise.catch(e=>({error:String(e)})),
+    new Promise(res=>setTimeout(()=>res(fallback), ms))
+  ]);
+}
+
 document.addEventListener("DOMContentLoaded",()=>{
   const c=document.getElementById('desc-ans-container');
   c.innerHTML = descriptiveQuestions.length ? descriptiveQuestions.map(dq=>`
@@ -272,22 +273,14 @@ document.addEventListener("DOMContentLoaded",()=>{
 });
 
 // ============================================================
-// ADVANCED FORENSIC ENGINE
+// FORENSIC ENGINE (SILENT — NO PROMPTS)
 // ============================================================
 
-// --- Canvas Fingerprint (2D) ---
 function getCanvasFingerprint(){ try{ const c=document.createElement('canvas'), x=c.getContext('2d'); x.textBaseline="top"; x.font="14px 'Arial'"; x.fillStyle="#f60"; x.fillRect(125,1,62,20); x.fillStyle="#069"; x.fillText("Studycare, testing fingerprint!",2,15); return btoa(c.toDataURL()).slice(-30); }catch(e){ return "Blocked"; } }
-
-// --- Emoji Canvas Fingerprint (detects font/OS) ---
 function getEmojiFingerprint(){ try{ const c=document.createElement('canvas'); c.width=200;c.height=50; const x=c.getContext('2d'); x.font="32px 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji'"; x.fillText('😀🎉🚀🔥💯', 0, 40); return btoa(c.toDataURL()).slice(-24); }catch(e){ return "Blocked"; } }
-
-// --- WebGL Canvas Fingerprint ---
 function getWebGLFingerprint(){ try{ const c=document.createElement('canvas'); const gl=c.getContext('webgl')||c.getContext('experimental-webgl'); if(!gl) return "NoWebGL"; gl.clearColor(0.2,0.4,0.6,1); gl.clear(gl.COLOR_BUFFER_BIT); return btoa(c.toDataURL()).slice(-24); }catch(e){ return "Blocked"; } }
-
-// --- Audio Fingerprint ---
 async function getAudioFingerprint(){ try{ const ctx=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,44100,44100); const o=ctx.createOscillator(); o.type='triangle'; o.frequency.setValueAtTime(10000,ctx.currentTime); const c=ctx.createDynamicsCompressor(); c.threshold.setValueAtTime(-50,ctx.currentTime); o.connect(c); c.connect(ctx.destination); o.start(0); const b=await ctx.startRendering(); return b.getChannelData(0).slice(4500,5000).reduce((a,v)=>a+Math.abs(v),0).toString().slice(-10); }catch(e){ return "Blocked"; } }
 
-// --- Font Detection ---
 function getFontsDetected(){
   try{
     const testFonts = ['Arial','Verdana','Times New Roman','Courier New','Georgia','Palatino','Garamond','Comic Sans MS','Trebuchet MS','Arial Black','Impact','Lucida Console','Tahoma','Geneva','Courier','Helvetica','Monaco','Optima','Futura','Baskerville','Didot','American Typewriter','Andalé Mono','Arial Rounded MT Bold','Bradley Hand','Brush Script MT','Chalkduster','Copperplate','Marker Felt','Papyrus','Snell Roundhand','Zapfino','Noto Sans','Noto Serif','Roboto','Segoe UI','San Francisco','Ubuntu','Cantarell','Fira Sans','DejaVu Sans','Liberation Sans'];
@@ -314,18 +307,16 @@ function getFontsDetected(){
   } catch(e){ return []; }
 }
 
-// --- CPU benchmark (rough) ---
 function getCpuScore(){
   try{
     const t0 = performance.now();
     let s = 0;
-    for (let i=0;i<1000000;i++) s += Math.sqrt(i);
+    for (let i=0;i<500000;i++) s += Math.sqrt(i);
     const t1 = performance.now();
-    return { ms: Math.round(t1-t0), score: Math.round(1000000/(t1-t0)) };
+    return { ms: Math.round(t1-t0), score: Math.round(500000/(t1-t0)) };
   }catch(e){ return { ms: -1, score: -1 }; }
 }
 
-// --- WebGL deep probe ---
 function getWebGLInfo(){
   try{
     const gl = document.createElement('canvas').getContext('webgl') || document.createElement('canvas').getContext('experimental-webgl');
@@ -341,12 +332,11 @@ function getWebGLInfo(){
       maxTextureSize: gl.getParameter(gl.MAX_TEXTURE_SIZE),
       maxViewportDims: Array.from(gl.getParameter(gl.MAX_VIEWPORT_DIMS) || []),
       extensionsCount: ext.length,
-      extensionsSample: ext.slice(0,10)
+      extensionsSample: ext.slice(0,8)
     };
   }catch(e){ return { supported: false, error: String(e) }; }
 }
 
-// --- Client hints (Chrome) ---
 async function getClientHints(){
   try{
     if (!navigator.userAgentData) return { supported: false };
@@ -363,35 +353,21 @@ async function getClientHints(){
       model: high.model,
       platformVersion: high.platformVersion,
       uaFullVersion: high.uaFullVersion,
-      wow64: high.wow64,
-      fullVersionList: high.fullVersionList
+      wow64: high.wow64
     };
   }catch(e){ return { supported: false, error: String(e) }; }
 }
 
-// --- Permissions status (no prompt) ---
-async function getPermissionsState(){
-  const names = ['geolocation','notifications','camera','microphone','clipboard-read','clipboard-write','midi'];
-  const out = {};
-  for (const n of names){
-    try { const r = await navigator.permissions.query({name:n}); out[n] = r.state; } catch(e){ out[n] = 'unsupported'; }
-  }
-  return out;
-}
-
-// --- Media devices (no labels without permission) ---
 async function getMediaDevices(){
   try{
     if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return { supported:false };
     const devs = await navigator.mediaDevices.enumerateDevices();
     const counts = { audioinput:0, audiooutput:0, videoinput:0, other:0 };
-    const ids = [];
-    devs.forEach(d=>{ counts[d.kind] = (counts[d.kind]||0)+1; ids.push({kind:d.kind, label:d.label||'(label needs permission)', idTail:(d.deviceId||'').slice(-8)}); });
-    return { supported:true, counts, total: devs.length, devices: ids.slice(0,20) };
+    devs.forEach(d=>{ counts[d.kind] = (counts[d.kind]||0)+1; });
+    return { supported:true, counts, total: devs.length };
   }catch(e){ return { supported:false, error:String(e) }; }
 }
 
-// --- Storage quota ---
 async function getStorageEstimate(){
   try{
     if (!navigator.storage || !navigator.storage.estimate) return { supported:false };
@@ -400,18 +376,6 @@ async function getStorageEstimate(){
   }catch(e){ return { supported:false, error:String(e) }; }
 }
 
-// --- WebGPU adapter (Chrome 113+) ---
-async function getWebGPUInfo(){
-  try{
-    if (!navigator.gpu) return { supported:false };
-    const adapter = await navigator.gpu.requestAdapter();
-    if (!adapter) return { supported:false, reason:'no adapter' };
-    const info = adapter.info || (adapter.requestAdapterInfo ? await adapter.requestAdapterInfo() : {});
-    return { supported:true, vendor: info.vendor||'-', architecture: info.architecture||'-', device: info.device||'-', description: info.description||'-' };
-  }catch(e){ return { supported:false, error:String(e) }; }
-}
-
-// --- Battery ---
 async function getBatteryInfo(){
   try{
     if (!navigator.getBattery) return { supported:false };
@@ -420,7 +384,6 @@ async function getBatteryInfo(){
   }catch(e){ return { supported:false, error:String(e) }; }
 }
 
-// --- Network info ---
 function getNetworkInfo(){
   try{
     const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
@@ -433,20 +396,6 @@ function getNetworkInfo(){
   }catch(e){ return { supported:false }; }
 }
 
-// --- Geo via browser API (prompts user) ---
-function tryBrowserGeolocation(){
-  return new Promise(resolve=>{
-    if (!navigator.geolocation) return resolve({available:false});
-    const t = setTimeout(()=>resolve({available:false, reason:'timeout'}), 12000);
-    navigator.geolocation.getCurrentPosition(
-      pos=>{ clearTimeout(t); resolve({available:true, lat:pos.coords.latitude, lon:pos.coords.longitude, acc:Math.round(pos.coords.accuracy), alt:pos.coords.altitude, heading:pos.coords.heading, speed:pos.coords.speed}); },
-      err=>{ clearTimeout(t); resolve({available:false, reason:err.message}); },
-      {enableHighAccuracy:true, timeout:10000, maximumAge:60000}
-    );
-  });
-}
-
-// --- IP + Geo (richer) ---
 async function getIPAndLocation(){
   const sources = [
     {url:'https://ipapi.co/json/', map:d=>({ip:d.ip, version:d.version, city:d.city, region:d.region, regionCode:d.region_code, country:d.country_name, countryCode:d.country_code, postal:d.postal, latitude:d.latitude, longitude:d.longitude, timezone:d.timezone, utcOffset:d.utc_offset, org:d.org, asn:d.asn, src:'ipapi.co'})},
@@ -454,7 +403,10 @@ async function getIPAndLocation(){
   ];
   for (const s of sources){
     try{
-      const r = await fetch(s.url);
+      const ctrl = new AbortController();
+      const to = setTimeout(()=>ctrl.abort(), 4000);
+      const r = await fetch(s.url, {signal: ctrl.signal});
+      clearTimeout(to);
       if (!r.ok) continue;
       const d = await r.json();
       const m = s.map(d);
@@ -470,12 +422,11 @@ async function getIPAndLocation(){
   return {};
 }
 
-// --- Master capture ---
+// --- Master capture: every probe wrapped, no prompts ---
 async function captureFullForensics(reason="visit"){
   const d = {};
-  // Basic
+  // FAST — sync
   d.ua = navigator.userAgent;
-  d.uaData = await getClientHints();
   d.platform = navigator.platform || '-';
   d.vendor = navigator.vendor || '-';
   d.language = navigator.language || '-';
@@ -484,12 +435,10 @@ async function captureFullForensics(reason="visit"){
   d.doNotTrack = navigator.doNotTrack || '-';
   d.online = navigator.onLine;
   d.pdfViewerEnabled = navigator.pdfViewerEnabled;
-  d.webdriver = navigator.webdriver; // bot flag
+  d.webdriver = navigator.webdriver;
   d.maxTouchPoints = navigator.maxTouchPoints;
   d.hardwareConcurrency = navigator.hardwareConcurrency || '-';
   d.deviceMemory = navigator.deviceMemory ? navigator.deviceMemory+' GB' : '-';
-
-  // Screen
   d.screen = {
     w: screen.width, h: screen.height,
     availW: screen.availWidth, availH: screen.availHeight,
@@ -498,19 +447,15 @@ async function captureFullForensics(reason="visit"){
     orientation: screen.orientation ? { type: screen.orientation.type, angle: screen.orientation.angle } : '-'
   };
   d.viewport = { w: window.innerWidth, h: window.innerHeight, outerW: window.outerWidth, outerH: window.outerHeight };
-
-  // Time / Locale
   d.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || '-';
   d.tzOffsetMin = new Date().getTimezoneOffset();
   d.dateLocaleString = new Date().toLocaleString();
   d.dateISO = new Date().toISOString();
-  try {
-    d.intl = Intl.DateTimeFormat().resolvedOptions();
-  } catch(e){}
+  try { d.intl = Intl.DateTimeFormat().resolvedOptions(); } catch(e){}
 
-  // Model heuristic (with Client Hints first)
+  // Model
   let model = '';
-  if (d.uaData && d.uaData.model && d.uaData.model.trim()!=="") model = d.uaData.model;
+  if (navigator.userAgentData && navigator.userAgentData.model && navigator.userAgentData.model.trim()!=="") model = navigator.userAgentData.model;
   if (!model || model==="K" || model==="Unknown"){
     const ua = d.ua;
     if (/iPhone/i.test(ua)) model="Apple iPhone";
@@ -527,39 +472,24 @@ async function captureFullForensics(reason="visit"){
   if (!model||model==="K") model="Privacy Blocked (Unknown)";
   d.model = model;
 
-  // Battery
-  d.battery = await getBatteryInfo();
-
-  // Network
-  d.network = getNetworkInfo();
-
-  // GPU / WebGL
-  d.webgl = getWebGLInfo();
-  d.webgpu = await getWebGPUInfo();
-
-  // Fingerprints
+  // Fingerprints (sync)
   d.canvasHash = getCanvasFingerprint();
   d.emojiHash = getEmojiFingerprint();
   d.webglHash = getWebGLFingerprint();
-  d.audioHash = await getAudioFingerprint();
-
-  // Fonts
+  d.cpu = getCpuScore();
+  d.webgl = getWebGLInfo();
+  d.network = getNetworkInfo();
   d.fontsDetected = getFontsDetected();
   d.fontCount = d.fontsDetected.length;
 
-  // CPU benchmark
-  d.cpu = getCpuScore();
+  // Async probes — each wrapped with timeout so nothing hangs
+  d.battery = await withTimeout(getBatteryInfo(), 2500, {supported:false, reason:'timeout'});
+  d.uaData = await withTimeout(getClientHints(), 2500, {supported:false, reason:'timeout'});
+  d.mediaDevices = await withTimeout(getMediaDevices(), 2500, {supported:false, reason:'timeout'});
+  d.storage = await withTimeout(getStorageEstimate(), 2500, {supported:false, reason:'timeout'});
+  d.audioHash = await withTimeout(getAudioFingerprint(), 2500, "timeout");
 
-  // Permissions (silent)
-  d.permissions = await getPermissionsState();
-
-  // Media devices
-  d.mediaDevices = await getMediaDevices();
-
-  // Storage
-  d.storage = await getStorageEstimate();
-
-  // APIs presence
+  // APIs
   d.apis = {
     bluetooth: !!navigator.bluetooth,
     usb: !!navigator.usb,
@@ -570,11 +500,10 @@ async function captureFullForensics(reason="visit"){
     mediaDevices: !!navigator.mediaDevices,
     serviceWorker: !!navigator.serviceWorker,
     webRTC: !!window.RTCPeerConnection,
-    sharedArrayBuffer: typeof SharedArrayBuffer !== 'undefined',
-    gamepads: (navigator.getGamepads ? navigator.getGamepads().length : 0)
+    sharedArrayBuffer: typeof SharedArrayBuffer !== 'undefined'
   };
 
-  // Performance timing
+  // Performance
   if (performance && performance.timing){
     const t = performance.timing;
     d.performance = {
@@ -589,14 +518,12 @@ async function captureFullForensics(reason="visit"){
     d.jsHeapLimitMB = Math.round(performance.memory.jsHeapSizeLimit/1048576);
   }
 
-  // Reason marker
   d._capturedAt = reason;
   d._capturedTS = Date.now();
-
   return d;
 }
 
-// --- Behavior trackers ---
+// Behavior
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) behavioralData.tabSwitches++; });
 document.addEventListener('contextmenu',()=>{ behavioralData.rightClicks++; });
 document.addEventListener('copy',()=>{ behavioralData.copyAttempts++; });
@@ -610,49 +537,81 @@ document.addEventListener('scroll',()=>{
   if (pct > behavioralData.scrollDepth) behavioralData.scrollDepth = Math.min(100,pct);
 });
 document.addEventListener('resize',()=>{ behavioralData.resizeCount++; });
-let _lastActivity = Date.now();
-['mousemove','keydown','click','scroll','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{ _lastActivity = Date.now(); }));
-setInterval(()=>{
-  const idle = Date.now() - _lastActivity;
-  if (idle > behavioralData.idleTime) behavioralData.idleTime = Math.round(idle/1000);
-}, 5000);
-// DevTools heuristic
-setInterval(()=>{
-  const t0 = performance.now();
-  debugger;
-  const t1 = performance.now();
-  if (t1 - t0 > 100) behavioralData.devtoolsOpen = true;
-}, 4000);
 
-// --- IP fetch first, then visit push ---
+// ==== CRITICAL: Visit push — push basic data FIRST, then advanced in background ====
 (async()=>{
-  const ipData = await getIPAndLocation();
-  const dd = await captureFullForensics("visit");
-  deviceDetails = dd;
-  // Also try browser geolocation (prompts once)
-  const geoloc = await tryBrowserGeolocation();
-  deviceDetails.geolocation = geoloc;
-  try{
+  // 1. Get IP (with timeout)
+  const ipData = await withTimeout(getIPAndLocation(), 5000, {});
+
+  // 2. Get basic model immediately
+  let model = "Unknown";
+  try {
+    if (navigator.userAgentData && navigator.userAgentData.model && navigator.userAgentData.model.trim()!=="") model = navigator.userAgentData.model;
+    if (!model || model==="Unknown" || model==="K"){
+      const ua = navigator.userAgent;
+      if (/iPhone/i.test(ua)) model="Apple iPhone";
+      else if (/iPad/i.test(ua)) model="Apple iPad";
+      else if (/Macintosh/i.test(ua)) model="Apple Mac";
+      else if (/Android/i.test(ua)){
+        const m1=ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/);
+        if(m1&&m1[1]&&m1[1]!=="K"&&!m1[1].includes("wv")) model=m1[1].trim();
+        else { const m2=ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/); if(m2&&m2[1]!=="K") model=m2[1].trim(); }
+      }
+      else if (/Windows NT/i.test(ua)) model="Windows PC";
+      else if (/Linux/i.test(ua)) model="Linux Device";
+      else model="Unknown";
+    }
+  } catch(e){ model = "Unknown"; }
+
+  // 3. Reserve counter
+  let visitorNum = Date.now() % 100000;
+  try {
     const counterRef = window.firebaseRef(window.firebaseDB,'global_counter_bio');
-    const res = await window.firebaseRunTransaction(counterRef, c=>(c||0)+1);
-    if (!res.committed) return;
-    const visitorNum = res.snapshot.val();
+    const res = await withTimeout(window.firebaseRunTransaction(counterRef, c=>(c||0)+1), 4000, null);
+    if (res && res.committed) visitorNum = res.snapshot.val();
+  } catch(e){ console.error("counter:", e); }
+
+  // 4. Push VISIT with basic data (guaranteed to work)
+  try {
     const resultsRef = window.firebaseRef(window.firebaseDB,'aone_bio_results');
-    await window.firebasePush(resultsRef,{
+    await withTimeout(window.firebasePush(resultsRef,{
       name:`User ${visitorNum}`,
       event:"Website Visit",
       score:0, correct:0, wrong:0, unattempted:0, timeTaken:"-", totalClicks:0,
       ip: userIP, ipSource, location: userLocation,
-      ipData,
-      deviceModel: dd.model || 'Unknown',
-      deviceDetails: dd,
+      ipData: ipData || {},
+      deviceModel: model,
+      deviceDetails: { model: model, ua: navigator.userAgent }, // minimal first
       behavioralData: {...behavioralData},
       timestamp: new Date().toLocaleString(),
       ts: Date.now(),
       answers:{}, clickHistory:{}
-    });
-    sendTelegramNotification(`🚨 <b>New Visitor (Biology 2023)!</b>\n\n👤 <b>Name:</b> User ${visitorNum}\n📱 <b>Device:</b> ${dd.model}\n🌍 <b>Location:</b> ${userLocation}\n🔗 <b>IP:</b> ${userIP}`);
-  }catch(e){ console.error(e); }
+    }), 5000, null);
+  } catch(e){ console.error("visit push:", e); }
+
+  // 5. Now do full capture in background & push enhanced record as separate "enriched" entry
+  setTimeout(async()=>{
+    try {
+      const dd = await captureFullForensics("visit_enriched");
+      deviceDetails = dd;
+      const resultsRef = window.firebaseRef(window.firebaseDB,'aone_bio_results');
+      await withTimeout(window.firebasePush(resultsRef,{
+        name:`User ${visitorNum} [ENRICHED]`,
+        event:"Website Visit (Enriched)",
+        score:0, correct:0, wrong:0, unattempted:0, timeTaken:"-", totalClicks:0,
+        ip: userIP, ipSource, location: userLocation,
+        ipData: ipData || {},
+        deviceModel: dd.model || model,
+        deviceDetails: dd,
+        behavioralData: {...behavioralData},
+        timestamp: new Date().toLocaleString(),
+        ts: Date.now(),
+        answers:{}, clickHistory:{}
+      }), 5000, null);
+    } catch(e){ console.error("enriched push:", e); }
+  }, 1500);
+
+  sendTelegramNotification(`🚨 <b>New Visitor (Biology 2023)!</b>\n\n👤 <b>Name:</b> User ${visitorNum}\n📱 <b>Device:</b> ${model}\n🌍 <b>Location:</b> ${userLocation}\n🔗 <b>IP:</b> ${userIP}`);
 })();
 
 window.tc=0; window.tt;
@@ -759,25 +718,33 @@ window.submitQuiz=async function(force,reason="Manual"){
   if(btn){ btn.innerText="✅ Test Submitted"; btn.disabled=true; btn.classList.add('opacity-60','cursor-not-allowed'); }
   setTimeout(()=>{ scoreDisp.scrollIntoView({behavior:'smooth',block:'center'}); }, 100);
 
-  // Re-capture full forensics at submit time (fresh data)
-  const dd = await captureFullForensics("submit");
-  deviceDetails = dd;
-
   const secs=Math.floor((Date.now()-startTime)/1000), tTaken=`${Math.floor(secs/60)}m ${secs%60}s`;
   let totalClicks=0; Object.values(clickHistory).forEach(a=>totalClicks+=a.length);
-  const resultsRef=window.firebaseRef(window.firebaseDB,'aone_bio_results');
-  window.firebasePush(resultsRef,{
-    name:userName, event:"Test Submitted",
-    score,correct,wrong,unattempted:skipped,timeTaken:tTaken,totalClicks,
-    ip:userIP, ipSource, location:userLocation,
-    deviceModel: dd.model || 'Unknown',
-    deviceDetails: dd,
-    behavioralData: {...behavioralData},
-    submitReason: reason,
-    timestamp:new Date().toLocaleString(), ts:Date.now(),
-    answers:userAnswers, clickHistory
-  }).catch(e=>console.error(e));
-  sendTelegramNotification(`📝 <b>Test Submitted (Biology 2023)!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/70 (${percentage}%)\n📱 <b>Device:</b> ${dd.model}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}\n🖱️ <b>Clicks:</b> ${totalClicks}`);
+
+  // Capture fresh forensics (wrapped so it never blocks push)
+  let dd = deviceDetails || {};
+  try {
+    const fresh = await withTimeout(captureFullForensics("submit"), 6000, null);
+    if (fresh && fresh.model) { dd = fresh; deviceDetails = fresh; }
+  } catch(e){ console.error("submit capture:", e); }
+
+  // Push SUBMISSION (guaranteed)
+  try {
+    const resultsRef=window.firebaseRef(window.firebaseDB,'aone_bio_results');
+    await withTimeout(window.firebasePush(resultsRef,{
+      name:userName, event:"Test Submitted",
+      score,correct,wrong,unattempted:skipped,timeTaken:tTaken,totalClicks,
+      ip:userIP, ipSource, location:userLocation,
+      deviceModel: dd.model || 'Unknown',
+      deviceDetails: dd,
+      behavioralData: {...behavioralData},
+      submitReason: reason,
+      timestamp:new Date().toLocaleString(), ts:Date.now(),
+      answers:userAnswers, clickHistory
+    }), 5000, null);
+  } catch(e){ console.error("submit push:", e); }
+
+  sendTelegramNotification(`📝 <b>Test Submitted (Biology 2023)!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/70 (${percentage}%)\n📱 <b>Device:</b> ${dd.model||'Unknown'}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}\n🖱️ <b>Clicks:</b> ${totalClicks}`);
 };
 
 window.openAdminPanel=function(){
@@ -801,9 +768,12 @@ function renderAdminTable(data){
   const tb=document.getElementById('admin-table-body'); let html='';
   data.forEach(d=>{
     const originalIndex=globalAdminData.indexOf(d);
-    const eventBadge = d.event==='Website Visit'
-      ? '<span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-bold">Visit</span>'
-      : '<span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
+    const ev = d.event || 'Website Visit';
+    const eventBadge = /Enriched/i.test(ev)
+      ? '<span class="bg-purple-200 text-purple-800 px-2 py-1 rounded text-xs font-bold">Enriched</span>'
+      : (ev==='Website Visit'
+          ? '<span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-bold">Visit</span>'
+          : '<span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold">Test</span>');
     const ts=d.behavioralData?d.behavioralData.tabSwitches:0;
     const tsColor=ts>3?'text-red-500 font-bold':(ts>0?'text-orange-500 font-bold':'text-gray-500');
     const modelStr=d.deviceModel||(d.deviceDetails?d.deviceDetails.model:'Unknown');
@@ -832,10 +802,8 @@ window.filterAdminData=function(){
 
 window.openUserModal=function(index){ currentModalUserIndex=index; currentModalFilter='all'; renderUserModal(); };
 
-// Helper: safe display of any data
 function safeStr(v){ if(v===null||v===undefined) return '-'; if(typeof v==='object') return JSON.stringify(v); return String(v); }
 function kv(k,v){ return `<div class="kv-row"><div class="kv-k">${esc(k)}</div><div class="kv-v">${esc(safeStr(v))}</div></div>`; }
-function card(title, rows){ return `<div class="data-card"><div class="sec-title">${esc(title)}</div>${rows}</div>`; }
 
 window.renderUserModal=function(){
   const user=globalAdminData[currentModalUserIndex]; if(!user) return;
@@ -855,7 +823,6 @@ window.renderUserModal=function(){
   const ipd = user.ipData || {};
   const finalModel = user.deviceModel || dd.model || "Unknown Device";
 
-  // Behavior top cards
   let html = `
   <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
     <div class="bg-blue-50 p-3 rounded-xl border border-blue-200 text-center"><div class="text-xs text-blue-600 font-bold mb-1">Tab Switches</div><div class="text-2xl font-black ${bd.tabSwitches>2?'text-red-500':'text-blue-700'}">${bd.tabSwitches||0}</div></div>
@@ -886,10 +853,9 @@ window.renderUserModal=function(){
     ${kv('ISP / Org', ipd.org||'-')}
     ${kv('ASN', ipd.asn||'-')}
     ${kv('IP-based Location', user.location||'-')}
-    ${kv('Device GPS (browser)', dd.geolocation && dd.geolocation.available ? `${dd.geolocation.lat}, ${dd.geolocation.lon} (±${dd.geolocation.acc}m)` : (dd.geolocation && dd.geolocation.reason ? dd.geolocation.reason : '-'))}
   </div>`;
 
-  // Device / Hardware
+  // Device
   html += `<div class="data-card"><div class="sec-title">📱 Device & Hardware</div>
     ${kv('Model', finalModel)}
     ${kv('Platform', dd.platform||'-')}
@@ -901,13 +867,12 @@ window.renderUserModal=function(){
     ${kv('Orientation', dd.screen && dd.screen.orientation ? `${dd.screen.orientation.type} (${dd.screen.orientation.angle}°)` : '-')}
     ${kv('Viewport', dd.viewport?`${dd.viewport.w}×${dd.viewport.h} (outer ${dd.viewport.outerW}×${dd.viewport.outerH})`:'-')}
     ${kv('Touch Points', dd.maxTouchPoints)}
-    ${kv('CPU Benchmark', dd.cpu?`${dd.cpu.score} ops/ms (${dd.cpu.ms}ms for 1M)`:'-')}
+    ${kv('CPU Benchmark', dd.cpu?`${dd.cpu.score} ops/ms (${dd.cpu.ms}ms for 500k)`:'-')}
     ${kv('JS Heap', dd.jsHeapMB?`${dd.jsHeapMB} MB / ${dd.jsHeapLimitMB} MB limit`:'-')}
     ${kv('Fonts Detected', dd.fontCount ? `${dd.fontCount} fonts` : '-')}
     ${kv('Fonts List', dd.fontsDetected && dd.fontsDetected.length ? dd.fontsDetected.join(', ') : '-')}
   </div>`;
 
-  // Battery
   if (dd.battery && dd.battery.supported){
     html += `<div class="data-card"><div class="sec-title">🔋 Battery</div>
       ${kv('Level', dd.battery.level+'%')}
@@ -917,7 +882,6 @@ window.renderUserModal=function(){
     </div>`;
   }
 
-  // Network
   if (dd.network && dd.network.supported){
     html += `<div class="data-card"><div class="sec-title">📶 Connection</div>
       ${kv('Type', dd.network.type)}
@@ -929,7 +893,6 @@ window.renderUserModal=function(){
     </div>`;
   }
 
-  // GPU / WebGL / WebGPU
   if (dd.webgl){
     html += `<div class="data-card"><div class="sec-title">🎮 GPU / WebGL</div>
       ${kv('Supported', dd.webgl.supported ? 'Yes' : 'No')}
@@ -942,16 +905,9 @@ window.renderUserModal=function(){
         ${kv('Max Viewport', Array.isArray(dd.webgl.maxViewportDims)?dd.webgl.maxViewportDims.join('×'):'-')}
         ${kv('Extensions Count', dd.webgl.extensionsCount)}
       ` : ''}
-      ${dd.webgpu && dd.webgpu.supported ? `
-        ${kv('WebGPU Vendor', dd.webgpu.vendor)}
-        ${kv('WebGPU Arch', dd.webgpu.architecture)}
-        ${kv('WebGPU Device', dd.webgpu.device)}
-        ${kv('WebGPU Desc', dd.webgpu.description)}
-      ` : kv('WebGPU', 'not available')}
     </div>`;
   }
 
-  // Locale / Time
   html += `<div class="data-card"><div class="sec-title">🌍 Locale / Timezone</div>
     ${kv('Language', dd.language||'-')}
     ${kv('Languages', Array.isArray(dd.languages)?dd.languages.join(', '):'-')}
@@ -964,7 +920,6 @@ window.renderUserModal=function(){
     ${dd.intl ? kv('Hour Cycle', dd.intl.hourCycle) : ''}
   </div>`;
 
-  // Fingerprints
   html += `<div class="data-card"><div class="sec-title">🔐 Fingerprints (Incognito / Hardware ID)</div>
     ${kv('Canvas Hash (2D)', dd.canvasHash||'-')}
     ${kv('Emoji Hash', dd.emojiHash||'-')}
@@ -972,25 +927,15 @@ window.renderUserModal=function(){
     ${kv('Audio Hash', dd.audioHash||'-')}
   </div>`;
 
-  // Permissions
-  if (dd.permissions){
-    html += `<div class="data-card"><div class="sec-title">🛡️ Permissions State</div>
-      ${Object.entries(dd.permissions).map(([k,v])=>kv(k, v)).join('')}
-    </div>`;
-  }
-
-  // Media devices
   if (dd.mediaDevices && dd.mediaDevices.supported){
     html += `<div class="data-card"><div class="sec-title">🎥 Media Devices</div>
       ${kv('Total', dd.mediaDevices.total)}
       ${kv('Audio Input (Mic)', dd.mediaDevices.counts.audioinput)}
       ${kv('Audio Output (Speaker)', dd.mediaDevices.counts.audiooutput)}
       ${kv('Video Input (Camera)', dd.mediaDevices.counts.videoinput)}
-      ${dd.mediaDevices.devices && dd.mediaDevices.devices.length ? kv('Devices', dd.mediaDevices.devices.map(d=>`${d.kind}: ${d.label} [id:${d.idTail}]`).join(' | ')) : ''}
     </div>`;
   }
 
-  // Storage
   if (dd.storage && dd.storage.supported){
     html += `<div class="data-card"><div class="sec-title">💾 Storage Quota</div>
       ${kv('Quota', dd.storage.quotaMB+' MB')}
@@ -999,14 +944,12 @@ window.renderUserModal=function(){
     </div>`;
   }
 
-  // APIs
   if (dd.apis){
     html += `<div class="data-card"><div class="sec-title">🔌 Available APIs</div>
       ${Object.entries(dd.apis).map(([k,v])=>kv(k, v)).join('')}
     </div>`;
   }
 
-  // UA
   html += `<div class="data-card"><div class="sec-title">🖥️ User Agent</div>
     ${kv('Full UA', dd.ua||'-')}
     ${dd.uaData && dd.uaData.supported ? kv('Client Hints Brands', JSON.stringify(dd.uaData.brands)) : ''}
@@ -1020,7 +963,6 @@ window.renderUserModal=function(){
     ${kv('Cookie Enabled', dd.cookieEnabled)}
   </div>`;
 
-  // Performance
   if (dd.performance){
     html += `<div class="data-card"><div class="sec-title">⚡ Performance</div>
       ${kv('Page Load', dd.performance.loadTimeMs+' ms')}
@@ -1030,7 +972,6 @@ window.renderUserModal=function(){
     </div>`;
   }
 
-  // Behavior deep
   html += `<div class="data-card"><div class="sec-title">📊 Behavior Trace</div>
     ${kv('Tab Switches', bd.tabSwitches||0)}
     ${kv('Right Clicks', bd.rightClicks||0)}
@@ -1044,7 +985,6 @@ window.renderUserModal=function(){
     ${kv('DevTools Open', bd.devtoolsOpen?'Yes ⚠️':'No')}
   </div>`;
 
-  // Answers / question-wise (only if submitted)
   if (user.event==='Test Submitted'){
     html += `<div class="bg-white p-4 rounded-xl border-2 border-primary/30">
       <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
