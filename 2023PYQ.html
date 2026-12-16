@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Studycare - Biology XII (Bihar Board 2023 - Forensic)</title>
+<title>Studycare - Biology XII (Bihar Board 2023 - Forensic Pro)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = { theme: { extend: { fontFamily: { sans: ['Poppins','sans-serif'] }, colors: { primary:'#0ea5e9', primaryDark:'#0284c7', correct:'#10b981', wrong:'#ef4444', unattempted:'#94a3b8' } } } }
@@ -24,10 +24,19 @@
   .option-wrong { background-color:#fee2e2 !important; border-color:#ef4444 !important; }
   .option-correct .letter-box { background:#10b981 !important; color:#fff !important; border-color:#10b981 !important; }
   .option-wrong .letter-box { background:#ef4444 !important; color:#fff !important; border-color:#ef4444 !important; }
-  #desc-ans-container svg{max-width:100%;height:auto;display:block;margin:8px auto;color:#1e3a8a}
-  #desc-ans-container table{border-collapse:collapse;margin:6px 0;font-size:13px}
-  #desc-ans-container td,#desc-ans-container th{border:1px solid #bae6fd;padding:4px 7px}
-  #desc-ans-container th{background:#e0f2fe}
+  .kv-row { display:flex; gap:8px; padding:3px 0; border-bottom:1px dashed #e5e7eb; font-size:13px; }
+  .kv-row:last-child { border-bottom:none; }
+  .kv-k { color:#64748b; min-width:150px; font-weight:500; }
+  .kv-v { color:#1e293b; word-break:break-all; }
+  .sec-title { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#0284c7; margin-bottom:6px; padding-bottom:4px; border-bottom:2px solid #bae6fd; }
+  .data-card { background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px; margin-bottom:10px; }
+  .badge { display:inline-block; padding:1px 7px; border-radius:99px; font-size:10px; font-weight:700; }
+  .badge-red { background:#fee2e2; color:#991b1b; }
+  .badge-green { background:#d1fae5; color:#065f46; }
+  .badge-blue { background:#dbeafe; color:#1e40af; }
+  .badge-gray { background:#e2e8f0; color:#475569; }
+  .badge-orange { background:#ffedd5; color:#9a3412; }
+  .modal-section-h { font-weight:700; color:#0284c7; font-size:14px; margin:14px 0 6px; display:flex; align-items:center; gap:6px; }
 </style>
 </head>
 <body class="text-gray-800 pb-20 font-sans antialiased">
@@ -65,11 +74,9 @@
   <div id="subjective-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2">
     <div id="desc-ans-container" class="space-y-4"></div>
   </div>
-
   <div class="text-center mt-8 mb-4">
     <button id="submit-btn" class="bg-primary hover:bg-primaryDark text-white font-bold py-4 px-12 rounded-2xl shadow-xl transition-all active:scale-95 text-lg" onclick="promptSubmit()">Submit Test</button>
   </div>
-
   <div id="inline-score-display" class="hidden max-w-4xl mx-auto px-2 md:px-4 mb-8">
     <div class="bg-white rounded-2xl shadow-xl border-2 border-primary/30 p-5 text-center animate-[popIn_.3s_ease-out]">
       <h3 class="text-lg font-bold text-gray-800 mb-2">📊 Your Result</h3>
@@ -88,7 +95,7 @@
 </div>
 
 <div class="glass hidden max-w-7xl mx-auto my-6 p-4 md:p-6 rounded-2xl shadow-xl overflow-hidden" id="admin-screen">
-  <h2 class="text-2xl font-bold text-center text-wrong mb-4">🔒 Admin Panel (Forensic Mode)</h2>
+  <h2 class="text-2xl font-bold text-center text-wrong mb-4">🔒 Admin Panel (Forensic Pro)</h2>
   <div class="text-center mb-4 flex flex-wrap justify-center gap-2">
     <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search by Name, IP, Device..." class="px-3 py-2 border rounded-lg outline-none text-sm w-64">
     <button class="bg-primary hover:bg-primaryDark text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="loadAdminData()">Refresh</button>
@@ -99,7 +106,7 @@
     <table class="w-full text-sm text-left whitespace-nowrap">
       <thead class="bg-primary text-white"><tr>
         <th class="p-3">Date & Time</th><th class="p-3">Event</th><th class="p-3">Name</th><th class="p-3">Score</th>
-        <th class="p-3">Right</th><th class="p-3">Wrong</th><th class="p-3">Clicks</th><th class="p-3">Tab Switches</th><th class="p-3">Device Model</th>
+        <th class="p-3">Right</th><th class="p-3">Wrong</th><th class="p-3">Clicks</th><th class="p-3">Tab Switches</th><th class="p-3">Device Model</th><th class="p-3">IP</th><th class="p-3">Location</th>
       </tr></thead>
       <tbody id="admin-table-body" class="divide-y divide-gray-200"></tbody>
     </table>
@@ -107,7 +114,7 @@
 </div>
 
 <div id="userModal" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-center items-center p-4">
-  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[95vh] flex flex-col overflow-hidden animate-[popIn_.2s_ease-out]">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-6xl max-h-[95vh] flex flex-col overflow-hidden animate-[popIn_.2s_ease-out]">
     <div class="flex justify-between items-center p-4 border-b bg-gray-50">
       <h2 id="modal-title" class="text-xl font-bold text-primary truncate">User Forensics</h2>
       <button onclick="closeModal()" class="text-gray-500 hover:text-red-500 text-3xl leading-none">&times;</button>
@@ -142,7 +149,7 @@ async function sendTelegramNotification(message) {
 
 const LETTERS = ['A','B','C','D'];
 
-// ================== BIOLOGY 2023 — 70 MCQs ==================
+// ================== BIOLOGY 2023 — 70 MCQs (FIXED ANSWER KEY) ==================
 const questions = [
   {q:"Insect-resistant gene in plants is", o:["Bt", "Ct", "Mt", "Gst"], a:"A"},
   {q:"'Golden rice' is a variety rich in", o:["Iron", "β-carotene", "Lysine", "Vitamin C"], a:"B"},
@@ -150,9 +157,9 @@ const questions = [
   {q:"Which form of RNA has a clover-leaf like structure?", o:["mRNA", "rRNA", "hnRNA", "tRNA"], a:"D"},
   {q:"DNA fingerprinting technique was discovered by", o:["Wilkins", "Goodman", "Griggs", "Alec Jeffreys"], a:"D"},
   {q:"DNA and RNA are similar because", o:["they are capable of replication", "they are similar in shape", "they are composed of many nucleotides", "they are composed of identical pyramidines"], a:"C"},
-  {q:"The first transgenic sheep was shown in which group?", o:["Paramoecium", "Trypanosoma", "Trilobite", "None of these"], a:"D"},
+  {q:"The first transgenic sheep was developed by which group?", o:["Paramoecium", "Trypanosoma", "Trilobite", "None of these"], a:"D"},
   {q:"Satellite DNA is a useful probe for", o:["chromosome mapping", "organ transplantation", "forensic science", "tissue culture"], a:"C"},
-  {q:"Variation in DNA during meiosis occurs due to", o:["due to mutation", "due to independent assortment", "due to linkage", "both (a) and (b)"], a:"D"},
+  {q:"Variation in DNA during meiosis occurs due to", o:["mutation", "independent assortment", "linkage", "both (a) and (b)"], a:"D"},
   {q:"Mendel's law is based on", o:["assortment", "behaviour", "segregation", "dominance"], a:"C"},
   {q:"Which of the following is NOT a restriction endonuclease?", o:["Eco RI", "Bam HI", "Hind III", "Pectinase"], a:"D"},
   {q:"Interferon can be produced by", o:["sexual reproduction", "male reproduction", "recombinant DNA technology", "tissue culture"], a:"C"},
@@ -160,14 +167,14 @@ const questions = [
   {q:"Haemoglobin is found in", o:["blue-green algae", "fungi", "humans", "horses"], a:"C"},
   {q:"The term 'biogeochemical cycle' means", o:["water cycle", "cycling of energy in an ecosystem", "cycling of nutrients in an ecosystem", "cycling of gases between plants and atmosphere"], a:"C"},
   {q:"Which of the following uses an anaerobic process?", o:["Protozoa", "Saprophyte", "Obligate parasite", "Decomposer"], a:"D"},
-  {q:"Lichen is in which category?", o:["Water-borne", "Seed-borne", "Air-borne", "Both (b) and (c)"], a:"A"},
+  {q:"Lichen is an example of", o:["Symbiotic association", "Parasitism", "Saprophytism", "Epiphytism"], a:"A"},
   {q:"Which of the following is NOT a producer?", o:["Algae", "Nostoc", "Waxwing", "Papaya"], a:"C"},
   {q:"In biotechnology, microorganisms are used as", o:["in safety testing", "in the form of food crops", "to keep the culture free from contamination", "both (a) and (c)"], a:"D"},
   {q:"DNA fragments separated on agarose gel can be seen after staining with", o:["aniline blue", "ethidium bromide", "bromophenol blue", "acetocarmine"], a:"B"},
-  {q:"Cloning in sheep takes place in", o:["frog", "buffalo", "birds", "crayfish"], a:"B"},
+  {q:"Cloning in which animal is well known?", o:["Frog", "Sheep", "Birds", "Crayfish"], a:"B"},
   {q:"The term 'Parthenogenesis' was coined by", o:["Fabre", "Owen", "Sutton", "Johannsen"], a:"B"},
   {q:"In paramoecium, which type of division takes place?", o:["Simple division", "Transverse binary fission", "Longitudinal binary fission", "Oblique division"], a:"B"},
-  {q:"When death rate is greater than birth rate, it is called", o:["Sympatric", "Monotypic", "Allopatric", "Obnoxious"], a:"B"},
+  {q:"When death rate is greater than birth rate, it is called", o:["Positive population growth", "Negative population growth", "Zero population growth", "Monotypic growth"], a:"B"},
   {q:"Oral contraceptive pills in the form of progesterone are used for", o:["to prevent ovulation", "to prevent fertilization", "to prevent implantation", "both (a) and (c)"], a:"D"},
   {q:"The technique of introducing a sperm directly into the ovum is called", o:["ET", "ICSI", "GIFT", "ZIFT"], a:"B"},
   {q:"Amniocentesis is a process of", o:["determining brain disease", "determining any sex-related disease in the embryo", "determining any disease of the heart", "both (a) and (c)"], a:"B"},
@@ -177,35 +184,35 @@ const questions = [
   {q:"Which of the following is a glandular structure?", o:["Mammary gland", "Ovary", "Prostate", "Both (b) and (c)"], a:"D"},
   {q:"Which of the following is NOT an excretory organ?", o:["Nephridia", "Malpighian tubules", "Body wall", "Both (b) and (c)"], a:"C"},
   {q:"Seeds of orchid are", o:["non-endospermic", "endospermic", "both", "none"], a:"A"},
-  {q:"The number of sperms in human testes is", o:["900 c.c.", "1075 c.c.", "1450 c.c.", "1660 c.c."], a:"C"},
-  {q:"Aeroponics is caused by", o:["nectar", "vitamins", "air", "ferromone"], a:"C"},
+  {q:"The volume of sperm in human ejaculate is about", o:["900 c.c.", "1075 c.c.", "1450 c.c.", "2-5 mL"], a:"D"},
+  {q:"Aeroponics is a technique of growing plants in", o:["nectar", "vitamins", "air", "ferromone"], a:"C"},
   {q:"The ploidy of the embryo sac in angiosperms is", o:["n", "3n", "2n", "both (a) and (b)"], a:"A"},
   {q:"The number of chromosomes in human sperms is", o:["21", "44", "23", "46"], a:"C"},
   {q:"Blue-green algae biofertilizer is useful for which crop?", o:["Wheat", "Maize", "Paddy", "Sugarcane"], a:"C"},
-  {q:"Copper-T prevents", o:["maturation of ovum", "fertilization", "ovulation", "both (a) and (c)"], a:"D"},
-  {q:"Rheo virus is the causative agent of which disease?", o:["Filaria", "Small pox", "AIDS", "both (b) and (c)"], a:"C"},
+  {q:"Copper-T prevents", o:["maturation of ovum", "fertilization", "ovulation", "both (a) and (c)"], a:"B"},
+  {q:"AIDS is caused by", o:["Filaria", "Small pox", "HIV (retrovirus)", "both (b) and (c)"], a:"C"},
   {q:"An example of in-situ conservation is", o:["Seed bank", "Botanical garden", "Sacred grove", "Zoological park"], a:"C"},
-  {q:"Pollen tube enters the ovule through", o:["in the form of human sperm", "in the form of plant ovule", "in human skin", "in the human ovule"], a:"B"},
+  {q:"Pollen tube enters the ovule through", o:["stigma", "micropyle", "style", "anther"], a:"B"},
   {q:"Stomata in aquatic plants are found", o:["on both surfaces equally", "on upper surface", "on neither surface", "on lower surface"], a:"B"},
   {q:"Somatic hybridisation is obtained by", o:["tissue culture", "gamete fusion", "protoplast fusion", "genetic engineering"], a:"C"},
   {q:"A female of honeybee is produced from a fertilized egg and its larva is fed", o:["honey", "pollen", "royal jelly", "fruit juice"], a:"C"},
   {q:"Cuckoo is an example of", o:["parasite", "brood parasite", "virus", "endoparasite"], a:"B"},
-  {q:"Tuberculosis can be caused by", o:["E. coli", "Corynebacterium", "Cholera toxin", "Cryptococcus"], a:"B"},
+  {q:"Tuberculosis is caused by", o:["E. coli", "Mycobacterium tuberculosis", "Cholera toxin", "Cryptococcus"], a:"B"},
   {q:"Poisoning of food is caused by", o:["Rhizobium", "Azotobacter", "Lactobacillus", "Clostridium"], a:"D"},
   {q:"Antibodies in the blood are produced by", o:["monocytes", "neutrophils", "lymphocytes", "basophils"], a:"C"},
   {q:"Which of the following is the hardest connective tissue?", o:["Blood", "Lymph", "Cartilage", "Bone"], a:"D"},
   {q:"Malaria is caused by", o:["Mycoplasma", "Tetanus", "Typhoid", "Plasmodium"], a:"D"},
   {q:"Eco RI restriction endonuclease cuts DNA at which sequence?", o:["−GTATATC−", "−AAGCTT−", "−AAGTTC−", "−GAATTC−"], a:"D"},
-  {q:"Orthologous genes are found in", o:["polygamous", "palmate leaves", "solemnum", "solanaceae"], a:"A"},
-  {q:"Sperm formation is done by", o:["acrosome", "middle body", "head", "tail"], a:"C"},
+  {q:"Orthologous genes are those which are", o:["present in different species and evolved from a common ancestor", "present in the same species as duplicates", "present only in plants", "present only in animals"], a:"A"},
+  {q:"Sperm formation (spermatogenesis) takes place in", o:["epididymis", "seminiferous tubules of testes", "prostate gland", "vas deferens"], a:"B"},
   {q:"In which of the following, roots and root hairs are absent?", o:["Drosera", "Mucor", "Hydrilla", "Zygomycetes"], a:"C"},
   {q:"In the food chain, which is affected by the use of pesticides?", o:["Increase in grain production", "Decrease in bird population", "Death of predatory plants", "Eutrophication"], a:"B"},
   {q:"Autosomal primary non-disjunction causes", o:["Down's syndrome in man", "Klinefelter syndrome", "Turner syndrome", "Cri-du-chat syndrome"], a:"A"},
-  {q:"The ratio of the F2 generation in a dihybrid cross is", o:["1:1", "7:1:1:7", "1:1:1:1", "1:7:7:1"], a:"B"},
+  {q:"The F2 phenotypic ratio of a dihybrid cross is", o:["1:1", "9:3:3:1", "1:1:1:1", "7:1:1:7"], a:"B"},
   {q:"The high concentration of E. coli in water is an indicator of", o:["Fecal water pollution", "Hardness of water", "Industrial pollution", "Chlorine in water"], a:"A"},
   {q:"Which gas is present in the photochemical smog?", o:["CO2", "O3", "SO2", "CH4"], a:"B"},
   {q:"Sanitary landfill was used as an alternative to", o:["Open burning of garbage", "Composting", "Fertile soil", "Bio-weapons"], a:"A"},
-  {q:"The antibody used in ELISA test is", o:["Polymerase", "Peroxidase", "Ligase", "Endonuclease"], a:"B"},
+  {q:"The enzyme label used in ELISA test is", o:["Polymerase", "Peroxidase", "Ligase", "Endonuclease"], a:"B"},
   {q:"A tumor-inducing pathogen used commercially for the production of transgenic plants is", o:["Bacillus thuringiensis", "Agrobacterium tumefaciens", "Streptococcus aureus", "E. coli"], a:"B"},
   {q:"Which of the following is a social insect?", o:["Ant", "Fruit fly", "Mosquito", "Paramecium"], a:"A"},
   {q:"Grapes are converted into alcohol by which enzyme?", o:["Invertase", "Lipase", "Zymase", "Diastase"], a:"C"},
@@ -216,7 +223,6 @@ const questions = [
   {q:"The term 'Pistillate' is used for", o:["For dioecious plants", "For monoecious unisexual plants", "For monoecious bisexual plants", "For staminate plants"], a:"B"}
 ];
 
-// ================== SECTION-B ==================
 const descriptiveQuestions = [
   {q:`Q1. Draw the structure of plasmid pBR322.`, a:`<b>Ans:</b> pBR322 is a cloning vector with features: (i) ampicillin resistance gene (ampR), (ii) tetracycline resistance gene (tetR), (iii) origin of replication (ori), (iv) recognition sites for restriction enzymes (EcoRI, BamHI, SalI, PstI, etc.), (v) rop gene. It is 4361 bp in size.`},
   {q:`Q2. Write a short note on adenosine deaminase (ADA).`, a:`<b>Ans:</b> ADA is an enzyme that breaks down adenosine. Its deficiency causes Severe Combined Immunodeficiency (SCID). Treatment: gene therapy — functional ADA cDNA is introduced into lymphocytes, which are returned to the patient's body.`},
@@ -250,7 +256,7 @@ const TOTAL = questions.length;
 let userName="", userAnswers=new Array(TOTAL).fill(null), clickHistory={};
 let timeLeft=195*60, timerInterval=null, startTime=0, submitted=false;
 let userIP="Fetching...", userLocation="Unknown", ipSource="-";
-let deviceDetails={}, behavioralData={tabSwitches:0,rightClicks:0,copyAttempts:0};
+let deviceDetails={}, behavioralData={tabSwitches:0,rightClicks:0,copyAttempts:0,pasteAttempts:0,keypresses:0,mouseMoves:0,scrollDepth:0,idleTime:0,resizeCount:0,devtoolsOpen:false};
 let globalAdminData=[], currentModalUserIndex=-1, currentModalFilter='all', hasNotified35=false;
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -265,50 +271,389 @@ document.addEventListener("DOMContentLoaded",()=>{
     </div>`).join('') : '<p class="text-center text-gray-500 py-6">No descriptive questions.</p>';
 });
 
-// Forensics
+// ============================================================
+// ADVANCED FORENSIC ENGINE
+// ============================================================
+
+// --- Canvas Fingerprint (2D) ---
 function getCanvasFingerprint(){ try{ const c=document.createElement('canvas'), x=c.getContext('2d'); x.textBaseline="top"; x.font="14px 'Arial'"; x.fillStyle="#f60"; x.fillRect(125,1,62,20); x.fillStyle="#069"; x.fillText("Studycare, testing fingerprint!",2,15); return btoa(c.toDataURL()).slice(-30); }catch(e){ return "Blocked"; } }
+
+// --- Emoji Canvas Fingerprint (detects font/OS) ---
+function getEmojiFingerprint(){ try{ const c=document.createElement('canvas'); c.width=200;c.height=50; const x=c.getContext('2d'); x.font="32px 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji'"; x.fillText('😀🎉🚀🔥💯', 0, 40); return btoa(c.toDataURL()).slice(-24); }catch(e){ return "Blocked"; } }
+
+// --- WebGL Canvas Fingerprint ---
+function getWebGLFingerprint(){ try{ const c=document.createElement('canvas'); const gl=c.getContext('webgl')||c.getContext('experimental-webgl'); if(!gl) return "NoWebGL"; gl.clearColor(0.2,0.4,0.6,1); gl.clear(gl.COLOR_BUFFER_BIT); return btoa(c.toDataURL()).slice(-24); }catch(e){ return "Blocked"; } }
+
+// --- Audio Fingerprint ---
 async function getAudioFingerprint(){ try{ const ctx=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,44100,44100); const o=ctx.createOscillator(); o.type='triangle'; o.frequency.setValueAtTime(10000,ctx.currentTime); const c=ctx.createDynamicsCompressor(); c.threshold.setValueAtTime(-50,ctx.currentTime); o.connect(c); c.connect(ctx.destination); o.start(0); const b=await ctx.startRendering(); return b.getChannelData(0).slice(4500,5000).reduce((a,v)=>a+Math.abs(v),0).toString().slice(-10); }catch(e){ return "Blocked"; } }
-async function getHardwareDetails(){
-  let model=''; let ua=navigator.userAgent;
-  if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues){ try{ const h=await navigator.userAgentData.getHighEntropyValues(['model','platform','platformVersion']); if(h.model && h.model.trim()!=="") model=h.model; }catch(e){} }
-  if (!model||model==="K"||model==="Unknown"){
+
+// --- Font Detection ---
+function getFontsDetected(){
+  try{
+    const testFonts = ['Arial','Verdana','Times New Roman','Courier New','Georgia','Palatino','Garamond','Comic Sans MS','Trebuchet MS','Arial Black','Impact','Lucida Console','Tahoma','Geneva','Courier','Helvetica','Monaco','Optima','Futura','Baskerville','Didot','American Typewriter','Andalé Mono','Arial Rounded MT Bold','Bradley Hand','Brush Script MT','Chalkduster','Copperplate','Marker Felt','Papyrus','Snell Roundhand','Zapfino','Noto Sans','Noto Serif','Roboto','Segoe UI','San Francisco','Ubuntu','Cantarell','Fira Sans','DejaVu Sans','Liberation Sans'];
+    const baseFonts = ['monospace','sans-serif','serif'];
+    const testString = 'mmmmmmmmmmlli1W$@';
+    const testSize = '72px';
+    const body = document.body;
+    const span = document.createElement('span');
+    span.style.fontSize = testSize; span.style.position='absolute'; span.style.left='-9999px'; span.textContent = testString;
+    body.appendChild(span);
+    const defaultSizes = {};
+    baseFonts.forEach(bf=>{ span.style.fontFamily = bf; defaultSizes[bf] = { w: span.offsetWidth, h: span.offsetHeight }; });
+    const detected = [];
+    testFonts.forEach(f=>{
+      let found = false;
+      for (const bf of baseFonts){
+        span.style.fontFamily = `'${f}', ${bf}`;
+        if (span.offsetWidth !== defaultSizes[bf].w || span.offsetHeight !== defaultSizes[bf].h){ found = true; break; }
+      }
+      if (found) detected.push(f);
+    });
+    body.removeChild(span);
+    return detected;
+  } catch(e){ return []; }
+}
+
+// --- CPU benchmark (rough) ---
+function getCpuScore(){
+  try{
+    const t0 = performance.now();
+    let s = 0;
+    for (let i=0;i<1000000;i++) s += Math.sqrt(i);
+    const t1 = performance.now();
+    return { ms: Math.round(t1-t0), score: Math.round(1000000/(t1-t0)) };
+  }catch(e){ return { ms: -1, score: -1 }; }
+}
+
+// --- WebGL deep probe ---
+function getWebGLInfo(){
+  try{
+    const gl = document.createElement('canvas').getContext('webgl') || document.createElement('canvas').getContext('experimental-webgl');
+    if (!gl) return { supported: false };
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    const ext = gl.getSupportedExtensions() || [];
+    return {
+      supported: true,
+      vendor: dbg ? gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR),
+      renderer: dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER),
+      glVersion: gl.getParameter(gl.VERSION),
+      shadingLangVersion: gl.getParameter(gl.SHADING_LANGUAGE_VERSION),
+      maxTextureSize: gl.getParameter(gl.MAX_TEXTURE_SIZE),
+      maxViewportDims: Array.from(gl.getParameter(gl.MAX_VIEWPORT_DIMS) || []),
+      extensionsCount: ext.length,
+      extensionsSample: ext.slice(0,10)
+    };
+  }catch(e){ return { supported: false, error: String(e) }; }
+}
+
+// --- Client hints (Chrome) ---
+async function getClientHints(){
+  try{
+    if (!navigator.userAgentData) return { supported: false };
+    const high = await navigator.userAgentData.getHighEntropyValues([
+      'architecture','bitness','model','platform','platformVersion','uaFullVersion','fullVersionList','wow64'
+    ]);
+    return {
+      supported: true,
+      brands: navigator.userAgentData.brands,
+      mobile: navigator.userAgentData.mobile,
+      platform: navigator.userAgentData.platform,
+      architecture: high.architecture,
+      bitness: high.bitness,
+      model: high.model,
+      platformVersion: high.platformVersion,
+      uaFullVersion: high.uaFullVersion,
+      wow64: high.wow64,
+      fullVersionList: high.fullVersionList
+    };
+  }catch(e){ return { supported: false, error: String(e) }; }
+}
+
+// --- Permissions status (no prompt) ---
+async function getPermissionsState(){
+  const names = ['geolocation','notifications','camera','microphone','clipboard-read','clipboard-write','midi'];
+  const out = {};
+  for (const n of names){
+    try { const r = await navigator.permissions.query({name:n}); out[n] = r.state; } catch(e){ out[n] = 'unsupported'; }
+  }
+  return out;
+}
+
+// --- Media devices (no labels without permission) ---
+async function getMediaDevices(){
+  try{
+    if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return { supported:false };
+    const devs = await navigator.mediaDevices.enumerateDevices();
+    const counts = { audioinput:0, audiooutput:0, videoinput:0, other:0 };
+    const ids = [];
+    devs.forEach(d=>{ counts[d.kind] = (counts[d.kind]||0)+1; ids.push({kind:d.kind, label:d.label||'(label needs permission)', idTail:(d.deviceId||'').slice(-8)}); });
+    return { supported:true, counts, total: devs.length, devices: ids.slice(0,20) };
+  }catch(e){ return { supported:false, error:String(e) }; }
+}
+
+// --- Storage quota ---
+async function getStorageEstimate(){
+  try{
+    if (!navigator.storage || !navigator.storage.estimate) return { supported:false };
+    const e = await navigator.storage.estimate();
+    return { supported:true, quotaMB: Math.round((e.quota||0)/1048576), usageMB: Math.round((e.usage||0)/1048576), usagePct: e.quota ? Math.round(100*(e.usage||0)/e.quota) : 0 };
+  }catch(e){ return { supported:false, error:String(e) }; }
+}
+
+// --- WebGPU adapter (Chrome 113+) ---
+async function getWebGPUInfo(){
+  try{
+    if (!navigator.gpu) return { supported:false };
+    const adapter = await navigator.gpu.requestAdapter();
+    if (!adapter) return { supported:false, reason:'no adapter' };
+    const info = adapter.info || (adapter.requestAdapterInfo ? await adapter.requestAdapterInfo() : {});
+    return { supported:true, vendor: info.vendor||'-', architecture: info.architecture||'-', device: info.device||'-', description: info.description||'-' };
+  }catch(e){ return { supported:false, error:String(e) }; }
+}
+
+// --- Battery ---
+async function getBatteryInfo(){
+  try{
+    if (!navigator.getBattery) return { supported:false };
+    const b = await navigator.getBattery();
+    return { supported:true, level: Math.round(b.level*100), charging: b.charging, chargingTime: b.chargingTime, dischargingTime: b.dischargingTime };
+  }catch(e){ return { supported:false, error:String(e) }; }
+}
+
+// --- Network info ---
+function getNetworkInfo(){
+  try{
+    const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (!c) return { supported:false };
+    return {
+      supported:true,
+      effectiveType: c.effectiveType, downlink: c.downlink, rtt: c.rtt,
+      saveData: c.saveData, type: c.type || 'unknown'
+    };
+  }catch(e){ return { supported:false }; }
+}
+
+// --- Geo via browser API (prompts user) ---
+function tryBrowserGeolocation(){
+  return new Promise(resolve=>{
+    if (!navigator.geolocation) return resolve({available:false});
+    const t = setTimeout(()=>resolve({available:false, reason:'timeout'}), 12000);
+    navigator.geolocation.getCurrentPosition(
+      pos=>{ clearTimeout(t); resolve({available:true, lat:pos.coords.latitude, lon:pos.coords.longitude, acc:Math.round(pos.coords.accuracy), alt:pos.coords.altitude, heading:pos.coords.heading, speed:pos.coords.speed}); },
+      err=>{ clearTimeout(t); resolve({available:false, reason:err.message}); },
+      {enableHighAccuracy:true, timeout:10000, maximumAge:60000}
+    );
+  });
+}
+
+// --- IP + Geo (richer) ---
+async function getIPAndLocation(){
+  const sources = [
+    {url:'https://ipapi.co/json/', map:d=>({ip:d.ip, version:d.version, city:d.city, region:d.region, regionCode:d.region_code, country:d.country_name, countryCode:d.country_code, postal:d.postal, latitude:d.latitude, longitude:d.longitude, timezone:d.timezone, utcOffset:d.utc_offset, org:d.org, asn:d.asn, src:'ipapi.co'})},
+    {url:'https://ipwho.is/', map:d=>({ip:d.ip, version:d.type, city:d.city, region:d.region, regionCode:d.region_code, country:d.country, countryCode:d.country_code, postal:d.postal, latitude:d.latitude, longitude:d.longitude, timezone:d.timezone?.id, utcOffset:d.timezone?.utc, org:d.connection?.isp, asn:d.connection?.asn, src:'ipwho.is'})}
+  ];
+  for (const s of sources){
+    try{
+      const r = await fetch(s.url);
+      if (!r.ok) continue;
+      const d = await r.json();
+      const m = s.map(d);
+      if (m.ip){
+        userIP = m.ip;
+        userLocation = `${m.city||''}, ${m.region||''}, ${m.country||''}`.replace(/^,\s*|,\s*$/g,'');
+        ipSource = m.src;
+        return m;
+      }
+    }catch(e){}
+  }
+  userIP = "Blocked"; ipSource = "none";
+  return {};
+}
+
+// --- Master capture ---
+async function captureFullForensics(reason="visit"){
+  const d = {};
+  // Basic
+  d.ua = navigator.userAgent;
+  d.uaData = await getClientHints();
+  d.platform = navigator.platform || '-';
+  d.vendor = navigator.vendor || '-';
+  d.language = navigator.language || '-';
+  d.languages = navigator.languages || [];
+  d.cookieEnabled = navigator.cookieEnabled;
+  d.doNotTrack = navigator.doNotTrack || '-';
+  d.online = navigator.onLine;
+  d.pdfViewerEnabled = navigator.pdfViewerEnabled;
+  d.webdriver = navigator.webdriver; // bot flag
+  d.maxTouchPoints = navigator.maxTouchPoints;
+  d.hardwareConcurrency = navigator.hardwareConcurrency || '-';
+  d.deviceMemory = navigator.deviceMemory ? navigator.deviceMemory+' GB' : '-';
+
+  // Screen
+  d.screen = {
+    w: screen.width, h: screen.height,
+    availW: screen.availWidth, availH: screen.availHeight,
+    colorDepth: screen.colorDepth, pixelDepth: screen.pixelDepth,
+    dpr: window.devicePixelRatio,
+    orientation: screen.orientation ? { type: screen.orientation.type, angle: screen.orientation.angle } : '-'
+  };
+  d.viewport = { w: window.innerWidth, h: window.innerHeight, outerW: window.outerWidth, outerH: window.outerHeight };
+
+  // Time / Locale
+  d.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || '-';
+  d.tzOffsetMin = new Date().getTimezoneOffset();
+  d.dateLocaleString = new Date().toLocaleString();
+  d.dateISO = new Date().toISOString();
+  try {
+    d.intl = Intl.DateTimeFormat().resolvedOptions();
+  } catch(e){}
+
+  // Model heuristic (with Client Hints first)
+  let model = '';
+  if (d.uaData && d.uaData.model && d.uaData.model.trim()!=="") model = d.uaData.model;
+  if (!model || model==="K" || model==="Unknown"){
+    const ua = d.ua;
     if (/iPhone/i.test(ua)) model="Apple iPhone";
     else if (/iPad/i.test(ua)) model="Apple iPad";
     else if (/Macintosh/i.test(ua)) model="Apple Mac";
-    else if (/Android/i.test(ua)){ const m1=ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/); if(m1&&m1[1]&&m1[1]!=="K"&&!m1[1].includes("wv")) model=m1[1].trim(); else { const m2=ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/); if(m2&&m2[1]!=="K") model=m2[1].trim(); } }
+    else if (/Android/i.test(ua)){
+      const m1=ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/);
+      if(m1&&m1[1]&&m1[1]!=="K"&&!m1[1].includes("wv")) model=m1[1].trim();
+      else { const m2=ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/); if(m2&&m2[1]!=="K") model=m2[1].trim(); }
+    }
     else if (/Windows NT/i.test(ua)) model="Windows PC";
     else if (/Linux/i.test(ua)) model="Linux Device";
   }
   if (!model||model==="K") model="Privacy Blocked (Unknown)";
-  let battery="API Blocked"; try{ if(navigator.getBattery){ const b=await navigator.getBattery(); battery=`${Math.round(b.level*100)}% ${b.charging?'(Charging)':''}`; } }catch(e){}
-  let net="Unknown"; try{ const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection; if(c) net=`${c.effectiveType||''} | ${c.downlink||'?'}Mbps | RTT: ${c.rtt||'?'}ms`; }catch(e){}
-  let gpu="Unknown"; try{ const gl=document.createElement('canvas').getContext('webgl'); const d=gl.getExtension('WEBGL_debug_renderer_info'); if(d) gpu=gl.getParameter(d.UNMASKED_RENDERER_WEBGL); }catch(e){}
-  deviceDetails={ ua, model, platform:navigator.platform||'-', screen:`${screen.width}x${screen.height} (${window.devicePixelRatio}x DPR)`, cores:navigator.hardwareConcurrency||'-', memory:navigator.deviceMemory?navigator.deviceMemory+'GB':'-', lang:navigator.language||'-', tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'-', battery, net, gpu, canvasHash:getCanvasFingerprint(), audioHash:await getAudioFingerprint() };
+  d.model = model;
+
+  // Battery
+  d.battery = await getBatteryInfo();
+
+  // Network
+  d.network = getNetworkInfo();
+
+  // GPU / WebGL
+  d.webgl = getWebGLInfo();
+  d.webgpu = await getWebGPUInfo();
+
+  // Fingerprints
+  d.canvasHash = getCanvasFingerprint();
+  d.emojiHash = getEmojiFingerprint();
+  d.webglHash = getWebGLFingerprint();
+  d.audioHash = await getAudioFingerprint();
+
+  // Fonts
+  d.fontsDetected = getFontsDetected();
+  d.fontCount = d.fontsDetected.length;
+
+  // CPU benchmark
+  d.cpu = getCpuScore();
+
+  // Permissions (silent)
+  d.permissions = await getPermissionsState();
+
+  // Media devices
+  d.mediaDevices = await getMediaDevices();
+
+  // Storage
+  d.storage = await getStorageEstimate();
+
+  // APIs presence
+  d.apis = {
+    bluetooth: !!navigator.bluetooth,
+    usb: !!navigator.usb,
+    serial: !!navigator.serial,
+    nfc: !!navigator.nfc,
+    hid: !!navigator.hid,
+    geolocation: !!navigator.geolocation,
+    mediaDevices: !!navigator.mediaDevices,
+    serviceWorker: !!navigator.serviceWorker,
+    webRTC: !!window.RTCPeerConnection,
+    sharedArrayBuffer: typeof SharedArrayBuffer !== 'undefined',
+    gamepads: (navigator.getGamepads ? navigator.getGamepads().length : 0)
+  };
+
+  // Performance timing
+  if (performance && performance.timing){
+    const t = performance.timing;
+    d.performance = {
+      loadTimeMs: t.loadEventEnd - t.navigationStart,
+      domContentLoadedMs: t.domContentLoadedEventEnd - t.navigationStart,
+      redirectCount: performance.navigation ? performance.navigation.redirectCount : 0,
+      navType: performance.navigation ? performance.navigation.type : 0
+    };
+  }
+  if (performance && performance.memory){
+    d.jsHeapMB = Math.round(performance.memory.usedJSHeapSize/1048576);
+    d.jsHeapLimitMB = Math.round(performance.memory.jsHeapSizeLimit/1048576);
+  }
+
+  // Reason marker
+  d._capturedAt = reason;
+  d._capturedTS = Date.now();
+
+  return d;
 }
+
+// --- Behavior trackers ---
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) behavioralData.tabSwitches++; });
 document.addEventListener('contextmenu',()=>{ behavioralData.rightClicks++; });
 document.addEventListener('copy',()=>{ behavioralData.copyAttempts++; });
-
-async function getIPAndLocation(){
-  const sources=[
-    {url:'https://ipapi.co/json/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country_name,org:d.org,src:'ipapi.co'})},
-    {url:'https://ipwho.is/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country,org:d.connection?.isp,src:'ipwho.is'})}
-  ];
-  for (const s of sources){ try{ const r=await fetch(s.url); if(!r.ok) continue; const d=await r.json(); const m=s.map(d); if(m.ip){ userIP=m.ip; userLocation=`${m.city||''}, ${m.region||''}, ${m.country||''}`.replace(/^,\s*|,\s*$/g,''); ipSource=m.src; deviceDetails.ipOrg=m.org||'-'; return; } }catch(e){} }
-  userIP="Blocked"; ipSource="none";
-}
-
-getIPAndLocation().then(getHardwareDetails).then(async()=>{
-  try{
-    const counterRef=window.firebaseRef(window.firebaseDB,'global_counter_bio');
-    const res=await window.firebaseRunTransaction(counterRef,c=>(c||0)+1);
-    if(!res.committed) return;
-    const visitorNum=res.snapshot.val();
-    const resultsRef=window.firebaseRef(window.firebaseDB,'aone_bio_results');
-    await window.firebasePush(resultsRef,{ name:`User ${visitorNum}`, event:"Website Visit", score:0,correct:0,wrong:0,unattempted:0,timeTaken:"-",totalClicks:0, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:{}, clickHistory:{} });
-    sendTelegramNotification(`🚨 <b>New Visitor (Biology 2023)!</b>\n\n👤 <b>Name:</b> User ${visitorNum}\n📱 <b>Device:</b> ${deviceDetails.model}\n🌍 <b>Location:</b> ${userLocation}\n🔗 <b>IP:</b> ${userIP}`);
-  }catch(e){ console.error(e); }
+document.addEventListener('paste',()=>{ behavioralData.pasteAttempts++; });
+document.addEventListener('keydown',()=>{ behavioralData.keypresses++; });
+document.addEventListener('mousemove',()=>{ behavioralData.mouseMoves++; });
+document.addEventListener('scroll',()=>{
+  const sc = document.documentElement.scrollTop + window.innerHeight;
+  const total = document.documentElement.scrollHeight;
+  const pct = Math.round(100*sc/total);
+  if (pct > behavioralData.scrollDepth) behavioralData.scrollDepth = Math.min(100,pct);
 });
+document.addEventListener('resize',()=>{ behavioralData.resizeCount++; });
+let _lastActivity = Date.now();
+['mousemove','keydown','click','scroll','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{ _lastActivity = Date.now(); }));
+setInterval(()=>{
+  const idle = Date.now() - _lastActivity;
+  if (idle > behavioralData.idleTime) behavioralData.idleTime = Math.round(idle/1000);
+}, 5000);
+// DevTools heuristic
+setInterval(()=>{
+  const t0 = performance.now();
+  debugger;
+  const t1 = performance.now();
+  if (t1 - t0 > 100) behavioralData.devtoolsOpen = true;
+}, 4000);
+
+// --- IP fetch first, then visit push ---
+(async()=>{
+  const ipData = await getIPAndLocation();
+  const dd = await captureFullForensics("visit");
+  deviceDetails = dd;
+  // Also try browser geolocation (prompts once)
+  const geoloc = await tryBrowserGeolocation();
+  deviceDetails.geolocation = geoloc;
+  try{
+    const counterRef = window.firebaseRef(window.firebaseDB,'global_counter_bio');
+    const res = await window.firebaseRunTransaction(counterRef, c=>(c||0)+1);
+    if (!res.committed) return;
+    const visitorNum = res.snapshot.val();
+    const resultsRef = window.firebaseRef(window.firebaseDB,'aone_bio_results');
+    await window.firebasePush(resultsRef,{
+      name:`User ${visitorNum}`,
+      event:"Website Visit",
+      score:0, correct:0, wrong:0, unattempted:0, timeTaken:"-", totalClicks:0,
+      ip: userIP, ipSource, location: userLocation,
+      ipData,
+      deviceModel: dd.model || 'Unknown',
+      deviceDetails: dd,
+      behavioralData: {...behavioralData},
+      timestamp: new Date().toLocaleString(),
+      ts: Date.now(),
+      answers:{}, clickHistory:{}
+    });
+    sendTelegramNotification(`🚨 <b>New Visitor (Biology 2023)!</b>\n\n👤 <b>Name:</b> User ${visitorNum}\n📱 <b>Device:</b> ${dd.model}\n🌍 <b>Location:</b> ${userLocation}\n🔗 <b>IP:</b> ${userIP}`);
+  }catch(e){ console.error(e); }
+})();
 
 window.tc=0; window.tt;
 document.getElementById('main-title').addEventListener('click',()=>{
@@ -385,7 +730,7 @@ window.promptSubmit=function(){
   if(confirm(msg)) window.submitQuiz(true,"Manual Submit");
 };
 
-window.submitQuiz=function(force,reason="Manual"){
+window.submitQuiz=async function(force,reason="Manual"){
   if(submitted) return; clearInterval(timerInterval); submitted=true;
   let score=0,correct=0,wrong=0,skipped=0;
   questions.forEach((q,i)=>{ const ua=userAnswers[i]; if(ua===null) skipped++; else if(ua===q.a){ score++; correct++; } else wrong++; });
@@ -414,39 +759,67 @@ window.submitQuiz=function(force,reason="Manual"){
   if(btn){ btn.innerText="✅ Test Submitted"; btn.disabled=true; btn.classList.add('opacity-60','cursor-not-allowed'); }
   setTimeout(()=>{ scoreDisp.scrollIntoView({behavior:'smooth',block:'center'}); }, 100);
 
+  // Re-capture full forensics at submit time (fresh data)
+  const dd = await captureFullForensics("submit");
+  deviceDetails = dd;
+
   const secs=Math.floor((Date.now()-startTime)/1000), tTaken=`${Math.floor(secs/60)}m ${secs%60}s`;
   let totalClicks=0; Object.values(clickHistory).forEach(a=>totalClicks+=a.length);
   const resultsRef=window.firebaseRef(window.firebaseDB,'aone_bio_results');
-  window.firebasePush(resultsRef,{ name:userName,event:"Test Submitted",score,correct,wrong,unattempted:skipped,timeTaken:tTaken,totalClicks, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, submitReason:reason, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:userAnswers, clickHistory }).catch(e=>console.error(e));
-  sendTelegramNotification(`📝 <b>Test Submitted (Biology 2023)!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/70 (${percentage}%)\n📱 <b>Device:</b> ${deviceDetails.model}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}`);
+  window.firebasePush(resultsRef,{
+    name:userName, event:"Test Submitted",
+    score,correct,wrong,unattempted:skipped,timeTaken:tTaken,totalClicks,
+    ip:userIP, ipSource, location:userLocation,
+    deviceModel: dd.model || 'Unknown',
+    deviceDetails: dd,
+    behavioralData: {...behavioralData},
+    submitReason: reason,
+    timestamp:new Date().toLocaleString(), ts:Date.now(),
+    answers:userAnswers, clickHistory
+  }).catch(e=>console.error(e));
+  sendTelegramNotification(`📝 <b>Test Submitted (Biology 2023)!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/70 (${percentage}%)\n📱 <b>Device:</b> ${dd.model}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}\n🖱️ <b>Clicks:</b> ${totalClicks}`);
 };
 
-window.openAdminPanel=function(){ ['start-screen','result-screen','quiz-screen'].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.add('hidden'); }); document.getElementById('admin-screen').classList.remove('hidden'); window.loadAdminData(); };
+window.openAdminPanel=function(){
+  ['start-screen','result-screen','quiz-screen'].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.add('hidden'); });
+  document.getElementById('admin-screen').classList.remove('hidden');
+  window.loadAdminData();
+};
 
 window.loadAdminData=function(){
-  const tb=document.getElementById('admin-table-body'); tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">Loading Data...</td></tr>';
+  const tb=document.getElementById('admin-table-body');
+  tb.innerHTML='<tr><td colspan="11" class="text-center py-4 text-gray-500">Loading Data...</td></tr>';
   const dbRef=window.firebaseRef(window.firebaseDB,'aone_bio_results');
   window.firebaseGet(dbRef).then(snapshot=>{
-    if(!snapshot.exists()){ tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return; }
+    if(!snapshot.exists()){ tb.innerHTML='<tr><td colspan="11" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return; }
     globalAdminData=[]; snapshot.forEach(c=>{ const val=c.val(); if(val&&typeof val==='object'){ val._key=c.key; globalAdminData.push(val); } });
     globalAdminData.sort((a,b)=>(b.ts||0)-(a.ts||0)); renderAdminTable(globalAdminData);
-  }).catch(e=>{ tb.innerHTML=`<tr><td colspan="9" class="text-center py-4 text-red-500 font-bold">Error: ${esc(e.message)}</td></tr>`; });
+  }).catch(e=>{ tb.innerHTML=`<tr><td colspan="11" class="text-center py-4 text-red-500 font-bold">Error: ${esc(e.message)}</td></tr>`; });
 };
 
 function renderAdminTable(data){
   const tb=document.getElementById('admin-table-body'); let html='';
   data.forEach(d=>{
     const originalIndex=globalAdminData.indexOf(d);
-    const eventBadge=d.event==='Website Visit'?'<span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-bold">Visit</span>':'<span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
+    const eventBadge = d.event==='Website Visit'
+      ? '<span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-bold">Visit</span>'
+      : '<span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
     const ts=d.behavioralData?d.behavioralData.tabSwitches:0;
     const tsColor=ts>3?'text-red-500 font-bold':(ts>0?'text-orange-500 font-bold':'text-gray-500');
     const modelStr=d.deviceModel||(d.deviceDetails?d.deviceDetails.model:'Unknown');
     html+=`<tr class="cursor-pointer hover:bg-blue-50 transition-colors border-b border-gray-100" onclick="openUserModal(${originalIndex})">
-      <td class="p-3 text-xs text-gray-500">${esc(d.timestamp)}</td><td class="p-3">${eventBadge}</td>
-      <td class="p-3 font-bold text-gray-800">${esc(d.name)}</td><td class="p-3 font-bold text-primary">${esc(d.score)}</td>
-      <td class="p-3 text-correct font-semibold">${esc(d.correct)}</td><td class="p-3 text-wrong font-semibold">${esc(d.wrong)}</td>
-      <td class="p-3 font-bold text-blue-600">${esc(d.totalClicks||0)}</td><td class="p-3 ${tsColor}">${ts}</td>
-      <td class="p-3 text-xs text-gray-500">${esc(modelStr)}</td></tr>`;
+      <td class="p-3 text-xs text-gray-500">${esc(d.timestamp)}</td>
+      <td class="p-3">${eventBadge}</td>
+      <td class="p-3 font-bold text-gray-800">${esc(d.name)}</td>
+      <td class="p-3 font-bold text-primary">${esc(d.score)}</td>
+      <td class="p-3 text-correct font-semibold">${esc(d.correct)}</td>
+      <td class="p-3 text-wrong font-semibold">${esc(d.wrong)}</td>
+      <td class="p-3 font-bold text-blue-600">${esc(d.totalClicks||0)}</td>
+      <td class="p-3 ${tsColor}">${ts}</td>
+      <td class="p-3 text-xs text-gray-500">${esc(modelStr)}</td>
+      <td class="p-3 text-xs text-gray-500 font-mono">${esc((d.ip||'-').slice(0,20))}</td>
+      <td class="p-3 text-xs text-gray-500">${esc((d.location||'-').slice(0,20))}</td>
+    </tr>`;
   });
   tb.innerHTML=html;
 }
@@ -459,10 +832,16 @@ window.filterAdminData=function(){
 
 window.openUserModal=function(index){ currentModalUserIndex=index; currentModalFilter='all'; renderUserModal(); };
 
+// Helper: safe display of any data
+function safeStr(v){ if(v===null||v===undefined) return '-'; if(typeof v==='object') return JSON.stringify(v); return String(v); }
+function kv(k,v){ return `<div class="kv-row"><div class="kv-k">${esc(k)}</div><div class="kv-v">${esc(safeStr(v))}</div></div>`; }
+function card(title, rows){ return `<div class="data-card"><div class="sec-title">${esc(title)}</div>${rows}</div>`; }
+
 window.renderUserModal=function(){
   const user=globalAdminData[currentModalUserIndex]; if(!user) return;
   const modal=document.getElementById('userModal'), title=document.getElementById('modal-title'), body=document.getElementById('modal-body');
   title.innerText=`Forensics: ${user.name}`;
+
   let answersArr=Array.isArray(user.answers)?user.answers:[], clickHist=user.clickHistory||{};
   let correctList=[],wrongList=[],highConfusionCount=0;
   for(const [qi,clicks] of Object.entries(clickHist)){ if(!Array.isArray(clicks)||clicks.length===0) continue; if(clicks.length>=4) highConfusionCount++; }
@@ -470,32 +849,204 @@ window.renderUserModal=function(){
   if(user.event==='Test Submitted'&&answersArr.length){
     answersArr.forEach((ans,i)=>{ const q=questions[i]; if(!q) return; const qNum=i+1, ch=clickHist[i]||[]; let status='skipped'; if(ans===q.a){ correctList.push(qNum); status='correct'; } else if(ans){ wrongList.push(qNum); status='wrong'; } questionsData.push({q,ans,qNum,status,ch}); });
   }
-  const bd=user.behavioralData||{tabSwitches:0,rightClicks:0,copyAttempts:0}, dd=user.deviceDetails||{}, finalModel=user.deviceModel||dd.model||"Unknown Device";
-  let html=`
-  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-    <div class="bg-blue-50 p-3 rounded-xl border border-blue-200 text-center"><div class="text-xs text-blue-600 font-bold mb-1">Tab Switches</div><div class="text-2xl font-black ${bd.tabSwitches>2?'text-red-500':'text-blue-700'}">${bd.tabSwitches}</div></div>
-    <div class="bg-orange-50 p-3 rounded-xl border border-orange-200 text-center"><div class="text-xs text-orange-600 font-bold mb-1">Right Clicks</div><div class="text-2xl font-black text-orange-700">${bd.rightClicks}</div></div>
-    <div class="bg-red-50 p-3 rounded-xl border border-red-200 text-center"><div class="text-xs text-red-600 font-bold mb-1">Copy Attempts</div><div class="text-2xl font-black text-red-700">${bd.copyAttempts}</div></div>
+
+  const bd = user.behavioralData || {};
+  const dd = user.deviceDetails || {};
+  const ipd = user.ipData || {};
+  const finalModel = user.deviceModel || dd.model || "Unknown Device";
+
+  // Behavior top cards
+  let html = `
+  <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+    <div class="bg-blue-50 p-3 rounded-xl border border-blue-200 text-center"><div class="text-xs text-blue-600 font-bold mb-1">Tab Switches</div><div class="text-2xl font-black ${bd.tabSwitches>2?'text-red-500':'text-blue-700'}">${bd.tabSwitches||0}</div></div>
+    <div class="bg-orange-50 p-3 rounded-xl border border-orange-200 text-center"><div class="text-xs text-orange-600 font-bold mb-1">Right Clicks</div><div class="text-2xl font-black text-orange-700">${bd.rightClicks||0}</div></div>
+    <div class="bg-red-50 p-3 rounded-xl border border-red-200 text-center"><div class="text-xs text-red-600 font-bold mb-1">Copy</div><div class="text-2xl font-black text-red-700">${bd.copyAttempts||0}</div></div>
+    <div class="bg-pink-50 p-3 rounded-xl border border-pink-200 text-center"><div class="text-xs text-pink-600 font-bold mb-1">Paste</div><div class="text-2xl font-black text-pink-700">${bd.pasteAttempts||0}</div></div>
     <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 text-center"><div class="text-xs text-purple-600 font-bold mb-1">High Confusion</div><div class="text-2xl font-black text-purple-700">${highConfusionCount}</div></div>
   </div>
-  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
-    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">🌐</span> Network & Location</h4>
-    <div class="space-y-2 text-sm"><p><b>IP:</b> <span class="font-mono bg-gray-200 px-1 rounded">${esc(user.ip)}</span> (${esc(user.ipSource||'-')})</p><p><b>Location:</b> ${esc(user.location)}</p><p><b>ISP/Org:</b> ${esc(dd.ipOrg||'-')}</p><p><b>Connection:</b> ${esc(dd.net||'-')}</p></div>
-  </div>
-  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
-    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">📱</span> Device & Hardware Forensics</h4>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 text-sm">
-      <p class="text-lg font-bold text-gray-800 col-span-1 md:col-span-2">Model: <span class="text-primary">${esc(finalModel)}</span></p>
-      <p><b>Platform:</b> ${esc(dd.platform||'-')}</p><p><b>Screen:</b> ${esc(dd.screen||'-')}</p>
-      <p><b>CPU Cores:</b> ${esc(dd.cores||'-')} | <b>RAM:</b> ${esc(dd.memory||'-')}</p><p><b>Battery:</b> ${esc(dd.battery||'-')}</p>
-      <p><b>Language:</b> ${esc(dd.lang||'-')} | <b>Timezone:</b> ${esc(dd.tz||'-')}</p>
-      <p class="col-span-1 md:col-span-2"><b>GPU Renderer:</b> <span class="text-xs">${esc(dd.gpu||'-')}</span></p>
-    </div>
-    <div class="mt-4 pt-3 border-t border-gray-200"><p class="text-xs mb-1 text-gray-500"><b>Canvas Hash (Incognito Detection):</b></p><div class="fingerprint-hash">${esc(dd.canvasHash||'Not Collected')}</div><p class="text-xs mb-1 mt-2 text-gray-500"><b>Audio Hash (Hardware ID):</b></p><div class="fingerprint-hash">${esc(dd.audioHash||'Not Collected')}</div></div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+    <div class="bg-indigo-50 p-3 rounded-xl border border-indigo-200 text-center"><div class="text-xs text-indigo-600 font-bold mb-1">Keypresses</div><div class="text-2xl font-black text-indigo-700">${bd.keypresses||0}</div></div>
+    <div class="bg-teal-50 p-3 rounded-xl border border-teal-200 text-center"><div class="text-xs text-teal-600 font-bold mb-1">Mouse Moves</div><div class="text-2xl font-black text-teal-700">${bd.mouseMoves||0}</div></div>
+    <div class="bg-yellow-50 p-3 rounded-xl border border-yellow-200 text-center"><div class="text-xs text-yellow-600 font-bold mb-1">Idle Time</div><div class="text-2xl font-black text-yellow-700">${bd.idleTime||0}s</div></div>
+    <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 text-center"><div class="text-xs text-gray-600 font-bold mb-1">DevTools</div><div class="text-lg font-black ${bd.devtoolsOpen?'text-red-600':'text-gray-500'}">${bd.devtoolsOpen?'⚠️ OPEN':'closed'}</div></div>
   </div>`;
 
-  if(user.event==='Test Submitted'){
-    html+=`<div class="bg-white p-4 rounded-xl border-2 border-primary/30">
+  // Network / IP
+  html += `<div class="data-card"><div class="sec-title">🌐 Network & Location</div>
+    ${kv('IP', user.ip)}
+    ${kv('IP Source', user.ipSource||'-')}
+    ${kv('IP Version', ipd.version||'-')}
+    ${kv('City', ipd.city||'-')}
+    ${kv('Region', ipd.region||'-')}
+    ${kv('Postal', ipd.postal||'-')}
+    ${kv('Country', ipd.country||'-')}
+    ${kv('Lat/Lon', ipd.latitude && ipd.longitude ? `${ipd.latitude}, ${ipd.longitude}` : '-')}
+    ${kv('Timezone', ipd.timezone||'-')}
+    ${kv('UTC Offset', ipd.utcOffset||'-')}
+    ${kv('ISP / Org', ipd.org||'-')}
+    ${kv('ASN', ipd.asn||'-')}
+    ${kv('IP-based Location', user.location||'-')}
+    ${kv('Device GPS (browser)', dd.geolocation && dd.geolocation.available ? `${dd.geolocation.lat}, ${dd.geolocation.lon} (±${dd.geolocation.acc}m)` : (dd.geolocation && dd.geolocation.reason ? dd.geolocation.reason : '-'))}
+  </div>`;
+
+  // Device / Hardware
+  html += `<div class="data-card"><div class="sec-title">📱 Device & Hardware</div>
+    ${kv('Model', finalModel)}
+    ${kv('Platform', dd.platform||'-')}
+    ${kv('Vendor', dd.vendor||'-')}
+    ${kv('CPU Cores', dd.hardwareConcurrency||'-')}
+    ${kv('Device RAM', dd.deviceMemory||'-')}
+    ${kv('Screen', dd.screen?`${dd.screen.w}×${dd.screen.h} (avail ${dd.screen.availW}×${dd.screen.availH}, ${dd.screen.dpr}x DPR)`:'-')}
+    ${kv('Color Depth', dd.screen?dd.screen.colorDepth+'-bit':'-')}
+    ${kv('Orientation', dd.screen && dd.screen.orientation ? `${dd.screen.orientation.type} (${dd.screen.orientation.angle}°)` : '-')}
+    ${kv('Viewport', dd.viewport?`${dd.viewport.w}×${dd.viewport.h} (outer ${dd.viewport.outerW}×${dd.viewport.outerH})`:'-')}
+    ${kv('Touch Points', dd.maxTouchPoints)}
+    ${kv('CPU Benchmark', dd.cpu?`${dd.cpu.score} ops/ms (${dd.cpu.ms}ms for 1M)`:'-')}
+    ${kv('JS Heap', dd.jsHeapMB?`${dd.jsHeapMB} MB / ${dd.jsHeapLimitMB} MB limit`:'-')}
+    ${kv('Fonts Detected', dd.fontCount ? `${dd.fontCount} fonts` : '-')}
+    ${kv('Fonts List', dd.fontsDetected && dd.fontsDetected.length ? dd.fontsDetected.join(', ') : '-')}
+  </div>`;
+
+  // Battery
+  if (dd.battery && dd.battery.supported){
+    html += `<div class="data-card"><div class="sec-title">🔋 Battery</div>
+      ${kv('Level', dd.battery.level+'%')}
+      ${kv('Charging', dd.battery.charging ? 'Yes' : 'No')}
+      ${kv('Charging Time', dd.battery.chargingTime===Infinity?'∞':dd.battery.chargingTime+'s')}
+      ${kv('Discharging Time', dd.battery.dischargingTime===Infinity?'∞':dd.battery.dischargingTime+'s')}
+    </div>`;
+  }
+
+  // Network
+  if (dd.network && dd.network.supported){
+    html += `<div class="data-card"><div class="sec-title">📶 Connection</div>
+      ${kv('Type', dd.network.type)}
+      ${kv('Effective Type', dd.network.effectiveType)}
+      ${kv('Downlink', dd.network.downlink+' Mbps')}
+      ${kv('RTT', dd.network.rtt+' ms')}
+      ${kv('Save Data', dd.network.saveData ? 'Yes' : 'No')}
+      ${kv('Online', dd.online ? 'Yes' : 'No')}
+    </div>`;
+  }
+
+  // GPU / WebGL / WebGPU
+  if (dd.webgl){
+    html += `<div class="data-card"><div class="sec-title">🎮 GPU / WebGL</div>
+      ${kv('Supported', dd.webgl.supported ? 'Yes' : 'No')}
+      ${dd.webgl.supported ? `
+        ${kv('Vendor', dd.webgl.vendor)}
+        ${kv('Renderer', dd.webgl.renderer)}
+        ${kv('GL Version', dd.webgl.glVersion)}
+        ${kv('Shading Language', dd.webgl.shadingLangVersion)}
+        ${kv('Max Texture', dd.webgl.maxTextureSize)}
+        ${kv('Max Viewport', Array.isArray(dd.webgl.maxViewportDims)?dd.webgl.maxViewportDims.join('×'):'-')}
+        ${kv('Extensions Count', dd.webgl.extensionsCount)}
+      ` : ''}
+      ${dd.webgpu && dd.webgpu.supported ? `
+        ${kv('WebGPU Vendor', dd.webgpu.vendor)}
+        ${kv('WebGPU Arch', dd.webgpu.architecture)}
+        ${kv('WebGPU Device', dd.webgpu.device)}
+        ${kv('WebGPU Desc', dd.webgpu.description)}
+      ` : kv('WebGPU', 'not available')}
+    </div>`;
+  }
+
+  // Locale / Time
+  html += `<div class="data-card"><div class="sec-title">🌍 Locale / Timezone</div>
+    ${kv('Language', dd.language||'-')}
+    ${kv('Languages', Array.isArray(dd.languages)?dd.languages.join(', '):'-')}
+    ${kv('Timezone', dd.timezone||'-')}
+    ${kv('TZ Offset (min)', dd.tzOffsetMin)}
+    ${kv('Date (Local)', dd.dateLocaleString||'-')}
+    ${kv('Date (ISO)', dd.dateISO||'-')}
+    ${dd.intl ? kv('Calendar', dd.intl.calendar) : ''}
+    ${dd.intl ? kv('Numbering', dd.intl.numberingSystem) : ''}
+    ${dd.intl ? kv('Hour Cycle', dd.intl.hourCycle) : ''}
+  </div>`;
+
+  // Fingerprints
+  html += `<div class="data-card"><div class="sec-title">🔐 Fingerprints (Incognito / Hardware ID)</div>
+    ${kv('Canvas Hash (2D)', dd.canvasHash||'-')}
+    ${kv('Emoji Hash', dd.emojiHash||'-')}
+    ${kv('WebGL Canvas Hash', dd.webglHash||'-')}
+    ${kv('Audio Hash', dd.audioHash||'-')}
+  </div>`;
+
+  // Permissions
+  if (dd.permissions){
+    html += `<div class="data-card"><div class="sec-title">🛡️ Permissions State</div>
+      ${Object.entries(dd.permissions).map(([k,v])=>kv(k, v)).join('')}
+    </div>`;
+  }
+
+  // Media devices
+  if (dd.mediaDevices && dd.mediaDevices.supported){
+    html += `<div class="data-card"><div class="sec-title">🎥 Media Devices</div>
+      ${kv('Total', dd.mediaDevices.total)}
+      ${kv('Audio Input (Mic)', dd.mediaDevices.counts.audioinput)}
+      ${kv('Audio Output (Speaker)', dd.mediaDevices.counts.audiooutput)}
+      ${kv('Video Input (Camera)', dd.mediaDevices.counts.videoinput)}
+      ${dd.mediaDevices.devices && dd.mediaDevices.devices.length ? kv('Devices', dd.mediaDevices.devices.map(d=>`${d.kind}: ${d.label} [id:${d.idTail}]`).join(' | ')) : ''}
+    </div>`;
+  }
+
+  // Storage
+  if (dd.storage && dd.storage.supported){
+    html += `<div class="data-card"><div class="sec-title">💾 Storage Quota</div>
+      ${kv('Quota', dd.storage.quotaMB+' MB')}
+      ${kv('Usage', dd.storage.usageMB+' MB')}
+      ${kv('Usage %', dd.storage.usagePct+'%')}
+    </div>`;
+  }
+
+  // APIs
+  if (dd.apis){
+    html += `<div class="data-card"><div class="sec-title">🔌 Available APIs</div>
+      ${Object.entries(dd.apis).map(([k,v])=>kv(k, v)).join('')}
+    </div>`;
+  }
+
+  // UA
+  html += `<div class="data-card"><div class="sec-title">🖥️ User Agent</div>
+    ${kv('Full UA', dd.ua||'-')}
+    ${dd.uaData && dd.uaData.supported ? kv('Client Hints Brands', JSON.stringify(dd.uaData.brands)) : ''}
+    ${dd.uaData && dd.uaData.supported ? kv('Mobile', dd.uaData.mobile) : ''}
+    ${dd.uaData && dd.uaData.supported ? kv('Architecture', dd.uaData.architecture) : ''}
+    ${dd.uaData && dd.uaData.supported ? kv('Bitness', dd.uaData.bitness) : ''}
+    ${dd.uaData && dd.uaData.supported ? kv('Platform Version', dd.uaData.platformVersion) : ''}
+    ${dd.uaData && dd.uaData.supported ? kv('Model (Client Hints)', dd.uaData.model) : ''}
+    ${kv('Webdriver (bot)', dd.webdriver===true ? 'YES ⚠️' : 'No')}
+    ${kv('Do Not Track', dd.doNotTrack)}
+    ${kv('Cookie Enabled', dd.cookieEnabled)}
+  </div>`;
+
+  // Performance
+  if (dd.performance){
+    html += `<div class="data-card"><div class="sec-title">⚡ Performance</div>
+      ${kv('Page Load', dd.performance.loadTimeMs+' ms')}
+      ${kv('DOM Content', dd.performance.domContentLoadedMs+' ms')}
+      ${kv('Redirects', dd.performance.redirectCount)}
+      ${kv('Nav Type', dd.performance.navType)}
+    </div>`;
+  }
+
+  // Behavior deep
+  html += `<div class="data-card"><div class="sec-title">📊 Behavior Trace</div>
+    ${kv('Tab Switches', bd.tabSwitches||0)}
+    ${kv('Right Clicks', bd.rightClicks||0)}
+    ${kv('Copy Attempts', bd.copyAttempts||0)}
+    ${kv('Paste Attempts', bd.pasteAttempts||0)}
+    ${kv('Keypresses', bd.keypresses||0)}
+    ${kv('Mouse Moves', bd.mouseMoves||0)}
+    ${kv('Scroll Depth', (bd.scrollDepth||0)+'%')}
+    ${kv('Idle Time', (bd.idleTime||0)+'s')}
+    ${kv('Resize Count', bd.resizeCount||0)}
+    ${kv('DevTools Open', bd.devtoolsOpen?'Yes ⚠️':'No')}
+  </div>`;
+
+  // Answers / question-wise (only if submitted)
+  if (user.event==='Test Submitted'){
+    html += `<div class="bg-white p-4 rounded-xl border-2 border-primary/30">
       <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
         <h4 class="font-bold text-primary flex items-center gap-2"><span class="text-xl">📝</span> Question-wise Breakdown</h4>
         <div class="flex gap-2 w-full md:w-auto">
@@ -506,10 +1057,11 @@ window.renderUserModal=function(){
       </div>
       <div class="max-h-[500px] overflow-y-auto pr-2 space-y-4" id="modal-questions-container"></div></div>`;
   } else {
-    html+=`<div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 font-semibold text-center">User visited the website but did not start/submit the test.</div>`;
+    html += `<div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 font-semibold text-center">User visited the website but did not start/submit the test.</div>`;
   }
-  body.innerHTML=html;
-  if(user.event==='Test Submitted') renderModalQuestions(questionsData);
+
+  body.innerHTML = html;
+  if (user.event==='Test Submitted') renderModalQuestions(questionsData);
   modal.classList.remove('hidden'); modal.classList.add('flex');
 };
 
@@ -549,10 +1101,18 @@ window.closeModal=function(){ const m=document.getElementById('userModal'); m.cl
 
 window.exportToCSV=function(){
   if(globalAdminData.length===0) return alert("No data to export!");
-  let csvContent="data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,Time,IP,Location,Device\n";
-  globalAdminData.forEach(row=>{ const escapedName=`"${String(row.name).replace(/"/g,'""')}"`; const ts=row.behavioralData?row.behavioralData.tabSwitches:0; const model=row.deviceModel||(row.deviceDetails?row.deviceDetails.model:'Unknown'); csvContent+=`${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${row.timeTaken},${row.ip},"${String(row.location).replace(/"/g,'""')}",${model}\n`; });
+  let csvContent="data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,Model,IP,Location,ASN,ISP,CanvasHash,AudioHash,Keypresses,MouseMoves,IdleTime,DevTools\n";
+  globalAdminData.forEach(row=>{
+    const escapedName=`"${String(row.name).replace(/"/g,'""')}"`;
+    const ts=row.behavioralData?row.behavioralData.tabSwitches:0;
+    const model=row.deviceModel||(row.deviceDetails?row.deviceDetails.model:'Unknown');
+    const dd=row.deviceDetails||{};
+    const bd=row.behavioralData||{};
+    const ipd=row.ipData||{};
+    csvContent+=`${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${model},${row.ip},"${String(row.location).replace(/"/g,'""')}",${ipd.asn||'-'},${ipd.org||'-'},${dd.canvasHash||'-'},${dd.audioHash||'-'},${bd.keypresses||0},${bd.mouseMoves||0},${bd.idleTime||0},${bd.devtoolsOpen?'YES':'no'}\n`;
+  });
   const encodedUri=encodeURI(csvContent); const link=document.createElement("a");
-  link.setAttribute("href",encodedUri); link.setAttribute("download","aone_bio_forensics.csv");
+  link.setAttribute("href",encodedUri); link.setAttribute("download","aone_bio_forensics_pro.csv");
   document.body.appendChild(link); link.click(); document.body.removeChild(link);
 };
 </script>
